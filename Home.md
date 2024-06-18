@@ -25,9 +25,9 @@ How does **factgenie** help with that?
 
 What does factgenie **not help with** is collecting the data or model outputs (we assume that you already have these), starting the crowdsourcing campaign (for that, you need to use a service such as [Prolific.com](https://prolific.com)) or running the LLM evaluators (for that, you need a local framework such as [Ollama](https://ollama.com) or a proprietary API).
 
-<!-- omit in toc -->
+
 ---
-*This project is meant as a framework and template for you dear researcher. Help us improve it! :wink:*
+*This project is meant as a framework and template for you dear researcher. Help us improve it! :wink:* <!-- omit in toc -->
 ----
 
 ## Quickstart
