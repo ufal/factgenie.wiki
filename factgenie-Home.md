@@ -80,7 +80,7 @@ factgenie run --host=127.0.0.1 --port 8890
 
 After opening the page http://127.0.0.1:8890 in your browser, you should be able to see the front page:
 
-<img src="factgenie/static/img/github/main.png" width="100%" style="margin-bottom: 10px" alt="Main screen" />
+![Main screen](https://github.com/kasnerz/factgenie/blob/main/factgenie/static/img/github/main.png)
 
 Go to `/browse`. Make sure that you can select your dataset in the navigation bar and browse through the examples.
 
@@ -117,11 +117,11 @@ Once you have the configuration file ready, you should:
 
 You eval should appear in the list:
 
-<img src="https://github.com/kasnerz/factgenie/tree/main/factgenie/static/img/github/llm_eval.png" width="100%" style="margin-bottom: 10px" alt="Main screen" />
+![List of LLM Evals](https://github.com/kasnerz/factgenie/blob/main/factgenie/static/img/github/llm_eval.png)
 
 Now you need to go to the campaign details and run the evaluation. The annotated examples will be marked as `finished`:
 
-<img src="factgenie/static/img/github/llm_eval_detail.png" width="70%" style="margin-bottom: 10px" alt="Main screen" />
+![LLM Evaluation Detail](https://github.com/kasnerz/factgenie/blob/main/factgenie/static/img/github/llm_eval_detail.png)
 
 ### 5) Annotate the outputs with human crowdworkers
 For collecting the annotations from human crowdworkers, you typically need to:
@@ -146,7 +146,7 @@ First, we will **start a new campaign**:
 
 Your campaign should appear in the list:
 
-<img src="factgenie/static/img/github/list.png" width="100%" style="margin-bottom: 10px" alt="Main screen" />
+![Campaign list](https://github.com/kasnerz/factgenie/blob/main/factgenie/static/img/github/list.png)
 
 You can now preview the annotation page by clicking on the 👁️‍🗨️ icon. If this page gets opened by a crowdworker, the corresponding batch of examples will get assigned to them.
 
@@ -162,7 +162,7 @@ You can get inspired by the example campaign in `factgenie/templates/campaigns/`
 Make sure that everything works from your point of view by submitting the annotations from the Preview page (and deleting the resulting files).
 
 
-<img src="factgenie/static/img/github/page.png" width="100%" style="display: flex; margin: auto;" alt="Main screen" />
+![Annotation preview page](https://github.com/kasnerz/factgenie/blob/main/factgenie/static/img/github/page.png)
 
 
 #### Launch the crowdsourcing campaign
@@ -173,4 +173,4 @@ On the details page, you can monitor how individual batches get assigned and com
 ### 6) View the results
 Once the annotations are collected, you can view them on the `/browse`. The annotations from each campaign can be selected in the drop-down menu above model outputs.
 
-<img src="factgenie/static/img/github/annot.png" width="60%" style="display: flex; margin: auto;" alt="Main screen" />
+![Browsing annotations](https://github.com/kasnerz/factgenie/blob/main/factgenie/static/img/github/annot.png)
