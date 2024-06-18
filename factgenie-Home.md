@@ -9,7 +9,7 @@
 Visualize and annotate errors in LLM outputs.
 
 
-<img src="factgenie/static/img/github/browse.png" width="100%" alt="Main screen" />
+[[https://github.com/kasnerz/factgenie/tree/main/factgenie/static/img/github/browse.png|alt="Main screen"]]
 
 ## Intro
 Outputs from large language models (LLMs) may contain errors: semantic, factual, and lexical. 
