@@ -117,7 +117,7 @@ Once you have the configuration file ready, you should:
 
 You eval should appear in the list:
 
-<img src="factgenie/static/img/github/llm_eval.png" width="100%" style="margin-bottom: 10px" alt="Main screen" />
+<img src="https://github.com/kasnerz/factgenie/tree/main/factgenie/static/img/github/llm_eval.png" width="100%" style="margin-bottom: 10px" alt="Main screen" />
 
 Now you need to go to the campaign details and run the evaluation. The annotated examples will be marked as `finished`:
 
