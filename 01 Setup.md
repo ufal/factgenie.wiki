@@ -1,5 +1,28 @@
 
-### Using Docker
+
+# Setup
+
+## Manual installation
+Installing the package locally is simple:
+
+1) Make sure you have Python 3.10 and pip.
+2) Install the editable Python package:
+```
+pip install -e .
+```
+3) Start the local web server:
+```
+factgenie run --host=127.0.0.1 --port 8890
+```
+4) Fire up the web interface: open  http://127.0.0.1:8890 in your browser 🔥
+
+
+If everything worked as expected, you should be able to see the front page:
+
+<img src="img/main.png" width="100%" style="margin-bottom: 10px" alt="Main screen" />
+
+
+## Using Docker
 
 The `Dockerfile` included in the project will run `factgenie` using Python 3.10 exposing the app on port 80. You can run the server by executing
 
