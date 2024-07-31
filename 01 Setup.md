@@ -2,7 +2,7 @@
 
 # Setup
 
-## Manual installation
+## 🔧 Manual installation
 Installing the package locally is simple:
 
 1) Make sure you have Python 3.10 and pip.
@@ -22,7 +22,7 @@ If everything worked as expected, you should be able to see the front page:
 <img src="img/main.png" width="100%" style="margin-bottom: 10px" alt="Main screen" />
 
 
-## Using Docker
+## 🚢 Using Docker
 
 The `Dockerfile` included in the project will run `factgenie` using Python 3.10 exposing the app on port 80. You can run the server by executing
 

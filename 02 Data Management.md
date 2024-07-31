@@ -42,7 +42,7 @@ The pre-defined data loaders support a limited set of data visualizations for co
 
 For adding a custom data loaders, you will need to write a Python class implementing the data loader yourself. The advantage is the customizability of the data loading and rendering methods.
 
-### Basic
+### ✏️ Basic
 
 For using a pre-defined data loader, navigate to `/datasets` and select **Add dataset**. You can select from the following formats:
 
@@ -55,7 +55,7 @@ For using a pre-defined data loader, navigate to `/datasets` and select **Add da
 
 Note that you will need to upload each split in a separate file.
 
-### Advanced
+### 🖌️ Advanced
 You can also write your custom data loader. The advantage of writing a custom data loader is that you can load data in arbitrary formats and customize the data visualization to your need. 
 
 To write a data loader, you need to:
@@ -109,9 +109,7 @@ The JSON file with the outputs needs to have the following structure:
   "generated": [
         {"out": "<output_1>"},
         {"out": "<output_2>"},
-        .
-        .
-        .
+        ...
         {"out": "<output_N>"}
   ]
 }
