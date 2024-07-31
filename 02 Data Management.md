@@ -42,7 +42,7 @@ The pre-defined data loaders support a limited set of data visualizations for co
 
 For adding a custom data loaders, you will need to write a Python class implementing the data loader yourself. The advantage is the customizability of the data loading and rendering methods.
 
-### ✏️ Basic
+### 🖋️ Basic
 
 For using a pre-defined data loader, navigate to `/datasets` and select **Add dataset**. You can select from the following formats:
 
@@ -98,7 +98,7 @@ In factgenie, navigate to `/model_outputs` and select **Upload outputs**. In the
 
 Note that the total number of lines need to correspond with the total number of examples in the split.
 
-### 👐 Manually
+### 🧤 Manually
 You can add the model outputs also manually by adding them to the `factgenie/outputs/<dataset_id>/<split>` directory. 
 
 The JSON file with the outputs needs to have the following structure:
@@ -116,7 +116,7 @@ The JSON file with the outputs needs to have the following structure:
 ```
 You can optionally include any other fields in the JSON file.
 
-## 🧤 Managing datasets and model outputs
+## 👨‍🔧 Managing datasets and model outputs
 Factgenie provides a user-friendly web interface for managing both the datasets and model outputs.
 
 This is the web interface for managing datasets that you can find under `/datasets`:
@@ -132,7 +132,7 @@ Of course, you can also click through to view the datasets and model outputs on 
 <img src="img/browse2.png" width="100%" style="margin-bottom: 10px" alt="Main screen" />
 
 
-### datasets.yml
+### 📝 Configuration file
 The dataset configuration is stored in `factgenie/loaders/datasets.yml`.
 
 The file has the following structure:
@@ -146,6 +146,6 @@ datasets:
     - <split1>
     - ...
     - <splitN>
-    type: {json,table,text,default} # for now determines just an icon
+    type: {json,table,text,default} # for now determines only an overview icon
 ```
 You can manage the datasets by editing this file. Note that you may need to restart the factgenie server after the edit.
