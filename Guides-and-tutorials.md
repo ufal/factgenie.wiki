@@ -1,5 +1,3 @@
-# Guides and tutorials
-
 These guides and tutorials will help you with using factgenie:
 
 
