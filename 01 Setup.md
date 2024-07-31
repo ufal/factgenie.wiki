@@ -48,7 +48,7 @@ docker compose up -d
 ```
 
 ## ⚙️ Configuration file
-The configuration of factgenie is stored in `factgenie/config.yml`. This file is loaded when factgenie is started:
+The configuration of factgenie is stored in `factgenie/config.yml`. This file is loaded when factgenie is started.
 
 Here is an example configuration file:
 ```

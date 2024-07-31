@@ -60,18 +60,17 @@ You can also write your custom data loader. The advantage of writing a custom da
 
 To write a data loader, you need to:
 
-1. Create a new file `<your-module>.py` in [factgenie/loaders](factgenie/loaders).
-2. Add a class to `<your-module>.py`. The class needs to be a subclass of the `Dataset` class from [factgenie/loaders/dataset.py](factgenie/loaders/dataset.py).
+1. Create a new file `<your-module>.py` in [factgenie/loaders](../blob/main/factgenie/loaders).
+2. Add a class to `<your-module>.py`. The class needs to be a subclass of the `Dataset` class from [factgenie/loaders/dataset.py](../blob/main/factgenie/loaders/dataset.py).
 3. Implement the `load_data()` and `render()` methods:
- - The `load_data()` method receives two arguments: `split` and `data_path`. 
-   - By default, the `data_path` will be the `factgenie/data/<dataset_id>`. 
-   - You can ignore this argument if you are loading your dataset e.g. from Huggingface Datasets.
+ - The `load_data()` method receives two arguments: `split: str` and `data_path: str`. 
+   - By default, the `data_path` will be the `factgenie/data/<dataset_id>`. You can ignore this argument if you are loading your dataset e.g. from Huggingface Datasets.
    - The method needs to return a list of examples for the given split.
- - The `render()` method will receive a specific example and needs to return a `str` containing a HTML representation of the example.
+ - The `render()` method will receive a specific example and needs to return a string containing a HTML representation of the example.
 4. Optionally override any other methods of the `Dataset` class.
 5. Add your dataset to `datasets.yml` (see below).
 
-To make your job easier, we provide a set of example data loaders in [factgenie/loaders](factgenie/loaders): see the section [Example Datasets](#Example-Datasets) below.
+To make your job easier, we provide a set of example data loaders in [factgenie/loaders](../blob/main/factgenie/loaders): see the section [Example Datasets](#-example-datasets) below.
 
 ## 🗒️ Adding model outputs
 
@@ -125,15 +124,15 @@ This is the web interface for managing datasets that you can find under `/datase
 
 Analogically, you can find the interface for managing model outputs under `/model_outputs`.
 
-As we said previously, you can use the web interface for adding new dataset and outputs (as long as they are in a pre-defined format). You can also delete the datasets or model outputs along with several other options.
+As we said previously, you can use the web interface for adding new dataset and outputs (as long as they are in a pre-defined format). You can also delete the datasets or model outputs, export the dataset, and display the dataset description.
 
-Of course, you can also click through to view the datasets and model outputs on the `/browse` page:
+You can also click through to view the datasets and model outputs on the `/browse` page:
 
 <img src="img/browse2.png" width="100%" style="margin-bottom: 10px" alt="Main screen" />
 
 
 ### 📝 Configuration file
-The dataset configuration is stored in `factgenie/loaders/datasets.yml`.
+The dataset configuration is stored in [factgenie/loaders/datasets.yml](../blob/main/factgenie/loaders/datasets.yml).
 
 The file has the following structure:
 ```yaml
@@ -161,7 +160,7 @@ Here is an overview:
 | [quintd1](https://github.com/kasnerz/quintd/)     | A data-to-text generation dataset. We provide all the five subsets (`gsmarena`, `ice_hockey`, `openweather`, `owid`, `wikidata`) with custom visualizations and outputs annotated for semantic errors.                                 | custom classes | ✅       | ✅           |
 | [logicnlg](https://github.com/wenhuchen/LogicNLG) | A table-to-text generation dataset (sample of 100 examples) loaded from [HuggingFace Datasets](https://huggingface.co/datasets/kasnerz/logicnlg).                                                                                      | HF dataset     | ✅       | ➖           |
 | [xsum](https://github.com/EdinburghNLP/XSum)      | A text summarization dataset (sample of 100 examples) using the basic plain text loader. We also provide hallucination annotations from [this repository](https://github.com/google-research-datasets/xsum_hallucination_annotations). | plain text     | ✅       | ✅           |
-| [easy-vqa](https://github.com/vzhou842/easy-VQA)  | A toy visual question answering dataset using the HTML loader. The dataset demonstrates how to prepare HTML files for displaying external images.                                                                                      | HTML           | ➖       | ➖           |
+| [easy-vqa](https://github.com/vzhou842/easy-VQA)  | A toy visual question answering dataset (sample of 100 examples) using the HTML loader. The dataset demonstrates how to prepare HTML files for displaying external images.                                                             | HTML           | ➖       | ➖           |
 
 If you do not want to have the datasets in factgenie, you can remove them through the web interface.
 

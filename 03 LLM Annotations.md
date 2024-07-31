@@ -10,7 +10,7 @@ The LLMs need to run externally: factgenie will query them through an API. Curre
 - [OpenAI API](https://github.com/openai/openai-python) for querying proprietary OpenAI models,
 - [Ollama API](https://ollama.com/) for querying models running locally.
 
-You can also integrate factgenie with any API as long as you can decode the response in JSON format: see [factgenie/metrics.py](factgenie/metrics.py). We welcome your contributions!
+You can also integrate factgenie with any API as long as you can decode the response in JSON format: see [factgenie/metrics.py](../blob/main/factgenie/metrics.py). We welcome your contributions!
 
 ## 🚦 Setting up an LLM eval
 
@@ -38,7 +38,7 @@ The fields you need to configure are the following:
 - `Extra arguments`: Additional arguments for the metric.
 
 
-The pre-defined YAML configurations for LLM campaigns are stored in [factgenie/config/llm-eval](factgenie/config/llm-eval). If you wish, you can also edit these files manually. You can also save the configuration in a YAML file through the web interface.
+The pre-defined YAML configurations for LLM campaigns are stored in [factgenie/config/llm-eval](../blob/main/factgenie/config/llm-eval). If you wish, you can also edit these files manually. You can also save the configuration in a YAML file through the web interface.
 
 After creating the campaign, all the configuration parameters will be saved in the file `factgenie/annotations/<llm-eval-id>/metadata.json`.
 
