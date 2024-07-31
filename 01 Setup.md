@@ -10,11 +10,12 @@ Installing the package locally is simple:
 ```
 pip install -e .
 ```
-3) Start the local web server:
+3) Set up the username and password in the configuration file (see below).
+4) Start the local web server:
 ```
 factgenie run --host=127.0.0.1 --port 8890
 ```
-4) Fire up the web interface: open  http://127.0.0.1:8890 in your browser 🔥
+5) Fire up the web interface: open  http://127.0.0.1:8890 in your browser and log in 🔥
 
 
 If everything worked as expected, you should be able to see the front page:
@@ -45,3 +46,36 @@ cd ..
 # Run docker compose in detached mode
 docker compose up -d
 ```
+
+## ⚙️ Configuration file
+The configuration of factgenie is stored in `factgenie/config.yml`. This file is loaded when factgenie is started:
+
+Here is an example configuration file:
+```
+---
+debug: false
+host_prefix: ""
+logging_level: INFO
+login:
+  active: true
+  username: admin
+  password: factgenie
+```
+
+**Login**
+
+The `login` field contains the username and password needed for accessing the web interface. Having a password-protected app is necessary when running the human crowdsourcing campaign.
+
+❗️ Make sure to change the default `username` and `password` before deploying the app.
+
+You can also disable the password protection if you do not plan to run a crowdsourcing campaign.
+
+**Host prefix**
+
+`host_prefix` contains a URL prefix that will be used by the frontend. 
+
+Most of the times, you can keep this value empty. 
+
+However, if your app is deployed behind a reverse proxy, you may need to manually set the subdirectory here.
+
+> Example: factgenie is deployed at `https://public-server.com/demos/factgenie`. In that case, you need to set the `host_prefix` to "/demos/factgenie".

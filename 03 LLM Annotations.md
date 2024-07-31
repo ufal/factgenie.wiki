@@ -108,3 +108,5 @@ Now you need to go to the campaign details and run the evaluation. The annotated
 <img src="img/llm_eval_detail.png" width="70%" style="margin-bottom: 10px" alt="Main screen" />
 
 You can view the annotations from the model as soon as they are received.
+
+## 💻 Command line interface

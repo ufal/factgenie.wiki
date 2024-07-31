@@ -1,12 +1,21 @@
 
-### 5) Annotate the outputs with human crowd workers
+# Crowdsourcing Annotations
+
+With factgenie, you can ask human crowdworkers to annotate spans in the generated outputs:
+
+<img src="img/human_eval_scheme.png" width="100%" style="margin-bottom: 10px" alt="Main screen" />
 
 
 For collecting the annotations from human crowd workers, you typically need to:
-- prepare **user-friendly web interface** for collecting the annotations  ,
+- prepare **user-friendly web interface** for collecting the annotations,
 - **monitor the progress** of the crowdworkers.
 
 👉️ With factgenie, you won't need to spend almost any time with any of these!
+
+Currently, factgenie can easily integrate into the workflow of [Prolific.com](https://prolific.com). We [plan to support other crowdsourcing services](https://github.com/kasnerz/factgenie/issues/18) in the future.
+
+<!-- From Prolific, one needs to obtain a completion code, which will be displayed to the annotators as proof of completed work for the [prolific.com](https://researcher-help.prolific.com/hc/en-gb/articles/360009223173-Data-collection#h_01HDJXW21T4R05T9YTD10GKMXY) -->
+
 
 ---
 ❗️ **Important:** you should password-protect the application when you are running a human evaluation campaign so that annotators cannot access other pages. 
@@ -15,6 +24,10 @@ To enable authentication for all the pages except for the annotation page, go to
  - `login.active: true`
  - `login.username: YOUR_USERNAME`
  - `login.password: YOUR_PASSWORD`
+
+See the section Configuration file on the [Setup page](../01-Setup) for more information.
+
+
 ---
 
 #### Starting a campaign
