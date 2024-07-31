@@ -1,4 +1,4 @@
-# Guides and tutorials
+# Guides and Tutorials
 
 These guides and tutorials will help you with using factgenie:
 
