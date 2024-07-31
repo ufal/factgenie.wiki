@@ -110,3 +110,25 @@ Now you need to go to the campaign details and run the evaluation. The annotated
 You can view the annotations from the model as soon as they are received.
 
 ## 💻 Command line interface
+Alternatively, you can run an evaluation campaign from the command line using `factgenie run-llm-eval`.
+
+First, make sure that you prepared a `.yaml` configuration file in `factgenie/config/llm-eval` with corresponding parameters.
+
+Then run the following command:
+
+```bash
+factgenie run-llm-eval \
+  --campaign_id "campaign_id" \
+  --dataset_id "dataset_id" \
+  --split "split" \
+  --setup_id "setup_id" \
+  --llm_metric_config "config_file_name"
+  [--overwrite]
+```
+
+Example:
+```bash
+factgenie run-llm-eval --campaign_id new-campaign-1 --dataset_id quintd1-ice_hockey --split test --setup_id llama2 --llm_metric_config openai-gpt3.5.yaml
+```
+
+If you use the `--overwrite` flag, any campaign with the existing `campaign_id` will be removed first.
