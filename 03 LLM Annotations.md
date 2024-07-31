@@ -34,7 +34,7 @@ The fields you need to configure are the following:
 - `System message`: For OpenAI API, this will be sent in the `system_message` parameter.
 - `API URL`: For Ollama API, this is the API URL, e.g. `http://my-server.com:11434/api/generate`. The parameter is ignored for OpenAI API.
 - `Model arguments`: Additional arguments for the model API.
-- `Annotation categories`: The categories you specified in the prompt (see below for details). The colors will be later used for the highlights in the web interface.
+- `Annotation categories`: Names and colors of the categories want to annotates. You need to specify the details in the prompt (see below for details). The colors will be later used for the highlights in the web interface.
 - `Extra arguments`: Additional arguments for the metric.
 
 

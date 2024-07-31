@@ -1,20 +1,18 @@
 
 # Crowdsourcing Annotations
 
-With factgenie, you can ask human crowdworkers to annotate spans in the generated outputs:
-
-<img src="img/human_eval_scheme.png" width="100%" style="margin-bottom: 10px" alt="Main screen" />
-
-
 For collecting the annotations from human crowd workers, you typically need to:
 - prepare **user-friendly web interface** for collecting the annotations,
 - **monitor the progress** of the crowdworkers.
 
 👉️ With factgenie, you won't need to spend almost any time with any of these!
 
-Currently, factgenie can easily integrate into the workflow of [Prolific.com](https://prolific.com). We [plan to support other crowdsourcing services](https://github.com/kasnerz/factgenie/issues/18) in the future.
+<img src="img/human_eval_scheme.png" width="100%" style="margin-bottom: 10px" alt="Main screen" />
 
-<!-- From Prolific, one needs to obtain a completion code, which will be displayed to the annotators as proof of completed work for the [prolific.com](https://researcher-help.prolific.com/hc/en-gb/articles/360009223173-Data-collection#h_01HDJXW21T4R05T9YTD10GKMXY) -->
+
+
+
+Currently, factgenie can easily integrate into the workflow of [Prolific.com](https://prolific.com). We [plan to support other crowdsourcing services](https://github.com/kasnerz/factgenie/issues/18) in the future.
 
 
 ---
@@ -25,53 +23,82 @@ To enable authentication for all the pages except for the annotation page, go to
  - `login.username: YOUR_USERNAME`
  - `login.password: YOUR_PASSWORD`
 
-See the section Configuration file on the [Setup page](../01-Setup) for more information.
+See the section Configuration file on the [Setup page](../wiki/01-Setup) for more information.
 
 
 ---
 
-#### Starting a campaign
-First, we will **start a new campaign**:
-- Go to `/crowdsourcing`.
-- Click on **New Campaign** and select the campaign identifier.
-- In the **Data** section:
-  - Select the datasets and splits you want to annotate. 
-  - **Examples per batch**: the number of examples the annotator will see,
-  - **Group outputs**: whether you want to shuffle all the available outputs (`Random`) or keep the outputs grouped by input examples (`Example-wise (shuffled)`).
-- In the **Prolific** section:
-  - **Idle time**: number of minutes after which an assigned example will be freed and offered to a new annotator
-  - **Prolific completion code**: the code that will appear to the annotator after the annotation is completed.
-- In the **Error categories** section:
-  - Select which error categories you want the annotators to annotate along with the corresponding colors.
+## 👨‍💼 Setting up a crowsourcing campaign
 
-Your campaign should appear in the list:
+You can easily set up a new crowsourcing campaign through the web interface:
 
-<img src="factgenie/static/img/github/list.png" width="100%" style="margin-bottom: 10px" alt="Main screen" />
 
-You can now preview the annotation page by clicking on the 👁️‍🗨️ icon. If a crowd worker opens this page, the corresponding batch of examples will be assigned to them.
+1. Go to `/crowdsourcing` and click on **New campaign**.
+2. Insert a unique campaign ID .
+3. Configure the crowdsourcing campaign.
+4. Select the datasets and splits you want to annotate.
 
-Since we are using the dummy `PROLIFIC_PID` parameter (`test`), we can preview the page and submit annotations without having this particular batch assigned.
+Let us now look into the steps 3 and 4 in more details.
 
-#### Customizing the annotation page
-**And now it's your turn.** To customize the annotation page, go to `factgenie/templates/campaigns/<your_campaign_id>` and modify the `annotate.html` file. 
+### 🛠️ Configuring the campaign
+
+The fields you need to configure are the following:
+- `Examples per batch`: The number of examples each annotator will see.
+- `Shuffle  outputs`: How to shuffle outputs before batching:   
+  - `dataset-level` shuffles all the outputs in the dataset,
+  - `example-level`: shuffles the outputs for each example, keeping the order of examples.
+- `Idle time (minutes)`: The time after which an unfinished example can be re-assigned to a new annotator.
+- `Completion code`: The code that will be shown to the annotator after submitting the annotations. 
+    - [Here](https://researcher-help.prolific.com/hc/en-gb/articles/360009223173-Data-collection#h_01HDJXW21T4R05T9YTD10GKMXY) you can find a detailed guide for Prolific.
+- `Annotation categories`: The categories you want the annotators to annotate along with the corresponding colors.
+
+### 📚️ Configuring the data
+In the next step, you can select the datasets and splits you want to annotate.
+
+Note that for make the selection process easier, we use a cartesian product of the selected datasets, splits, and model outputs (existing combinations only).
+
+You can check the selected combinations in the box below.
+
+After the campaign is created, the selected examples will be listed in `factgenie/annotations/<campaign-id>/db.csv`. You can edit this file before starting the campaign if you wish to customize the data selection further.
+
+### 📜 Preparing the instructions
+After the campaign is created, it should appear in the list:
+
+<img src="img/list.png" width="100%" style="margin-bottom: 10px" alt="Main screen" />
+
+
+**However, the campaign is not ready yet:** you first need to customize the page with instructions.
+
+
+To customize the annotation page, go to `factgenie/templates/campaigns/<your_campaign_id>` and modify the `annotate.html` file. 
 
 You will typically need to write custom instructions for the crowd workers, include Javascript libraries necessary for rendering your inputs, or write custom Javascript code.
 
-You can get inspired by the example campaign in `factgenie/templates/campaigns/`.
+You can get inspired by the [instructions for the example campaign](https://github.com/kasnerz/factgenie/blob/714d79e0c9c8d815a0c38912db3d42a836e358e0/factgenie/templates/campaigns/quintd1-human/instructions.html) in `factgenie/templates/campaigns/`.
+
+
+<img src="img/page.png" width="100%" style="display: flex; margin: auto;" alt="Main screen" />
+
+
+### 👁️‍🗨️ Preview the page
+You can now preview the annotation page by clicking on the 👁️‍🗨️ icon. If a crowd worker opens this page, the corresponding batch of examples will be assigned to them.
 
 Submit the annotations from the Preview page (and delete the resulting files) to ensure that everything works from your point of view.
 
 
-<img src="factgenie/static/img/github/page.png" width="100%" style="display: flex; margin: auto;" alt="Main screen" />
+Since we are using the dummy `PROLIFIC_PID` parameter (`test`), we can preview the page and submit annotations without having this particular batch assigned.
+
+## 👥 Running the crowdsourcing campaign
+For running the campaign, you need to run the **server with a public URL** so that it is accessible to the crowdworkers (for example through the server of your institution).
+
+You may need to set the `host_prefix` to make factgenie work behind a reverse proxy. See the section Configuration file on the [Setup page](../wiki/01-Setup) for more information.
 
 
-#### Launch the crowdsourcing campaign
-By clicking on the **Details** button, you can get the link that you can paste on Prolific. By now, you need to run the server with a public URL so that it is accessible to the crowdworkers.
+Once factgenie is running, you can get the link for the crowdsourcing page in the campaign detail page. Use this URL when setting up the campaign on the crowdsourcing service.
 
-On the details page, you can monitor how individual batches get assigned and completed.
+On the campaign detail page, you can also monitor how individual batches get assigned and completed.
 
-### 6) View the results
-Once the annotations are collected, you can view them on the `/browse`. The annotations from each campaign can be selected in the drop-down menu above model outputs.
+You can immediately view the collected annotations on the `/browse` page. The annotations from each campaign can be selected in the drop-down menu above model outputs.
 
-<img src="factgenie/static/img/github/annot.png" width="60%" style="display: flex; margin: auto;" alt="Main screen" />
+<img src="img/annot.png" width="60%" style="display: flex; margin: auto;" alt="Main screen" />
 
