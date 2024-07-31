@@ -7,8 +7,6 @@ We assume that you already have these from your previous experiments.
 
 Let us first dive into these concepts!
 
-<img src="img/browse_legend.png" width="100%" style="margin-bottom: 10px" alt="Main screen" />
-
 ### 📊 Dataset
 
 A **dataset** is one of the basic concepts in factgenie. It is represented by a Python class that can load the input data, visualize them, and manage the corresponding outputs. 
@@ -26,6 +24,13 @@ The **generated outputs** are plain text strings corresponding to input examples
 
 Each output was generated with a specific **setup**, for example a LLM with a particular prompt and a set of hyperparameters.
 
+Later, we will learn how to annotate the outputs, i.e. assign categories to specific text spans.
+
+### 🥽 Overview
+
+Here is a brief overview of the concepts as displayed on the Browse page in the web interface:
+
+<img src="img/browse_legend.png" width="100%" style="margin-bottom: 10px" alt="Main screen" />
 
 
 ## 🗂️ Adding datasets
