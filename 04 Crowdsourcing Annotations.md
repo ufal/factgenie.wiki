@@ -43,14 +43,17 @@ Let us now look into the steps 3 and 4 in more details.
 ### 🛠️ Configuring the campaign
 
 The fields you need to configure are the following:
-- `Examples per batch`: The number of examples each annotator will see.
-- `Shuffle  outputs`: How to shuffle outputs before batching:   
-  - `dataset-level` shuffles all the outputs in the dataset,
+- **Annotator instructions**: The instructions that will be shown to the annotators. You can use Markdown syntax here.
+- **Show overlay**: Whether to show an introductory message with the instructions.
+- **Annotator prompt**: The message shown right before the annotated text, such as "Please annotate all the errors in the text:"
+- **Final message**: The message shown after the annotator has submitted the annotations. You can use Markdown syntax here. You should include the completion code here. [Here](https://researcher-help.prolific.com/hc/en-gb/articles/360009223173-Data-collection#h_01HDJXW21T4R05T9YTD10GKMXY) you can find a detailed guide for Prolific.
+- **Examples per batch**: The number of examples each annotator will see.
+- **Shuffle  outputs**: How to shuffle outputs before batching:   
+  - `dataset-level`: shuffles all the outputs in the dataset,
   - `example-level`: shuffles the outputs for each example, keeping the order of examples.
-- `Idle time (minutes)`: The time after which an unfinished example can be re-assigned to a new annotator.
-- `Completion code`: The code that will be shown to the annotator after submitting the annotations. 
-    - [Here](https://researcher-help.prolific.com/hc/en-gb/articles/360009223173-Data-collection#h_01HDJXW21T4R05T9YTD10GKMXY) you can find a detailed guide for Prolific.
-- `Annotation categories`: The categories you want the annotators to annotate along with the corresponding colors.
+- **Idle time (minutes)**: The time after which an unfinished example can be re-assigned to a new annotator.
+- **Annotation categories**: The categories you want the annotators to annotate along with the corresponding colors.
+- **Flags (advanced)**: Additional information that you can collect from the annotators for each example. Each flag will be displayed as a checkbox.
 
 ### 📚️ Configuring the data
 In the next step, you can select the datasets and splits you want to annotate.

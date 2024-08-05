@@ -78,4 +78,4 @@ Most of the times, you can keep this value empty.
 
 However, if your app is deployed behind a reverse proxy, you may need to manually set the subdirectory here.
 
-> Example: factgenie is deployed at `https://public-server.com/demos/factgenie`. In that case, you need to set the `host_prefix` to "/demos/factgenie".
+**Example**: factgenie is deployed at `https://public-server.com/demos/factgenie`. In that case, you need to set the `host_prefix` to "/demos/factgenie".
