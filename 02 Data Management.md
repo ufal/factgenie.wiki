@@ -91,7 +91,7 @@ For adding the model outputs through the web interface, prepare a plain text fil
 
 ... output for example N ...
 ```
-If the text contains newlines, make sure to escape them with `\\n`.
+If the text contains newlines, denote them with `\n`.
 
 In factgenie, navigate to `/model_outputs` and select **Upload outputs**. In the modal window, select the corresponding dataset and split, and input a unique identifier for the outputs.
 
@@ -124,7 +124,7 @@ This is the web interface for managing datasets that you can find under `/datase
 
 Analogically, you can find the interface for managing model outputs under `/model_outputs`.
 
-As we said previously, you can use the web interface for adding new dataset and outputs (as long as they are in a pre-defined format). You can also delete the datasets or model outputs, export the dataset, and display the dataset description.
+As said previously, you can use the web interface for adding new dataset and outputs (as long as they are in a pre-defined format). You can also delete the datasets or model outputs, export the dataset, and display the dataset description.
 
 You can also click through to view the datasets and model outputs on the `/browse` page:
 
@@ -147,7 +147,7 @@ datasets:
     - <splitN>
     type: {json,table,text,default} # for now determines only an overview icon
 ```
-You can manage the datasets by editing this file. Note that you may need to restart the factgenie server after the edit.
+You can manage the datasets by editing this file. Note that you need to restart the factgenie server after the edit.
 
 
 ## 🎈 Example Datasets

@@ -48,6 +48,7 @@ The fields you need to configure are the following:
 - **Annotator prompt**: The message shown right before the annotated text, such as "Please annotate all the errors in the text:"
 - **Final message**: The message shown after the annotator has submitted the annotations. You can use Markdown syntax here. You should include the completion code here. [Here](https://researcher-help.prolific.com/hc/en-gb/articles/360009223173-Data-collection#h_01HDJXW21T4R05T9YTD10GKMXY) you can find a detailed guide for Prolific.
 - **Examples per batch**: The number of examples each annotator will see.
+- **Annotation granularity**: The smallest unit annotators can annotate (words / characters).
 - **Shuffle  outputs**: How to shuffle outputs before batching:   
   - `dataset-level`: shuffles all the outputs in the dataset,
   - `example-level`: shuffles the outputs for each example, keeping the order of examples.

@@ -6,13 +6,19 @@
 Installing the package locally is simple:
 
 1) Make sure you have Python 3.10 and pip.
-2) Install the editable Python package:
-```
+2) Clone the repository.
+2) Install the factgenie as an editable Python package:
+```bash
 pip install -e .
 ```
-3) Set up the username and password in the configuration file (see below).
-4) Start the local web server:
+3) Activate the configuration file:
+```bash
+mv factgenie/config_TEMPLATE.yml factgenie/config.yml
+
+# do not forget to set up username and password (see below for instructions)
 ```
+4) Start the local web server:
+```bash
 factgenie run --host=127.0.0.1 --port 8890
 ```
 5) Fire up the web interface: open  http://127.0.0.1:8890 in your browser and log in 🔥

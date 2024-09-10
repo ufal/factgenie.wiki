@@ -53,7 +53,7 @@ The placeholders will be replaced with the actual values for each example.
 
 ❗️Make sure you double-escape **other curly braces** in our prompt to prevent errors.
 
-We also need to parse the model response. Even though we force-decode JSON response with API parameters , you still need to **ask the model to produce JSON outputs in a specific format**:
+Factgenie also needs to parse the model response. Even our example API calls force-decode JSON response with API parameters , you still need to **prompt the model to produce JSON outputs in a specific format**:
   ```
   {
     "annotations": [
