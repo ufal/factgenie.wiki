@@ -7,7 +7,7 @@ For collecting the annotations from human crowd workers, you typically need to:
 
 Factgenie supports both of these!
 
-<img src="img/human_eval_scheme.png" width="100%" style="margin-bottom: 10px" alt="Main screen" />
+<img src="img/human_eval_scheme.png" width="100%" style="margin-bottom: 10px" alt="Human eval" />
 
 
 
@@ -82,7 +82,7 @@ After the campaign is created, the selected examples will be listed in `factgeni
 ### 👁️‍🗨️ Preview the page
 The created campaign will appear in the list of campaigs:
 
-<img src="img/list.png" width="100%" style="margin-bottom: 10px" alt="Main screen" />
+<img src="img/list.png" width="100%" style="margin-bottom: 10px" alt="List of campaigns" />
 
 You can now preview the annotation page by clicking on the 👁️‍🗨️ icon. If a crowdworker opens this page, the corresponding batch of examples will be assigned to them.
 

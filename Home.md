@@ -9,6 +9,7 @@ These guides and tutorials will help you with using factgenie:
 | 🗂️ [Data Management](02-Data-Management)                     | How to manage datasets and model outputs.         |
 | 🤖 [LLM Annotations](03-LLM-Annotations)                     | How to annotate outputs using LLMs.               |
 | 👥 [Crowdsourcing Annotations](04-Crowdsourcing-Annotations) | How to annotate outputs using human crowdworkers. |
-| 🧑‍💻 [Developer Notes](05-Developer-Notes)                     | How to contribute to the framework.               |
+| ✍️ [Generating Outputs](05-Generating-Outputs)               | How to generate outputs using LLMs.               |
+| 🧑‍💻 [Developer Notes](06-Developer-Notes)                     | How to contribute to the framework.               |
 
  

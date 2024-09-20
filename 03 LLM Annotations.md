@@ -12,12 +12,12 @@ The LLMs need to run externally: factgenie will query them through an API. Curre
 
 You can also integrate factgenie with any API as long as you can decode the response in JSON format: see [factgenie/metrics.py](../blob/main/factgenie/metrics.py). We welcome your contributions!
 
-## 🚦 Setting up an LLM eval
+## 🚦 Setting up an LLM evaluation campaign
 
 You can easily set up a new LLM eval (i.e., a campaign using LLMs for annotations) through the web interface:
 
 
-1. Go to `/llm_eval` and click on **New LLM eval**.
+1. Go to `/llm_campaign?mode=llm_eval` and click on **New LLM campaign**.
 2. Insert a unique campaign ID .
 3. Configure the LLM evaluator.
 4. Select the datasets and splits you want to annotate.
