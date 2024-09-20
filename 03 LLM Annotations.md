@@ -2,7 +2,7 @@
 # LLM Annotations
 With factgenie, you can query LLMs to annotate spans in the generated outputs:
 
-<img src="img/llm_eval_scheme.png" width="100%" style="margin-bottom: 10px" alt="Main screen" />
+<img src="img/llm_eval_scheme.png" width="100%" style="margin-bottom: 10px" alt="LLM eval scheme" />
 
 
 ## ✨ LLM APIs
@@ -14,7 +14,7 @@ You can also integrate factgenie with any API as long as you can decode the resp
 
 ## 🚦 Setting up an LLM eval
 
-You can easily set up a new LLM eval through the web interface:
+You can easily set up a new LLM eval (i.e., a campaign using LLMs for annotations) through the web interface:
 
 
 1. Go to `/llm_eval` and click on **New LLM eval**.
@@ -34,8 +34,8 @@ The fields you need to configure are the following:
 - **System message**: For OpenAI API, this will be sent in the `system_message` parameter.
 - **API URL**: For Ollama API, this is the API URL, e.g. `http://my-server.com:11434/api/generate`. The parameter is ignored for OpenAI API.
 - **Model arguments**: Additional arguments for the model API.
-- **Annotation categories**: Names and colors of the categories want to annotates. You need to specify the details in the prompt (see below for details). The colors will be later used for the highlights in the web interface.
-- **Extra arguments**: Additional arguments for the metric.
+- **Annotation categories**: Names and colors of the categories you want to annotate. You need to specify the details about the categories in the prompt (see below for details). The colors will be later used for the highlights in the web interface.
+- **Extra arguments**: Additional arguments for the metric class.
 
 
 The pre-defined YAML configurations for LLM campaigns are stored in [factgenie/config/llm-eval](../blob/main/factgenie/config/llm-eval). If you wish, you can also edit these files manually. You can also save the configuration in a YAML file through the web interface.
@@ -51,9 +51,9 @@ If you wish to include the input data and the generated output in the prompt, us
   
 The placeholders will be replaced with the actual values for each example. 
 
-❗️Make sure you double-escape **other curly braces** in our prompt to prevent errors.
+❗️Make sure you escape **other curly braces** (using ``{{`` and ``}}``) in the prompt to prevent errors with string formatting.
 
-Factgenie also needs to parse the model response. Even our example API calls force-decode JSON response with API parameters , you still need to **prompt the model to produce JSON outputs in a specific format**:
+Factgenie also needs to parse the model response. Even though our example API calls should return a valid JSON, you still need to **prompt the model to produce JSON outputs in a specific format**:
   ```
   {
     "annotations": [
@@ -92,20 +92,22 @@ The provided examples should help you with setting up the prompt.
 ### 📚️ Configuring the data
 In the next step, you can select the datasets and splits you want to annotate.
 
-Note that for make the selection process easier, we use a cartesian product of the selected datasets, splits, and model outputs (existing combinations only).
+Note that for make the selection process easier, we always select a cartesian product of the selected datasets, splits, and model outputs (existing combinations only).
 
-You can check the selected combinations in the box below.
+You can then filter the selected combinations in the box below.
+
+<img src="img/data_selection.png" width="60%" style="margin-bottom: 10px" alt="Data selection" />
 
 After the campaign is created, the selected examples will be listed in `factgenie/annotations/<llm-eval-id>/db.csv`. You can edit this file before starting the campaign if you wish to customize the data selection further.
 
 ## 🤖 Running a LLM eval
 After the LLM evaluation campaign is created, it should appear in the list on the `/llm_eval` page:
 
-<img src="img/llm_eval.png" width="100%" style="margin-bottom: 10px" alt="Main screen" />
+<img src="img/llm_eval.png" width="100%" style="margin-bottom: 10px" alt="LLM eval" />
 
 Now you need to go to the campaign details and run the evaluation. The annotated examples will be marked as `finished`:
 
-<img src="img/llm_eval_detail.png" width="70%" style="margin-bottom: 10px" alt="Main screen" />
+<img src="img/llm_eval_detail.png" width="70%" style="margin-bottom: 10px" alt="LLM eval detail" />
 
 You can view the annotations from the model as soon as they are received.
 

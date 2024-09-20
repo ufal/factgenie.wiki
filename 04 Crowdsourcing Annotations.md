@@ -5,7 +5,7 @@ For collecting the annotations from human crowd workers, you typically need to:
 - prepare **user-friendly web interface** for collecting the annotations,
 - **monitor the progress** of the crowdworkers.
 
-👉️ With factgenie, you won't need to spend almost any time with any of these!
+Factgenie supports both of these!
 
 <img src="img/human_eval_scheme.png" width="100%" style="margin-bottom: 10px" alt="Main screen" />
 
@@ -42,7 +42,7 @@ Let us now look into the steps 3 and 4 in more details.
 
 ### 🛠️ Configuring the campaign
 
-The fields you need to configure are the following:
+The fields you can configure are the following:
 - **Annotator instructions**: The instructions that will be shown to the annotators. You can use Markdown syntax here.
 - **Show overlay**: Whether to show an introductory message with the instructions.
 - **Annotator prompt**: The message shown right before the annotated text, such as "Please annotate all the errors in the text:"
@@ -50,11 +50,22 @@ The fields you need to configure are the following:
 - **Examples per batch**: The number of examples each annotator will see.
 - **Annotation granularity**: The smallest unit annotators can annotate (words / characters).
 - **Shuffle  outputs**: How to shuffle outputs before batching:   
-  - `dataset-level`: shuffles all the outputs in the dataset,
-  - `example-level`: shuffles the outputs for each example, keeping the order of examples.
+  - `Shuffle all`
+    - Each annotator will see a random subset of model outputs in the campaign.
+  - `Sort by example id, shuffle model outputs`
+    - Outputs for a single example will be grouped together and shuffled.
+    - PRO TIP 💡: if you also set batch size to the # of model outputs for each example, each annotator will see a shuffled set of model outputs for a single example.
+  - `Sort by example id, keep the order of model outputs`: sort examples by the example index, keep the order of model outputs.
+    -  Outputs for a single example will be grouped together (no shuffling).
+    - Similar to the previous option, only the model outputs will not be shuffled. This is not recommended for blind system ranking, as the annotators could distinguish the ,odel by their order.
+  - `Keep the default order`: Keep all examples and setups in the default order.
+    - Each annotator will see (a subset of) the outputs of a single model in the increasing number of example index.
 - **Idle time (minutes)**: The time after which an unfinished example can be re-assigned to a new annotator.
 - **Annotation categories**: The categories you want the annotators to annotate along with the corresponding colors.
-- **Flags (advanced)**: Additional information that you can collect from the annotators for each example. Each flag will be displayed as a checkbox.
+- **Advanced**
+  - Additional information that you can collect from the annotators for each example. 
+  - **Flags**: True / false statements. Each flag will be displayed as a checkbox.
+  - **List of options**: Lists of comma-delimited options. Each list will be displayed as a slider or a select box.
 
 ### 📚️ Configuring the data
 In the next step, you can select the datasets and splits you want to annotate.
@@ -63,46 +74,42 @@ Note that for make the selection process easier, we use a cartesian product of t
 
 You can check the selected combinations in the box below.
 
+<img src="img/data_selection.png" width="60%" style="margin-bottom: 10px" alt="Data selection" />
+
 After the campaign is created, the selected examples will be listed in `factgenie/annotations/<campaign-id>/db.csv`. You can edit this file before starting the campaign if you wish to customize the data selection further.
-
-### 📜 Preparing the instructions
-After the campaign is created, it should appear in the list:
-
-<img src="img/list.png" width="100%" style="margin-bottom: 10px" alt="Main screen" />
-
-
-**However, the campaign is not ready yet:** you first need to customize the page with instructions.
-
-
-To customize the annotation page, go to `factgenie/templates/campaigns/<your_campaign_id>` and modify the `annotate.html` file. 
-
-You will typically need to write custom instructions for the crowd workers, include Javascript libraries necessary for rendering your inputs, or write custom Javascript code.
-
-You can get inspired by the [instructions for the example campaign](https://github.com/kasnerz/factgenie/blob/714d79e0c9c8d815a0c38912db3d42a836e358e0/factgenie/templates/campaigns/quintd1-human/instructions.html) in `factgenie/templates/campaigns/`.
-
-
-<img src="img/page.png" width="100%" style="display: flex; margin: auto;" alt="Main screen" />
 
 
 ### 👁️‍🗨️ Preview the page
-You can now preview the annotation page by clicking on the 👁️‍🗨️ icon. If a crowd worker opens this page, the corresponding batch of examples will be assigned to them.
+The created campaign will appear in the list of campaigs:
+
+<img src="img/list.png" width="100%" style="margin-bottom: 10px" alt="Main screen" />
+
+You can now preview the annotation page by clicking on the 👁️‍🗨️ icon. If a crowdworker opens this page, the corresponding batch of examples will be assigned to them.
 
 Submit the annotations from the Preview page (and delete the resulting files) to ensure that everything works from your point of view.
 
-
 Since we are using the dummy `PROLIFIC_PID` parameter (`test`), we can preview the page and submit annotations without having this particular batch assigned.
 
+### 📜 Customizing the annotation page
+
+To customize the annotation page, go to `factgenie/templates/campaigns/<your_campaign_id>` and modify the `annotate.html` file.
+
+Make sure that everything works as intended using Preview.
+
 ## 👥 Running the crowdsourcing campaign
-For running the campaign, you need to run the **server with a public URL** so that it is accessible to the crowdworkers (for example through the server of your institution).
+For running the campaign, you need to run the **server with a public URL** so that it is accessible to the crowdworkers.
 
 You may need to set the `host_prefix` to make factgenie work behind a reverse proxy. See the section Configuration file on the [Setup page](../wiki/01-Setup) for more information.
 
+Once factgenie is running, you can get the link for the crowdsourcing page in the campaign detail page:
 
-Once factgenie is running, you can get the link for the crowdsourcing page in the campaign detail page. Use this URL when setting up the campaign on the crowdsourcing service.
+<img src="img/page_link.png" width="80%" style="display: flex; margin: auto;" alt="Page link" />
+
+Use this URL when setting up the campaign on the crowdsourcing service.
 
 On the campaign detail page, you can also monitor how individual batches get assigned and completed.
 
-You can immediately view the collected annotations on the `/browse` page. The annotations from each campaign can be selected in the drop-down menu above model outputs.
+You can immediately view the collected annotations on the `/browse` page. The annotations from each campaign can be selected using toggle buttons above model outputs.
 
-<img src="img/annot.png" width="60%" style="display: flex; margin: auto;" alt="Main screen" />
+<img src="img/annot.png" width="60%" style="display: flex; margin: auto;" alt="Annotations" />
 

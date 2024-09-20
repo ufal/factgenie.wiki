@@ -6,7 +6,7 @@ Here, we will add notes that will help you to make meaningful contributions to f
 ## 🧑‍💻 Contributing
 Please, report any bugs or enhancement ideas to [Github issues](https://github.com/kasnerz/factgenie/issues) with appropriate tags.
 
-If you wish to implement your own change, please fork the repository and make a pull request.
+If you wish to implement your own change, please **fork the repository** and make a pull request.
 
 ## ⚫️ Code style
 We use `black` for code formatting. You can install it with `pip install black` and run it with `black .` in the root directory of the repository.

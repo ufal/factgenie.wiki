@@ -1,28 +1,24 @@
 # Data Management
 
 ## 📔 Terminology
-Before you start using factgenie, you need to have a **dataset** and the corresponding **generated outputs**. You will need to load each of these separately into factgenie.
-
-We assume that you already have these from your previous experiments.
+Before you start using factgenie, you need to have a **dataset** you will be working with. You also need to obtain the corresponding **generated outputs**. 
 
 Let us first dive into these concepts!
 
 ### 📊 Dataset
 
-A **dataset** is one of the basic concepts in factgenie. It is represented by a Python class that can load the input data, visualize them, and manage the corresponding outputs. 
+A **dataset** is represented by a Python class. The class can load the examples (from the local filesystem or from another location), visualize them, and manage the corresponding outputs. 
 
-Each dataset contains one or more **splits**. For example, a dataset can have `train`, `dev` and `test` splits, as it is common in a machine learning setup. Note that in factgenie, the splits can be named arbitrarily: they will only serve us for a more fine-grained data division.
+Each dataset contains one or more **splits**. For example, a dataset can have `train`, `dev` and `test` splits, as it is common in a machine learning setup. The splits can be named arbitrarily – they only serve for a more fine-grained data division.
 
-Each split contains 1 to N **examples**. The examples are our "input data": the data that were presented to the model to generate the output. More importantly, it is something that will help the annotators to assess the factual accuracy of the output. 
+Each split contains 1 to N **examples**. The examples are our "input data": the data that were presented to the model to generate the output. It is also something that will help the annotators to assess the factual accuracy of the output. 
 
-How can the examples look like? Generally, the examples can be anything that can be displayed in the web interface, from plain text to images, tables, or charts. However, if you are not that familiar with Python and want to use one of the pre-defined data loaders, you will need to get by with one of the several basic data formats.
-
-<!-- Note that you **can use factgenie to visualize the dataset** itself, i.e., without having any outputs (but not vice versa). -->
+How can the examples look like? Generally, the examples can be anything that can be displayed in the web interface, from plain text to images, tables, or charts. If you are not that familiar with Python and want to use one of the pre-defined data loaders, you need to choose from the several basic data formats we provide the loaders for.
 
 ### 📄 Generated outputs
-The **generated outputs** are plain text strings corresponding to input examples.
+**Generated outputs** are plain text strings corresponding to input examples.
 
-Each output was generated with a specific **setup**, for example a LLM with a particular prompt and a set of hyperparameters.
+Each output was generated with a specific **setup**, for example with a LLM with a particular prompt and a set of hyperparameters.
 
 Later, we will learn how to annotate the outputs, i.e. assign categories to specific text spans.
 
@@ -34,7 +30,7 @@ Here is a brief overview of the concepts as displayed on the Browse page in the 
 
 
 ## 🗂️ Adding datasets
-There are two ways how to integrate your data into factgenie:
+There are two ways how to add your data to factgenie:
 - **basic:** using pre-defined data loaders
 - **advanced:** using custom data loaders
 
@@ -74,10 +70,11 @@ To make your job easier, we provide a set of example data loaders in [factgenie/
 
 ## 🗒️ Adding model outputs
 
-Similarly to the procedure of addding datasets, there are two ways to add model outputs to factgenie:
+There are three ways of adding model outputs to factgenie:
 
-- through the web interface,
-- manually.
+- uploading existing outputs through the web interface,
+- uploading existing outputs manually,
+- generating the outputs directly within factgenie.
 
 ### 🕸️ Web interface
 For adding the model outputs through the web interface, prepare a plain text file with one output per line: 
@@ -91,7 +88,7 @@ For adding the model outputs through the web interface, prepare a plain text fil
 
 ... output for example N ...
 ```
-If the text contains newlines, denote them with `\n`.
+If the text contains newlines, escape them with `\n`.
 
 In factgenie, navigate to `/model_outputs` and select **Upload outputs**. In the modal window, select the corresponding dataset and split, and input a unique identifier for the outputs.
 
@@ -115,14 +112,18 @@ The JSON file with the outputs needs to have the following structure:
 ```
 You can optionally include any other fields in the JSON file.
 
-## 👨‍🔧 Managing datasets and model outputs
-Factgenie provides a user-friendly web interface for managing both the datasets and model outputs.
 
-This is the web interface for managing datasets that you can find under `/datasets`:
+### ✍️ Generating
+If you do not have model outputs yet, you can also generate them directly in factgenie.
+
+For more details, see the guide on [Generating Outputs](./05-Generating-Outputs).
+
+
+## 👨‍🔧 Managing datasets and model outputs
+Factgenie provides a user-friendly web interface for managing both the datasets and model outputs on the `/manage` page:
 
 <img src="img/data_management.png" width="100%" style="margin-bottom: 10px" alt="Main screen" />
 
-Analogically, you can find the interface for managing model outputs under `/model_outputs`.
 
 As said previously, you can use the web interface for adding new dataset and outputs (as long as they are in a pre-defined format). You can also delete the datasets or model outputs, export the dataset, and display the dataset description.
 
@@ -147,7 +148,7 @@ datasets:
     - <splitN>
     type: {json,table,text,default} # for now determines only an overview icon
 ```
-You can manage the datasets by editing this file. Note that you need to restart the factgenie server after the edit.
+You can also manage the datasets manually by editing this file. Note that you need to restart the factgenie server after the edit.
 
 
 ## 🎈 Example Datasets
@@ -164,5 +165,5 @@ Here is an overview:
 
 If you do not want to have the datasets in factgenie, you can remove them through the web interface.
 
-You can also remove them manually: `cd factgenie && rm -r data/* outputs/* annotations/*`. 
+You can also remove them manually along with the precomputed example annotations: `cd factgenie && rm -r data/* outputs/* annotations/*`. 
 

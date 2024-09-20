@@ -5,15 +5,16 @@
 ## 🔧 Manual installation
 Installing the package locally is simple:
 
-1) Make sure you have Python 3.10 and pip.
+1) Make sure you have Python>=3.10 and pip.
 2) Clone the repository.
 2) Install the factgenie as an editable Python package:
 ```bash
 pip install -e .
 ```
-3) Activate the configuration file:
+3) Activate the configuration files:
 ```bash
-mv factgenie/config_TEMPLATE.yml factgenie/config.yml
+cp factgenie/loaders/datasets_TEMPLATE.yml factgenie/loaders/datasets.yml
+cp factgenie/config_TEMPLATE.yml factgenie/config.yml
 
 # do not forget to set up username and password (see below for instructions)
 ```
@@ -85,3 +86,14 @@ Most of the times, you can keep this value empty.
 However, if your app is deployed behind a reverse proxy, you may need to manually set the subdirectory here.
 
 **Example**: factgenie is deployed at `https://public-server.com/demos/factgenie`. In that case, you need to set the `host_prefix` to "/demos/factgenie".
+
+
+## ⚡️ Deployment
+For deploying factgenie, you can use [gunicorn](https://flask.palletsprojects.com/en/3.0.x/deploying/gunicorn/):
+```
+gunicorn -b :9989 -w 1 --threads 8 factgenie.cli:create_app
+```
+
+If you are using nginx, we recommend you to set `proxy_buffering` to `off` (see this [discussion](https://stackoverflow.com/questions/33965337/streaming-server-issue-with-gunicorn-and-flask-and-nginx)) for the live updates to work.
+
+Make sure you specify a sufficient number of threads (`--threads`) for servicing the web server and running the campaigns.
