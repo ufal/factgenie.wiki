@@ -76,7 +76,7 @@ There are three ways of adding model outputs to factgenie:
 - uploading existing outputs manually,
 - generating the outputs directly within factgenie.
 
-### 🕸️ Web interface
+### 🕸️ Via web interface
 For adding the model outputs through the web interface, prepare a plain text file with one output per line: 
 
 ```
@@ -113,7 +113,7 @@ The JSON file with the outputs needs to have the following structure:
 You can optionally include any other fields in the JSON file.
 
 
-### ✍️ Generating
+### ✍️ By generating
 If you do not have model outputs yet, you can also generate them directly in factgenie.
 
 For more details, see the guide on [Generating Outputs](./05-Generating-Outputs).

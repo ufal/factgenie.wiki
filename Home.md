@@ -3,13 +3,14 @@
 These guides and tutorials will help you with using factgenie:
 
 
-| Topic                                                       | Description                                       |
-| ----------------------------------------------------------- | ------------------------------------------------- |
-| 🔧 [Setup](01-Setup)                                         | How to install factgenie.                         |
-| 🗂️ [Data Management](02-Data-Management)                     | How to manage datasets and model outputs.         |
-| 🤖 [LLM Annotations](03-LLM-Annotations)                     | How to annotate outputs using LLMs.               |
-| 👥 [Crowdsourcing Annotations](04-Crowdsourcing-Annotations) | How to annotate outputs using human crowdworkers. |
-| ✍️ [Generating Outputs](05-Generating-Outputs)               | How to generate outputs using LLMs.               |
-| 🧑‍💻 [Developer Notes](06-Developer-Notes)                     | How to contribute to the framework.               |
+| Topic                                                       | Description                                        |
+| ----------------------------------------------------------- | -------------------------------------------------- |
+| 🔧 [Setup](01-Setup)                                         | How to install factgenie.                          |
+| 🗂️ [Data Management](02-Data-Management)                     | How to manage datasets and model outputs.          |
+| 🤖 [LLM Annotations](03-LLM-Annotations)                     | How to annotate outputs using LLMs.                |
+| 👥 [Crowdsourcing Annotations](04-Crowdsourcing-Annotations) | How to annotate outputs using human crowdworkers.  |
+| ✍️ [Generating Outputs](05-Generating-Outputs)               | How to generate outputs using LLMs.                |
+| 📊 [Analyzing Annotations](06-Analyzing-Annotations)         | How to obtain statistics on collected annotations. |
+| 🧑‍💻 [Developer Notes](07-Developer-Notes)                     | How to contribute to the framework.                |
 
  
