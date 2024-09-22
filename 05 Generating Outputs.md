@@ -53,3 +53,28 @@ To export the outputs from the campaign, wait until the campaign is finished and
 After filling the setup name, factgenie converts the campaign outputs into full-featured model outputs that can be viewed and managed:
 
 <img src="img/llm_gen_output.png" width="60%" style="margin-bottom: 10px" alt="LLM generation output" />
+
+
+## 💻 Command line interface
+Alternatively, you can run a generation campaign from the command line using `factgenie run-llm-campaign`.
+
+First, make sure that you prepared a `.yaml` configuration file in `factgenie/config/llm-gen` with corresponding parameters.
+
+Then run the following command:
+
+```bash
+factgenie run-llm-campaign \
+  --mode llm_gen \
+  --campaign_id "campaign_id" \
+  --dataset_id "dataset_id" \
+  --split "split" \
+  --llm_metric_config "config_file_name"
+  [--overwrite]
+```
+
+Example:
+```bash
+factgenie run-llm-campaign --mode llm_gen --campaign_id llm-gen-test --dataset_id quintd1-ice_hockey --split test --setup_id llama2 --llm_metric_config ollama-d2t.yaml
+```
+
+If you use the `--overwrite` flag, any campaign with the existing `campaign_id` will be removed first.

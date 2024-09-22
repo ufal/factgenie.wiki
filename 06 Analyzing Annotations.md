@@ -36,7 +36,7 @@ Note that the page with individual statistics for each campaign can be also open
 
 This interface provides a way to compute inter-annotator agreement among span labels in pairs of campaigns:
 
-<img src="img/analysis_inter.png" width="100%" style="margin-bottom: 10px" alt="Analysis inter-annotator agreement" />
+<img src="img/analysis_inter.png" width="100%" style="margin-bottom: 20px" alt="Analysis inter-annotator agreement" />
 
 The agreement is computed only for annotated examples and compatible labels.
 
