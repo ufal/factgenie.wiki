@@ -28,9 +28,6 @@ You will not find here the *Annotation categories* as they are not needed for ge
 #### 💬 Configuring the prompt
 For including the input data in the prompt, use the `{data}` placeholder.
 
-❗️Make sure you escape **other curly braces** (using ``{{`` and ``}}``) in the prompt to prevent errors with string formatting.
-
-
 The model outputs are received as a plain text, so you do not need to provide any specific instructions in the prompt.
 
 ## 🤖 Running a LLM generation campaign

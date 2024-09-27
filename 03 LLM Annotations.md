@@ -51,8 +51,6 @@ If you wish to include the input data and the generated output in the prompt, us
   
 The placeholders will be replaced with the actual values for each example. 
 
-❗️Make sure you escape **other curly braces** (using ``{{`` and ``}}``) in the prompt to prevent errors with string formatting.
-
 Factgenie also needs to parse the model response. Even though our example API calls should return a valid JSON, you still need to **prompt the model to produce JSON outputs in a specific format**:
   ```
   {
