@@ -7,20 +7,22 @@ Here we provide practical walkthroughs of using factgenie. For general documenta
 Our **running example** will be the [the dataset from Shared Task in Evaluating Semantic Accuracy](https://github.com/ehudreiter/accuracySharedTask), which contains statistics from basketball games and model-generated basketball reports.
 
 
-👉️ *We assume that you already managed to install and run factgenie. If not, first follow the instructions in [Setup](./02-Data-Management) and return here later.*
+💡 *We assume that you already managed to install and run factgenie. If not, first follow the instructions in [Setup](./02-Data-Management) and return here later.*
 
 **List of tutorials**
-| Title                                                                                | Description                                                                                   |
-| ------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------- |
-| [🏀 Tutorial #1: Importing a custom dataset](#-tutorial-1-importing-a-custom-dataset) | Loading an existing dataset along with the correponding model outputs into the web interface. |
-| [💬 Tutorial #2: Generating outputs](#-tutorial-2-generating-outputs)                 | Using a locally running LLM for generating custom outputs for the dataset.                    |
-
+| Title                                                                                                            | Description                                                           |
+| ---------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| [🏀 Tutorial #1: Importing a custom dataset](#-tutorial-1-importing-a-custom-dataset)                             | Loading an existing dataset and model outputs into the web interface. |
+| [💬 Tutorial #2: Generating outputs](#-tutorial-2-generating-outputs)                                             | Using a local LLM for generating custom outputs for the dataset.      |
+| [📊 Tutorial #3: Customizing data visualization](#-tutorial-3-customizing-data-visualization)                     | Creating a custom dataset class for better data visualization.        |
+| [🤖 Tutorial #4: Annotating outputs with an LLM](#-tutorial-4-annotating-outputs-with-an-llm)                     | Using an external LLM for annotating the generated outputs.           |
+| [👨‍💼 Tutorial #5: Annotating outputs with human annotators](#-tutorial-5-annotating-outputs-with-human-annotators) | Using crowdworkers for annotating the generated outputs.              |
 
 ## 🏀 Tutorial #1: Importing a custom dataset
 
 Importing your data into factgenie can be very simple. 
 
-In our case, we will use one of the pre-defined loaders for importing the dataset. Specifically, we will use the loader for JSONL files.
+In our case, we will use one of the pre-defined loaders for importing the dataset. Specifically, we will use the loader for JSONL files. To use it, we first need to preprocess the data into the required format.
 
 For the model outputs, we need to create a plain text file containing our outputs, one output per line.
 
@@ -37,7 +39,7 @@ wget "https://raw.githubusercontent.com/ehudreiter/accuracySharedTask/refs/heads
 
 Now let's preprocess our data.
 
-We will first gather lists of inputs and outputs:
+We need to gather inputs and outputs:
 
 ```python
 import pandas as pd
@@ -186,3 +188,203 @@ A few comments regarding the configuration:
 - We pass the model several arguments which control the generation process. Note especially the `num_ctx` parameter which enlarges the size of the input context window . **The size is [set by default to 2048](https://github.com/ollama/ollama/blob/main/docs/faq.md#how-can-i-specify-the-context-window-size), which would truncate our input!**
 
 ### Running a campaign
+To run the generated campaign, we click on the campaign name:
+
+<img src="img/tut11.png" width="100%" style="margin-bottom: 10px" alt="Generation campaigns" style="border: 1mm solid;">
+
+and select "Run generation":
+
+<img src="img/tut12.png" width="100%" style="margin-bottom: 10px" alt="Generation detail" style="border: 1mm solid;">
+
+As soon as the LLM starts generating outputs, we can see the outputs in the respective rows:
+
+<img src="img/tut13.png" width="100%" style="margin-bottom: 10px" alt="Generated output" style="border: 1mm solid;">
+
+Note that the outputs are **not** yet available on the Browse page. To make them available, we first need use the *Export as model outputs* button on the detail page 👇️
+
+<img src="img/tut14.png" width="70%" style="margin-bottom: 10px" alt="Export" style="border: 1mm solid;">
+
+Once we do that, we can see our generated outputs alonside each example:
+
+<img src="img/tut15.png" width="100%" style="margin-bottom: 10px" alt="Browse" style="border: 1mm solid;">
+
+
+## 📊 Tutorial #3: Customizing data visualization
+
+You may have noticed that our data representation is not optimal. The raw data is too long to fit the regular model context size and the rendered tables look a bit disordered.
+
+In this part, we will define a custom data loader that will help us solve these issues.
+
+*💡 To follow this part of the tutorial, you need to be able to access the factgenie source files. Make sure that you have installed factgenie as an editable package (`pip install -e .`).*
+
+
+### Creating a custom dataset loader
+
+
+First, we go to `datasets_local.yaml` and change the class name:
+
+```yaml
+rotowire-shared-task:
+  class: rotowire_shared_task.RotowireSharedTask
+```
+That tells us that our dataset is loaded with a class `RotowireSharedTask` in `loaders/rotowire_shared_task.py`. We will now proceed to implement this class.
+
+Our class will implement two methods: `load_examples(split, data_path)` and `render(example)`.
+
+The idea is that we will:
+1. Transform each JSONL object into a set of Markdown tables, serving us as a compact model input.
+2. Render the Markdown tables in HTML, serving us as input visualization for human annotators.
+
+
+### Representing examples as Markdown tables
+Our `load_examples()` method will look like this:
+
+```python
+from factgenie.loaders.dataset import Dataset
+import markdown
+import json
+
+class RotowireSharedTask(Dataset):
+  def load_examples(self, split, data_path):
+      examples = []
+
+      with open(f"{data_path}/{split}.jsonl") as f:
+          lines = f.readlines()
+          for line in lines:
+              j = json.loads(line)
+              summary = self.json_to_markdown_tables(data=j)
+              examples.append(summary)
+
+      return examples
+```
+Our method iterates over the JSONL file and represents each example as a string. The string contains a set of Markdown tables with the game statistics.
+
+The only thing we now need to implement is the `self.json_to_markdown_tables(data)` method that creates the table.
+
+To make our life easier, we consulted a proprietary LLM with a data sample in this case. It came up the following tranformations:
+
+```python
+import textwrap
+
+def create_game_summary_table(self, data):
+    home_team = f"{data['home_city']} {data['home_name']}"
+    away_team = f"{data['vis_city']} {data['vis_name']}"
+
+    summary_table = textwrap.dedent(
+        f"""\
+        #### Game Summary: {away_team} @ {home_team}
+        | Team        | Quarter 1                            | Quarter 2                            | Quarter 3                            | Quarter 4                            | Final                           |
+        | ----------- | ------------------------------------ | ------------------------------------ | ------------------------------------ | ------------------------------------ | ------------------------------- |
+        | {away_team} | {data['vis_line']['TEAM-PTS_QTR1']}  | {data['vis_line']['TEAM-PTS_QTR2']}  | {data['vis_line']['TEAM-PTS_QTR3']}  | {data['vis_line']['TEAM-PTS_QTR4']}  | {data['vis_line']['TEAM-PTS']}  |
+        | {home_team} | {data['home_line']['TEAM-PTS_QTR1']} | {data['home_line']['TEAM-PTS_QTR2']} | {data['home_line']['TEAM-PTS_QTR3']} | {data['home_line']['TEAM-PTS_QTR4']} | {data['home_line']['TEAM-PTS']} |
+    """
+    )
+    return summary_table
+
+def create_team_stats_table(self, data):
+    home_team = f"{data['home_city']} {data['home_name']}"
+    away_team = f"{data['vis_city']} {data['vis_name']}"
+
+    team_stats_table = textwrap.dedent(
+        f"""\
+        #### Team Statistics
+        | Statistic              | {away_team}                         | {home_team}                          |
+        | ---------------------- | ----------------------------------- | ------------------------------------ |
+        | Field Goal Percentage  | {data['vis_line']['TEAM-FG_PCT']}%  | {data['home_line']['TEAM-FG_PCT']}%  |
+        | Three Point Percentage | {data['vis_line']['TEAM-FG3_PCT']}% | {data['home_line']['TEAM-FG3_PCT']}% |
+        | Free Throw Percentage  | {data['vis_line']['TEAM-FT_PCT']}%  | {data['home_line']['TEAM-FT_PCT']}%  |
+        | Rebounds               | {data['vis_line']['TEAM-REB']}      | {data['home_line']['TEAM-REB']}      |
+        | Assists                | {data['vis_line']['TEAM-AST']}      | {data['home_line']['TEAM-AST']}      |
+        | Turnovers              | {data['vis_line']['TEAM-TOV']}      | {data['home_line']['TEAM-TOV']}      |
+    """
+    )
+    return team_stats_table
+
+def create_player_stats_tables(self, data):
+    def create_single_team_table(team_city, box_score):
+        table = textwrap.dedent(
+            f"""\
+            #### {team_city} Player Statistics
+            | Player | Minutes | Points | Rebounds | Assists | Field Goals | Three Pointers | Free Throws | Steals | Blocks | Turnovers |
+            | ------ | ------- | ------ | -------- | ------- | ----------- | -------------- | ----------- | ------ | ------ | --------- |\n"""
+        )
+
+        for pid in box_score["PLAYER_NAME"].keys():
+            if box_score["TEAM_CITY"][pid] == team_city and box_score["MIN"][pid] != "N/A":
+
+                name = f"{box_score['FIRST_NAME'][pid]} {box_score['SECOND_NAME'][pid]}"
+                fg = f"{box_score['FGM'][pid]}/{box_score['FGA'][pid]}"
+                tpt = f"{box_score['FG3M'][pid]}/{box_score['FG3A'][pid]}"
+                ft = f"{box_score['FTM'][pid]}/{box_score['FTA'][pid]}"
+
+                table += f"| {name} | {box_score['MIN'][pid]} | {box_score['PTS'][pid]} | "
+                table += f"{box_score['REB'][pid]} | {box_score['AST'][pid]} | "
+                table += f"{fg} | {tpt} | {ft} | "
+                table += f"{box_score['STL'][pid]} | {box_score['BLK'][pid]} | {box_score['TO'][pid]} |\n"
+
+        return table
+
+    home_table = create_single_team_table(data["home_city"], data["box_score"])
+    away_table = create_single_team_table(data["vis_city"], data["box_score"])
+
+    return f"{home_table}\n{away_table}"
+```
+
+We can now use these methods for the `json_to_markdown_tables()` method:
+```python
+def json_to_markdown_tables(self, data):
+    markdown = f"## NBA Game Report - {data['day']}\n\n"
+    markdown += self.create_game_summary_table(data)
+    markdown += "\n"
+    markdown += self.create_team_stats_table(data)
+    markdown += "\n"
+    markdown += self.create_player_stats_tables(data)
+    return markdown
+```
+
+### Rendering Markdown in HTML
+
+The second method we need to implement is the `render()` method.
+
+As an extra step we add here explanations of the abbreviations:
+
+```python
+def add_explanations(self, html):
+    abbr_mappings = {
+        "Minutes": "The number of minutes played",
+        "Points": "Total points scored",
+        "Rebounds": "Total rebounds (offensive + defensive)",
+        "Assists": "Passes that directly lead to a made basket",
+        "Field Goals": "Shows makes/attempts for all shots except free throws",
+        "Three Pointers": "Shows makes/attempts for shots beyond the three-point line",
+        "Free Throws": "Shows makes/attempts for uncontested shots awarded after a foul",
+        "Steals": "Number of times the player took the ball from the opposing team",
+        "Blocks": "Number of opponents' shots that were blocked",
+        "Turnovers": "Number of times the player lost the ball to the opposing team",
+        "Field Goal Percentage": "The percentage of shots made (excluding free throws)",
+        "Three Point Percentage": "The percentage of three-point shots made",
+        "Free Throw Percentage": "The percentage of free throws made",
+    }
+
+    for term, explanation in abbr_mappings.items():
+        html = html.replace(term, f'<abbr title="{explanation}">{term}</abbr>')
+
+    return html
+```
+
+Our method `render()` method is otherwise principially very simple, as it just uses the Python [markdown](https://python-markdown.github.io/) package to convert the markdown tables to HTML:
+
+```python
+def render(self, example):
+    html = markdown.markdown(example, extensions=["markdown.extensions.tables"])
+    html = html.replace("<table>", '<table class="table table-hover table-sm">')
+    html = self.add_explanations(html)
+
+    return html
+```
+
+And that's it! This is our result 👇️
+
+<img src="img/tut20.png" width="100%" style="margin-bottom: 10px" alt="Browse" style="border: 1mm solid;">
+
+This way, we were able to reduce the number of input tokens approximately 3x. Our table are now also much more descriptive and compact.
