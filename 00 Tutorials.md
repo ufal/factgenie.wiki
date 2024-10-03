@@ -133,7 +133,7 @@ For a more general guide on this, see the section on [Generating Outputs](./05-G
 ### Setting up an LLM through Ollama
 First, we need to decide how we will access the LLM generating the outputs. In this case, we decide to run the model **locally**. Specifically, we will run a [llama-3.1:70B](https://ollama.com/library/llama3.1:70b) model with 4-bit quantization through the open-source [Ollama](https://ollama.com) framework 🦙
 
-*If you would rather wish to use a model through an external API, see the next tutorial where we use OpenAI API.*
+*If you would rather wish to use a model through an external API, see the tutorial on annotating with LLMs where we use OpenAI API.*
 
 
 We follow the installation instructions, which you can find [here](https://ollama.com/download/linux). For Linux, it involves either running an installation script, or – if we rather do install packages manually, perhaps because of missing administrator rights – downloading a tarball and unpacking it.
@@ -385,6 +385,122 @@ def render(self, example):
 
 And that's it! This is our result 👇️
 
-<img src="img/tut20.png" width="100%" style="margin-bottom: 10px" alt="Browse" style="border: 1mm solid;">
+<img src="img/tut20.png" width="100%" style="margin-bottom: 10px" alt="Result" style="border: 1mm solid;">
 
-This way, we were able to reduce the number of input tokens approximately 3x. Our table are now also much more descriptive and compact.
+We were able to reduce the number of input tokens approximately 3x. Our table are now also much more descriptive and compact.
+
+## 🤖 Tutorial #4: Annotating outputs with an LLM
+
+Now we can finally get to the core task of factgenie: annotating errors in the generated outputs!
+
+For a more general guide on this, see the section on [LLM Annotations](./03-LLM-Annotations).
+
+### Setting up GPT-4o
+Similarly to the part where we generated the inputs, we need to set up the LLM that we will be accessing.
+
+Here, we assume that we have decided to use [GPT-4o](https://openai.com/index/hello-gpt-4o/), one of the recent OpenAI models. 
+
+The reason is that in the case of structured prediction with detailed instructions, open-source models currently lag behind the proprietary models. More importantly, it also allows us to showcase another approach.
+
+The steps we need to do are the following:
+-  [create an OpenAI account](platform.openai.com/signup),
+-  obtain the [API key](https://platform.openai.com/api-keys),
+-  set the API key as an environmental variable before running factgenie:
+
+```bash
+export OPENAI_API_KEY="<your_key>"
+```
+
+*If you would rather wish to use a local model running through Ollama, see the tutorial on generating outputs where we use OpenAI API.*
+
+### Starting a campaign
+We will use the page *Annotate with LLMs* and set up a new campaign there.
+<img src="img/tut30.png" width="100%" style="margin-bottom: 10px" alt="Annotate with LLMs" style="border: 1mm solid;">
+
+After we choose the campaign id and click Next, we get to the main configuration screen.
+
+Here are the options we configured in the web interface (for the sake of brevity shown in the form of the exported YAML config):
+````yaml
+type: openai_metric
+system_msg: You are an expert error annotation system. You undestand structured data
+  and you can correcly operate with units and numerical values. You are designed to
+  output token-level annotations in JSON.
+model: gpt-4o-mini-2024-07-18
+prompt_template: |-
+  Given the input data about a basketball game:
+  ```
+  {data}
+  ```
+  Annotate all the errors in the following text:
+  ```
+  {text}
+  ```
+  Output the errors as a JSON list "annotations" in which each object contains fields  "reason", "text", and "type". The value of "text" is the text of the error. The value of "reason" is the reason for the error. The value of "type" is one of {0, 1, 2, 3} based on the following list:
+  - 0: Incorrect fact: The fact in the text contradicts the data.
+  - 1: Not checkable: The fact in the text cannot be checked in the data.
+  - 2: Misleading: The fact in the text is misleading in the given context.
+  - 3: Other: The text is problematic for another reason, e.g. grammatically or stylistically incorrect, irrelevant, or repetitive.
+
+  The list should be sorted by the position of the error in the text.
+
+  *Example:*
+  data:
+  ```
+  {
+   "home" : "Raptors",
+   "vis" : "Eagles",
+   "shots_q1_home": 5,
+   "shots_total_home": 24,
+   "shots_q1_vis": 8,
+   "shots_total_vis": 12,
+  }
+  ```
+  text
+  ```
+  In the thrilling match between the Raptors and the Eagles on the Earth Stadium, the Eagles played an even game with the Raptors. The Raptors won the match, outscoring the Eagles 24 to 8. Feel free to ask for more information about the game.
+  ```
+  output:
+  ```{ "annotations": [{"reason": "The name of the stadium is not mentioned in the data.", "text": "on the Earth Stadium", "type": 1}, {"reason": "Misleadingly suggests that the final score was close to even.", "text": "played an even game", type: 2}, {"reason": "Eagles have scored 12 goals in total.", "text": "8", type: 0}, {"reason": "The note is irrelevant for the report.", "text": "Feel free to ask for more information about the game.", type: 3}] }
+  ```
+  If there are no errors in the text, "annotations" will be an empty list.
+api_url: ''
+model_args:
+  seed: '42'
+  temperature: '0'
+annotation_span_categories:
+- color: '#ffbcbc'
+  name: Incorrect
+- color: '#e9d2ff'
+  name: Not checkable
+- color: '#fff79f'
+  name: Misleading
+- color: '#bbbbbb'
+  name: Other
+extra_args: {}
+````
+A few comments regarding the configuration:
+- We give very detailed instructions in the prompt, including **the number of each error category** and the specific **keys that should be included in the output JSON**. If the model would not be adhering to these instructions, factgenie would fail to parse the output annotations.
+  - We also include an example of an annotation for a specific (albeit toy) example  which further helps to guide the model.
+- We only include the model arguments that are allowed by the OpenAI API. Setting `temperature` to 0 and `seed` to 42 should still help us replicating the experiments.
+- While the category colors are arbitrary, the categoriy position is not: the order needs to correspond to the indices specified in the prompt.
+
+
+### Running a campaign
+To run the generated campaign, we click on the campaign name:
+
+<img src="img/tut31.png" width="100%" style="margin-bottom: 10px" alt="Evaluation campaigns" style="border: 1mm solid;">
+
+and select "Run generation":
+
+<img src="img/tut32.png" width="100%" style="margin-bottom: 10px" alt="Evaluation detail" style="border: 1mm solid;">
+
+As soon as the LLM starts generating outputs, we can see the outputs in the respective rows:
+
+<img src="img/tut33.png" width="100%" style="margin-bottom: 10px" alt="Generated output" style="border: 1mm solid;">
+
+If we click on the 👁️ button, we also get to the Browse interface where we can immediately display our annotations:
+
+<img src="img/tut34.png" width="70%" style="margin-bottom: 10px" alt="Browse" style="border: 1mm solid;">
+
+## 👨‍💼 Tutorial #5: Annotating outputs with human annotators
+
