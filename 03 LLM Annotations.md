@@ -7,10 +7,14 @@ With factgenie, you can query LLMs to annotate spans in the generated outputs:
 
 ## ✨ LLM APIs
 The LLMs need to run externally: factgenie will query them through an API. Currently, factgenie supports the following APIs:
-- [OpenAI API](https://github.com/openai/openai-python) for querying proprietary OpenAI models,
-- [Ollama API](https://ollama.com/) for querying models running locally.
+- **proprietary**:
+  - [OpenAI API](https://github.com/openai/openai-python)
+- **self-hosted:**  
+  - [Ollama API](https://ollama.com/)
+  - [Text Generation Web UI API](https://github.com/oobabooga/text-generation-webui/wiki/12-%E2%80%90-OpenAI-API) (beta)
 
-You can also integrate factgenie with any API as long as you can decode the response in JSON format: see [factgenie/metrics.py](../blob/main/factgenie/metrics.py). We welcome your contributions!
+*💡 In principle, factgenie can operate with any API as long as the response is in JSON format: see [factgenie/metrics.py](../blob/main/factgenie/models.py). If you wish to contribute here, please see the [Contributing](./07-Contributing) guidelines.*
+
 
 ## 🚦 Setting up an LLM evaluation campaign
 
@@ -68,11 +72,13 @@ Factgenie also needs to parse the model response. Even though our example API ca
   -  `TEXT_SPAN` is the actual text snippet from the output.
   -  `ANNOTATION_SPAN_CATEGORY` is a number from the list of annotation categories.
 
+*💡 Optionally, you can also ask the model for the field `reason` (or `note`, which is equivalent), which is a string containing a reasoning trace about the annotation. The content of this field will be visible on hover in the web interface.*
+
 
 For instructing the model about the **annotation categories**, you can include a variant of the following snippet in the prompt (customized to your needs):
 
 ```
-The value of "type" is one of {{0, 1, 2, 3}} based on the following list:
+The value of "type" is one of {0, 1, 2, 3} based on the following list:
 - 0: Incorrect fact: The fact in the text contradicts the data.
 - 1: Not checkable: The fact in the text cannot be checked in the data.
 - 2: Misleading: The fact in the text is misleading in the given context.
@@ -85,7 +91,7 @@ Note that we do not ask for indices since the model cannot reliably index the ou
 
 ❗️ You should ask the model to **order the annotations sequentially** for this algorithm to work properly.
 
-The provided examples should help you with setting up the prompt.
+*💡 The provided examples should help you with setting up the prompt.*
 
 ### 📚️ Configuring the data
 In the next step, you can select the datasets and splits you want to annotate.
@@ -96,10 +102,10 @@ You can then filter the selected combinations in the box below.
 
 <img src="img/data_selection.png" width="60%" style="margin-bottom: 10px" alt="Data selection" />
 
-After the campaign is created, the selected examples will be listed in `factgenie/annotations/<llm-eval-id>/db.csv`. You can edit this file before starting the campaign if you wish to customize the data selection further.
+After the campaign is created, the selected examples will be listed in `factgenie/annotations/<llm-eval-id>/db.csv`. You can edit this file before starting the campaign if you wish to customize the data selection.
 
 ## 🤖 Running a LLM eval
-After the LLM evaluation campaign is created, it should appear in the list on the `/llm_eval` page:
+After the LLM evaluation campaign is created, it will appear in the list on the `/llm_eval` page:
 
 <img src="img/llm_eval.png" width="100%" style="margin-bottom: 10px" alt="LLM eval" />
 

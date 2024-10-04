@@ -11,10 +11,9 @@ Installing the package locally is simple:
 ```bash
 pip install -e .
 ```
-3) Activate the configuration files:
+3) Activate the configuration file:
 ```bash
-cp factgenie/loaders/datasets_TEMPLATE.yml factgenie/loaders/datasets.yml
-cp factgenie/config_TEMPLATE.yml factgenie/config.yml
+cp factgenie/config/config_TEMPLATE.yml factgenie/config/config.yml
 
 # do not forget to set up username and password (see below for instructions)
 ```
@@ -55,7 +54,7 @@ docker compose up -d
 ```
 
 ## ⚙️ Configuration file
-The configuration of factgenie is stored in `factgenie/config.yml`. This file is loaded when factgenie is started.
+The configuration of factgenie is stored in `factgenie/config/config.yml`. This file is loaded when factgenie is started.
 
 Here is an example configuration file:
 ```
@@ -75,7 +74,7 @@ The `login` field contains the username and password needed for accessing the we
 
 ❗️ Make sure to change the default `username` and `password` before deploying the app.
 
-You can also disable the password protection if you do not plan to run a crowdsourcing campaign.
+You can disable the password protection if you do not plan to run a crowdsourcing campaign.
 
 **Host prefix**
 
@@ -85,7 +84,7 @@ Most of the times, you can keep this value empty.
 
 However, if your app is deployed behind a reverse proxy, you may need to manually set the subdirectory here.
 
-**Example**: factgenie is deployed at `https://public-server.com/demos/factgenie`. In that case, you need to set the `host_prefix` to "/demos/factgenie".
+**Example**: factgenie is deployed at `https://public-server.com/demos/factgenie`. In that case, you need to set the `host_prefix` to `/demos/factgenie`.
 
 
 ## ⚡️ Deployment
@@ -97,3 +96,5 @@ gunicorn -b :9989 -w 1 --threads 8 factgenie.cli:create_app
 If you are using nginx, we recommend you to set `proxy_buffering` to `off` (see this [discussion](https://stackoverflow.com/questions/33965337/streaming-server-issue-with-gunicorn-and-flask-and-nginx)) for the live updates to work.
 
 Make sure you specify a sufficient number of threads (`--threads`) for servicing the web server and running the campaigns.
+
+❗️ **Do not use** multiple Gunicorn workers: doing that may introduce race conditions, which may result in corrupted data.

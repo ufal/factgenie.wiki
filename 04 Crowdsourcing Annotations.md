@@ -12,13 +12,13 @@ Factgenie supports both of these!
 
 
 
-Currently, factgenie can easily integrate into the workflow of [Prolific.com](https://prolific.com). We [plan to support other crowdsourcing services](https://github.com/kasnerz/factgenie/issues/18) in the future.
+Currently, factgenie supports local annotators and [Prolific.com](https://prolific.com) (with [MTurk](https://www.mturk.com) being work in progress). We [plan to support other crowdsourcing services](https://github.com/kasnerz/factgenie/issues/18) in the future.
 
 
 ---
 ❗️ **Important:** you should password-protect the application when you are running a human evaluation campaign so that annotators cannot access other pages. 
 
-To enable authentication for all the pages except for the annotation page, go to `factgenie/config.yml` and set:
+To enable authentication for all the pages except for the annotation page, go to `factgenie/config/config.yml` and set:
  - `login.active: true`
  - `login.username: YOUR_USERNAME`
  - `login.password: YOUR_PASSWORD`
@@ -30,7 +30,7 @@ See the section Configuration file on the [Setup page](../wiki/01-Setup) for mor
 
 ## 👨‍💼 Setting up a crowsourcing campaign
 
-You can easily set up a new crowsourcing campaign through the web interface:
+You can set up a new crowsourcing campaign through the web interface:
 
 
 1. Go to `/crowdsourcing` and click on **New campaign**.
@@ -45,8 +45,8 @@ Let us now look into the steps 3 and 4 in more details.
 The fields you can configure are the following:
 - **Annotator instructions**: The instructions that will be shown to the annotators. You can use Markdown syntax here.
 - **Show overlay**: Whether to show an introductory message with the instructions.
-- **Annotator prompt**: The message shown right before the annotated text, such as "Please annotate all the errors in the text:"
 - **Final message**: The message shown after the annotator has submitted the annotations. You can use Markdown syntax here. You should include the completion code here. [Here](https://researcher-help.prolific.com/hc/en-gb/articles/360009223173-Data-collection#h_01HDJXW21T4R05T9YTD10GKMXY) you can find a detailed guide for Prolific.
+- **Service**: Which crowdsourcing service will be used for the campaign (we also support local annotators).
 - **Examples per batch**: The number of examples each annotator will see.
 - **Annotation granularity**: The smallest unit annotators can annotate (words / characters).
 - **Shuffle  outputs**: How to shuffle outputs before batching:   
@@ -54,10 +54,10 @@ The fields you can configure are the following:
     - Each annotator will see a random subset of model outputs in the campaign.
   - `Sort by example id, shuffle model outputs`
     - Outputs for a single example will be grouped together and shuffled.
-    - PRO TIP 💡: if you also set batch size to the # of model outputs for each example, each annotator will see a shuffled set of model outputs for a single example.
+    - *💡 If you also set batch size to the number of unique model outputs for each example, each annotator will see a shuffled set of model outputs for a single example.*
   - `Sort by example id, keep the order of model outputs`: sort examples by the example index, keep the order of model outputs.
     -  Outputs for a single example will be grouped together (no shuffling).
-    - Similar to the previous option, only the model outputs will not be shuffled. This is not recommended for blind system ranking, as the annotators could distinguish the ,odel by their order.
+    - Similar to the previous option, only the model outputs will not be shuffled. This is not recommended for blind system ranking, as the annotators will be able to distinguish the model by their order.
   - `Keep the default order`: Keep all examples and setups in the default order.
     - Each annotator will see (a subset of) the outputs of a single model in the increasing number of example index.
 - **Idle time (minutes)**: The time after which an unfinished example can be re-assigned to a new annotator.
@@ -88,7 +88,7 @@ You can now preview the annotation page by clicking on the 👁️‍🗨️ ico
 
 Submit the annotations from the Preview page (and delete the resulting files) to ensure that everything works from your point of view.
 
-Since we are using the dummy `PROLIFIC_PID` parameter (`test`), we can preview the page and submit annotations without having this particular batch assigned.
+*💡 The Preview page does not mark the previewed batch as `assigned`, allowing you to view the page freely. However, it marks the batch as `finished` if you submit the annotations.*
 
 ### 📜 Customizing the annotation page
 
