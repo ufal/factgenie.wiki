@@ -10,13 +10,13 @@ Our **running example** will be the [the dataset from Shared Task in Evaluating 
 💡 *We assume that you already managed to install and run factgenie. If not, first follow the instructions in [Setup](./02-Data-Management) and return here later.*
 
 **List of tutorials**
-| Title                                                                                                            | Description                                                           |
-| ---------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
-| [🏀 Tutorial #1: Importing a custom dataset](#-tutorial-1-importing-a-custom-dataset)                             | Loading an existing dataset and model outputs into the web interface. |
-| [💬 Tutorial #2: Generating outputs](#-tutorial-2-generating-outputs)                                             | Using a local LLM for generating custom outputs for the dataset.      |
-| [📊 Tutorial #3: Customizing data visualization](#-tutorial-3-customizing-data-visualization)                     | Creating a custom dataset class for better data visualization.        |
-| [🤖 Tutorial #4: Annotating outputs with an LLM](#-tutorial-4-annotating-outputs-with-an-llm)                     | Using an external LLM for annotating the generated outputs.           |
-| [👨‍💼 Tutorial #5: Annotating outputs with human annotators](#-tutorial-5-annotating-outputs-with-human-annotators) | Using crowdworkers for annotating the generated outputs.              |
+| Title                                                                                                            | Description                                                                                      |
+| ---------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| [🏀 Tutorial #1: Importing a custom dataset](#-tutorial-1-importing-a-custom-dataset)                             | Loading the basketball statistics and model-generated basketball reports into the web interface. |
+| [💬 Tutorial #2: Generating outputs](#-tutorial-2-generating-outputs)                                             | Using Llama 3.1 with Ollama for generating basketball reports.                                   |
+| [📊 Tutorial #3: Customizing data visualization](#-tutorial-3-customizing-data-visualization)                     | Manually creating a custom dataset class for better data visualization.                          |
+| [🤖 Tutorial #4: Annotating outputs with an LLM](#-tutorial-4-annotating-outputs-with-an-llm)                     | Using GPT-4o for annotating errors in the basketball reports.                                    |
+| [👨‍💼 Tutorial #5: Annotating outputs with human annotators](#-tutorial-5-annotating-outputs-with-human-annotators) | Using human annotators for annotating errors in the basketball reports.                          |
 
 ## 🏀 Tutorial #1: Importing a custom dataset
 
@@ -400,7 +400,7 @@ Similarly to the part where we generated the inputs, we need to set up the LLM t
 
 Here, we assume that we have decided to use [GPT-4o](https://openai.com/index/hello-gpt-4o/), one of the recent OpenAI models. 
 
-The reason is that in the case of structured prediction with detailed instructions, open-source models currently lag behind the proprietary models. More importantly, it also allows us to showcase another approach.
+The reason is that in the case of structured prediction with detailed instructions, proprietary models turn out to be better than the open-source ones. It also allows us to showcase another approach.
 
 The steps we need to do are the following:
 -  [create an OpenAI account](platform.openai.com/signup),
@@ -413,13 +413,13 @@ export OPENAI_API_KEY="<your_key>"
 
 *If you would rather wish to use a local model running through Ollama, see the tutorial on generating outputs where we use OpenAI API.*
 
-### Starting a campaign
+### Starting the campaign
 We will use the page *Annotate with LLMs* and set up a new campaign there.
 <img src="img/tut30.png" width="100%" style="margin-bottom: 10px" alt="Annotate with LLMs" style="border: 1mm solid;">
 
 After we choose the campaign id and click Next, we get to the main configuration screen.
 
-Here are the options we configured in the web interface (for the sake of brevity shown in the form of the exported YAML config):
+Here are the options we configured in the web interface:
 ````yaml
 type: openai_metric
 system_msg: You are an expert error annotation system. You undestand structured data
@@ -427,66 +427,41 @@ system_msg: You are an expert error annotation system. You undestand structured 
   output token-level annotations in JSON.
 model: gpt-4o-mini-2024-07-18
 prompt_template: |-
-  Given the input data about a basketball game:
-  ```
-  {data}
-  ```
-  Annotate all the errors in the following text:
-  ```
-  {text}
-  ```
-  Output the errors as a JSON list "annotations" in which each object contains fields  "reason", "text", and "type". The value of "text" is the text of the error. The value of "reason" is the reason for the error. The value of "type" is one of {0, 1, 2, 3} based on the following list:
-  - 0: Incorrect fact: The fact in the text contradicts the data.
-  - 1: Not checkable: The fact in the text cannot be checked in the data.
-  - 2: Misleading: The fact in the text is misleading in the given context.
-  - 3: Other: The text is problematic for another reason, e.g. grammatically or stylistically incorrect, irrelevant, or repetitive.
-
-  The list should be sorted by the position of the error in the text.
-
-  *Example:*
-  data:
-  ```
-  {
-   "home" : "Raptors",
-   "vis" : "Eagles",
-   "shots_q1_home": 5,
-   "shots_total_home": 24,
-   "shots_q1_vis": 8,
-   "shots_total_vis": 12,
-  }
-  ```
-  text
-  ```
-  In the thrilling match between the Raptors and the Eagles on the Earth Stadium, the Eagles played an even game with the Raptors. The Raptors won the match, outscoring the Eagles 24 to 8. Feel free to ask for more information about the game.
-  ```
-  output:
-  ```{ "annotations": [{"reason": "The name of the stadium is not mentioned in the data.", "text": "on the Earth Stadium", "type": 1}, {"reason": "Misleadingly suggests that the final score was close to even.", "text": "played an even game", type: 2}, {"reason": "Eagles have scored 12 goals in total.", "text": "8", type: 0}, {"reason": "The note is irrelevant for the report.", "text": "Feel free to ask for more information about the game.", type: 3}] }
-  ```
-  If there are no errors in the text, "annotations" will be an empty list.
+  [see below for full prompt]
 api_url: ''
 model_args:
   seed: '42'
   temperature: '0'
 annotation_span_categories:
-- color: '#ffbcbc'
-  name: Incorrect
-- color: '#e9d2ff'
-  name: Not checkable
-- color: '#fff79f'
-  name: Misleading
-- color: '#bbbbbb'
-  name: Other
+- color: '#d6d0f7'
+  name: NUMBER
+- color: '#d8f7d0'
+  name: NAME
+- color: '#f0cfc9'
+  name: WORD
+- color: '#eacded'
+  name: CONTEXT
+- color: '#e3cac9'
+  name: NOT_CHECKABLE
+- color: '#cef3f7'
+  name: OTHER
 extra_args: {}
 ````
+
+To see the full prompt, please click here:
+
+
 A few comments regarding the configuration:
+
+- We generally try here to replicate the [instructions for the original shared task](https://github.com/ehudreiter/accuracySharedTask/blob/main/example_exercise/Example_Annotation_Exercise.docx). The instructions are simplified and adapted for the LLM input.
 - We give very detailed instructions in the prompt, including **the number of each error category** and the specific **keys that should be included in the output JSON**. If the model would not be adhering to these instructions, factgenie would fail to parse the output annotations.
-  - We also include an example of an annotation for a specific (albeit toy) example  which further helps to guide the model.
-- We only include the model arguments that are allowed by the OpenAI API. Setting `temperature` to 0 and `seed` to 42 should still help us replicating the experiments.
-- While the category colors are arbitrary, the categoriy position is not: the order needs to correspond to the indices specified in the prompt.
+- We also include an example of an annotation for a specific example  which further helps to guide the model.
+- We set the arguments `temperature` to 0 and `seed` to 42 for better replicability.
+- While the category colors are arbitrary, the category position is not: **the order needs to correspond to the indices specified in the prompt**.
 
 
-### Running a campaign
-To run the generated campaign, we click on the campaign name:
+### Running the campaign
+To run the campaign, we click on the campaign name:
 
 <img src="img/tut31.png" width="100%" style="margin-bottom: 10px" alt="Evaluation campaigns" style="border: 1mm solid;">
 
@@ -503,4 +478,85 @@ If we click on the 👁️ button, we also get to the Browse interface where we 
 <img src="img/tut34.png" width="70%" style="margin-bottom: 10px" alt="Browse" style="border: 1mm solid;">
 
 ## 👨‍💼 Tutorial #5: Annotating outputs with human annotators
+At this point, you may wonder: are the annotations from the LLM reasonable? Do they look similarly as humans would annotate in the same setting?
 
+To find out, we will run a human evaluation campaign with the same parameters as the LLM campaign.
+
+For a more general guide on this, see the section on [Crowdsourcing Annotations](./03-Crowdsourcing-Annotations).
+
+### Gathering human annotators
+In this tutorial, we will stick here with the simplest case in which we personally know the human annotators (perhaps our colleagues or domain experts we hired).
+
+Factgenie also supports crowdsourcing web services, please see the above [guide](./03-Crowdsourcing-Annotations) for details.
+
+### Starting the campaign
+
+Since we want to replicate the LLM evaluation campaign, we can make our job slightly easier by duplicating the LLM config.
+
+To do that, we go to the list of campaigns, click the Duplicate button and select "Copy as crowdsourcing config":
+
+<img src="img/tut41.png" width="70%" style="margin-bottom: 10px" alt="Duplicate" style="border: 1mm solid;">
+
+Now we can use the page *Annotate with human annotators* to set up a new campaign there.
+<img src="img/tut42.png" width="100%" style="margin-bottom: 10px" alt="Annotate with human annotators" style="border: 1mm solid;">
+
+After we choose the campaign id and click Next, we get to the main configuration screen.
+
+Here are the options we configured in the web interface.
+````yaml
+annotation_granularity: words
+annotation_span_categories:
+- color: '#d8f7d0'
+  name: NAME
+- color: '#d6d0f7'
+  name: NUMBER
+- color: '#f0cfc9'
+  name: WORD
+- color: '#e3cac9'
+  name: NOT_CHECKABLE
+- color: '#eacded'
+  name: CONTEXT
+- color: '#cef3f7'
+  name: OTHER
+annotator_instructions: |-
+  In this task, you will annotate outputs of an automatic text generation system. For each example, you will see **data** from a basketball game on the left side and the corresponding generated **text** on the right side. Your task is to **annotate errors** in the text with respect to the data.
+
+  There are six types of errors that you can mark in the generated text:
+
+  1. <b><span style="background-color: #d6d0f7">NAME</span></b> (Incorrect named entity): This includes people, places, teams, and days of the week.
+  2. <b><span style="background-color: #d8f7d0">NUMBER</span></b> (Incorrect number): It does not matter whether the number is spelled out or is in digits.
+  3. <b><span style="background-color: #f0cfc9">WORD</span></b> (Incorrect word): A word which is not one of the above and is incorrect.
+  4. <b><span style="background-color: #eacded">NOT_CHECKABLE</span></b> (Not checkable): A statement which can not be checked, either because the information is not available or because it is too time-consuming to check.
+  5. <b><span style="background-color: #e3cac9">CONTEXT</span></b> (Context error): A phrase which causes an incorrect inference because of context or discourse.
+  6. <b><span style="background-color: #cef3f7">OTHER</span></b> (Other): Any other type of mistake.
+
+  You can annotate the errors by selecting the appropriate error category and dragging your mouse over the text, highlighting the error span.
+
+  Once you think you have marked all the errors present in the text, click the **✅ Mark example as complete** button (you can still update the annotation later).
+
+  You will be able to submit the annotations once they are all are marked as complete.
+annotator_prompt: null
+examples_per_batch: 5
+final_message: Your annotations have been submitted.
+flags: []
+has_display_overlay: true
+idle_time: 60
+options: []
+sort_order: shuffle-all
+````
+
+A few comments regarding the configuration:
+- We used the preset `rotowire-gpt4o.yaml` that we exported from the LLM campaign. This automatically pre-filled the list of annotation span categories.
+- As we are not comparing outputs from different systems, we selected `shuffle_all` to give each annotator a random subset of examples.
+- We formulated the instructions a bit differently than for the LLM to make them suitable for human annotators.
+- We do not need to specify completion code in the final message (unlike when using a crowdsourcing service).
+
+
+### Preview the campaign
+To make sure we prepared everything correctly, we can view the annotation page using the Preview button:
+
+<img src="img/tut43.png" width="100%" style="margin-bottom: 10px" alt="Preview" style="border: 1mm solid;">
+
+Here, we see everything that an annotator will see all the way to submitting the annotations.
+
+*💡 If you submit the annotations, make sure to delete them manually, as they will be saved as proper annotations.*
