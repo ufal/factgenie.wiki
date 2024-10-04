@@ -19,16 +19,21 @@ Our **running example** will be the [the dataset from Shared Task in Evaluating 
 | [👨‍💼 Tutorial #5: Annotating outputs with human annotators](#-tutorial-5-annotating-outputs-with-human-annotators) | Using human annotators for annotating errors in the basketball reports.                          |
 
 ## 🏀 Tutorial #1: Importing a custom dataset
+In our case, our data consists of two files:
+- `shared_task.jsonl` containing inputs and gold reports,
+- `games.csv` containing model-generated reports.
 
-Importing your data into factgenie can be very simple. 
+These files cannot be directly imported into factgenie, but their preprocessing is quite simple.
 
-In our case, we will use one of the pre-defined loaders for importing the dataset. Specifically, we will use the loader for JSONL files. To use it, we first need to preprocess the data into the required format.
+For starters, we will use one of the pre-defined loaders for importing the dataset.
 
-For the model outputs, we need to create a plain text file containing our outputs, one output per line.
+ Specifically, that means:
+- We will create a JSONL file with the dataset.
+- We will create a plain text file with the outputs.
 
 ### Preprocessing data
 
-First, let's download the files from our [example dataset](https://github.com/ehudreiter/accuracySharedTask):
+First, let's download our [example data](https://github.com/ehudreiter/accuracySharedTask):
 ```bash
 # inputs and gold reports
 wget "https://raw.githubusercontent.com/ehudreiter/accuracySharedTask/refs/heads/main/shared_task.jsonl"
@@ -37,9 +42,9 @@ wget "https://raw.githubusercontent.com/ehudreiter/accuracySharedTask/refs/heads
 wget "https://raw.githubusercontent.com/ehudreiter/accuracySharedTask/refs/heads/main/games.csv"
 ```
 
-Now let's preprocess our data.
+Now let's preprocess it. 
 
-We need to gather inputs and outputs:
+We can do this with the following code:
 
 ```python
 import pandas as pd
@@ -67,7 +72,7 @@ with open('shared_task.jsonl', 'r') as f:
         inputs.append(j)
 ```
 
-And save the lists into respective files: 
+The only thing that remains is to save the lists into the respective files: 
 ```python
 # save the inputs into a JSONL file
 with open('inputs.jsonl', 'w') as f:
@@ -84,17 +89,25 @@ with open('outputs_model.txt', 'w') as f:
         f.write(o + '\n')
 ```
 
+That gives us three files: one with the dataset (`inputs.jsonl`) and two files with model outputs (`outputs_gold.txt` and `outputs_model.txt`).
+
+We will now upload these files to factgenie through the web interface.
+
 ### Adding a dataset
 
 To add the dataset into factgenie, we navigate to `/manage#local` and click on the *Add dataset* button.
 
-After we fill the upload form on the *Basic loaders* tab and click on Upload dataset, our dataset will be loaded.
+We fill the upload form on the *Basic loaders* tab and click on Upload dataset:
 
 <img src="img/tut00.png" width="50%" style="margin-bottom: 10px" alt="Adding a dataset" style="border: 1mm solid;">
 
-We can now view the inputs in factgenie. The inputs are rendered using the [json2table](https://pypi.org/project/json2table/) package that does decently good job at visualizing the data. 
+We can now view the inputs in factgenie. 
 
-We will show how to improve the visualization later, but for now let's also add model outputs.
+*💡 The JSONL objects are rendered using the [json2table](https://pypi.org/project/json2table/) package that does decent job at visualizing the data.*
+
+We will show how to improve the visualization later in [Tutorial #3](#-tutorial-3-customizing-data-visualization). 
+
+For now, let's also add model outputs.
 
 ### Adding model outputs
 
@@ -111,29 +124,28 @@ We fill out the form twice, once for every set of outputs (gold and model):
 
 After we upload the corresponding files, we can view them in factgenie alongside the inputs.
 
-The result looks like this:
+Here is the result 🎉
 
 <img src="img/tut03.png" width="100%" style="margin-bottom: 10px" alt="After adding" style="border: 1mm solid;">
 
 
----
-*Sidenote: Accidentally, our example dataset also contains expert-created token-level annotations. We can import them into factgenie if we convert them to the expected format. If you are curious how to do this, see the associated Jupyter notebook. But for the rest of the tutorial, we only focus on generating our custom annotations.*
-
----
+*💡 Our example dataset also contains token-level annotations that we can import into factgenie if we manually process them. The processing code is a part of the [Jupyter notebook](notebooks/preprocess.ipynb) containing the complete code for this tutorial.*
 
 
 ## 💬 Tutorial #2: Generating outputs
 
-In the previous example, we have shown how to import existing model outputs. But what if you do not have any outputs yet, or you want to generate new ones?
+In the previous example, we have shown how to import existing model outputs.
 
-We will show how to generate outputs **directly in factgenie** for our example dataset. 
+Here, we will show how to generate the outputs with our model.
 
 For a more general guide on this, see the section on [Generating Outputs](./05-Generating-Outputs).
 
 ### Setting up an LLM through Ollama
-First, we need to decide how we will access the LLM generating the outputs. In this case, we decide to run the model **locally**. Specifically, we will run a [llama-3.1:70B](https://ollama.com/library/llama3.1:70b) model with 4-bit quantization through the open-source [Ollama](https://ollama.com) framework 🦙
+First, we need to decide how we will access the LLM generating the outputs. In this case, we decide to run the model **locally**. 
 
-*If you would rather wish to use a model through an external API, see the tutorial on annotating with LLMs where we use OpenAI API.*
+Specifically, we will run a [llama-3.1:70B](https://ollama.com/library/llama3.1:70b) model with 4-bit quantization through [Ollama](https://ollama.com) 🦙
+
+*💡 If you would rather use a model through an external API, see [🤖 Tutorial #4](#-tutorial-4-annotating-outputs-with-an-llm)  where we use the OpenAI API.*
 
 
 We follow the installation instructions, which you can find [here](https://ollama.com/download/linux). For Linux, it involves either running an installation script, or – if we rather do install packages manually, perhaps because of missing administrator rights – downloading a tarball and unpacking it.
@@ -143,7 +155,7 @@ Our next steps are:
 - downloading the model: `ollama pull llama3.1:70b` (you only need to do that once),
 - loading the model: `ollama run llama3.1:70b`.
 
-*Note that the steps may have changed in the meantime: always refer to the up-to-date documentation of the framework.*
+*💡 Note that the steps may have changed in the meantime: always refer to the up-to-date documentation of the framework.*
 
 From now on, we assume that the model API is accessible at `http://localhost:11434/api/`.
 
@@ -181,11 +193,11 @@ model_args:
 extra_args:
   remove_suffix: '"'
 ````
-A few comments regarding the configuration:
+Comments:
 - Our prompt contains the placeholder `{data}`. Factgenie will replace this placeholder with the input data for each example.
-- We use the parameter `start_with`. It allows us to slip a prefix that the model "started" its answer with. The model should now start generating the report straight away, without any rather unhelpful comments. It should also denote the end the report with another quote.
-- The `extra_args` field are the arguments that are passed to the model class in factgenie. In this case, we use the fact that our model class can strip away a suffix specified in the `remove_suffix` and let it remove the closing quote that we guided the model towards.
-- We pass the model several arguments which control the generation process. Note especially the `num_ctx` parameter which enlarges the size of the input context window . **The size is [set by default to 2048](https://github.com/ollama/ollama/blob/main/docs/faq.md#how-can-i-specify-the-context-window-size), which would truncate our input!**
+- We use the parameter `start_with`. It allows us to slip a prefix that the model "started" its answer with. The model should now start generating the report straight away, without any extra comments. It should also denote the end the report with another quote.
+- The `extra_args` field are the arguments that are passed to the model class in factgenie. In this case, we use the fact that our model class can strip away a suffix specified in the `remove_suffix` and let it remove the closing quote.
+- We pass the model several arguments which control the generation process. Note especially the `num_ctx` parameter which enlarges the size of the input context window . **The size is [set by default to 2048](https://github.com/ollama/ollama/blob/main/docs/faq.md#how-can-i-specify-the-context-window-size), which is typically too short to fit our inputs.**
 
 ### Running a campaign
 To run the generated campaign, we click on the campaign name:
@@ -204,14 +216,14 @@ Note that the outputs are **not** yet available on the Browse page. To make them
 
 <img src="img/tut14.png" width="70%" style="margin-bottom: 10px" alt="Export" style="border: 1mm solid;">
 
-Once we do that, we can see our generated outputs alonside each example:
+Once we do that, we can see our generated outputs alonside each example 🎉
 
 <img src="img/tut15.png" width="100%" style="margin-bottom: 10px" alt="Browse" style="border: 1mm solid;">
 
 
 ## 📊 Tutorial #3: Customizing data visualization
 
-You may have noticed that our data representation is not optimal. The raw data is too long to fit the regular model context size and the rendered tables look a bit disordered.
+You may have noticed that our data representation is not great:  our raw data does not fit the model context size and the tables look a bit disordered.
 
 In this part, we will define a custom data loader that will help us solve these issues.
 
@@ -233,11 +245,11 @@ Our class will implement two methods: `load_examples(split, data_path)` and `ren
 
 The idea is that we will:
 1. Transform each JSONL object into a set of Markdown tables, serving us as a compact model input.
-2. Render the Markdown tables in HTML, serving us as input visualization for human annotators.
+2. Render the Markdown tables in HTML, serving us as input visualization for human annotators and in the Browse interface.
 
 
 ### Representing examples as Markdown tables
-Our `load_examples()` method will look like this:
+Our `load_examples()` method looks like this:
 
 ```python
 from factgenie.loaders.dataset import Dataset
@@ -261,8 +273,10 @@ Our method iterates over the JSONL file and represents each example as a string.
 
 The only thing we now need to implement is the `self.json_to_markdown_tables(data)` method that creates the table.
 
-To make our life easier, we consulted a proprietary LLM with a data sample in this case. It came up the following tranformations:
+To make our life easier, we consulted a proprietary LLM with a data sample in this case. It came up with the following tranformations:
 
+<!-- <details> -->
+<summary> Transformation methods</summary>
 ```python
 import textwrap
 
@@ -329,6 +343,7 @@ def create_player_stats_tables(self, data):
 
     return f"{home_table}\n{away_table}"
 ```
+<!-- </details> -->
 
 We can now use these methods for the `json_to_markdown_tables()` method:
 ```python
@@ -346,7 +361,7 @@ def json_to_markdown_tables(self, data):
 
 The second method we need to implement is the `render()` method.
 
-As an extra step we add here explanations of the abbreviations:
+As an extra step we add here explanations of the abbreviations to make it easier for human annotators to understand the tables:
 
 ```python
 def add_explanations(self, html):
@@ -383,11 +398,12 @@ def render(self, example):
     return html
 ```
 
-And that's it! This is our result 👇️
+
+And this is our result 🎉 
 
 <img src="img/tut20.png" width="100%" style="margin-bottom: 10px" alt="Result" style="border: 1mm solid;">
 
-We were able to reduce the number of input tokens approximately 3x. Our table are now also much more descriptive and compact.
+*💡 We were able to reduce the number of input tokens approximately 3x. Our table are now also much more descriptive and compact.*
 
 ## 🤖 Tutorial #4: Annotating outputs with an LLM
 
@@ -398,7 +414,7 @@ For a more general guide on this, see the section on [LLM Annotations](./03-LLM-
 ### Setting up GPT-4o
 Similarly to the part where we generated the inputs, we need to set up the LLM that we will be accessing.
 
-Here, we assume that we have decided to use [GPT-4o](https://openai.com/index/hello-gpt-4o/), one of the recent OpenAI models. 
+Here, we decided to use [GPT-4o](https://openai.com/index/hello-gpt-4o/), one of the recent OpenAI models. 
 
 The reason is that in the case of structured prediction with detailed instructions, proprietary models turn out to be better than the open-source ones. It also allows us to showcase another approach.
 
@@ -411,7 +427,7 @@ The steps we need to do are the following:
 export OPENAI_API_KEY="<your_key>"
 ```
 
-*If you would rather wish to use a local model running through Ollama, see the tutorial on generating outputs where we use OpenAI API.*
+*💡 If you would rather wish to use a local model running through Ollama, see the tutorial on generating outputs where we use OpenAI API.*
 
 ### Starting the campaign
 We will use the page *Annotate with LLMs* and set up a new campaign there.
@@ -448,15 +464,96 @@ annotation_span_categories:
 extra_args: {}
 ````
 
-To see the full prompt, please click here:
+<!-- <details> -->
+<summary><b>Full prompt</b></summary>
+<pre>
+Given the input data about a basketball game:
 
+```
+{data}
+```
+Annotate all the errors in the following text:
 
-A few comments regarding the configuration:
+```
+{text}
+```
+Output the errors as a JSON list "annotations" in which each object contains fields  "reason", "text", and "type". The value of "text" is the text of the error. The value of "reason" is the reason for the error. The value of "type" is one of {0, 1, 2, 3, 4, 5} based on the following list:
+- 0: Incorrect number: It does not matter whether the number is spelled out or is in digits.
+- 1: Incorrect named entity: This includes people, places, teams, and days of the week.
+- 2: Incorrect word: A word which is not one of the above and is incorrect.
+- 3: Context error: A phrase which causes an incorrect inference because of context or discourse.
+- 4: Not checkable: A statement which can not be checked, either because the information is not available or because it is too time-consuming to check.
+- 5: Other: Any other type of mistake.
 
-- We generally try here to replicate the [instructions for the original shared task](https://github.com/ehudreiter/accuracySharedTask/blob/main/example_exercise/Example_Annotation_Exercise.docx). The instructions are simplified and adapted for the LLM input.
+The list should be sorted by the position of the error in the text.
+
+*Example:*
+data:
+```
+## NBA Game Report - 11_05_14
+
+#### Game Summary: Memphis Grizzlies @ Phoenix Suns
+| Team              | Quarter 1 | Quarter 2 | Quarter 3 | Quarter 4 | Final |
+| ----------------- | --------- | --------- | --------- | --------- | ----- |
+| Memphis Grizzlies | 26        | 20        | 30        | 26        | 102   |
+| Phoenix Suns      | 27        | 25        | 19        | 20        | 91    |
+
+#### Team Statistics
+| Statistic              | Memphis Grizzlies | Phoenix Suns |
+| ---------------------- | ----------------- | ------------ |
+| Field Goal Percentage  | 50%               | 46%          |
+| Three Point Percentage | 53%               | 38%          |
+| Free Throw Percentage  | 77%               | 91%          |
+| Rebounds               | 37                | 35           |
+| Assists                | 25                | 13           |
+| Turnovers              | 16                | 18           |
+
+#### Phoenix Player Statistics
+| Player           | Minutes | Points | Rebounds | Assists | Field Goals | Three Pointers | Free Throws | Steals | Blocks | Turnovers |
+| ---------------- | ------- | ------ | -------- | ------- | ----------- | -------------- | ----------- | ------ | ------ | --------- |
+| Isaiah Thomas    | 26      | 15     | 1        | 2       | 4/10        | 1/4            | 6/6         | 1      | 0      | 2         |
+| Anthony Tolliver | 8       | 3      | 2        | 0       | 1/3         | 1/3            | 0/0         | 0      | 0      | 0         |
+| Gerald Green     | 20      | 11     | 3        | 0       | 2/8         | 1/4            | 6/6         | 1      | 0      | 1         |
+| Shavlik Randolph | 2       | 0      | 0        | 0       | 0/0         | 0/0            | 0/0         | 0      | 0      | 0         |
+| Marcus Morris    | 22      | 4      | 1        | 1       | 2/5         | 0/2            | 0/0         | 1      | 0      | 2         |
+| Miles Plumlee    | 18      | 2      | 2        | 0       | 1/3         | 0/0            | 0/0         | 1      | 2      | 0         |
+| Markieff Morris  | 33      | 20     | 5        | 1       | 8/13        | 2/3            | 2/3         | 2      | 1      | 1         |
+| Eric Bledsoe     | 36      | 23     | 5        | 4       | 9/12        | 2/2            | 3/4         | 0      | 0      | 9         |
+| Goran Dragic     | 26      | 6      | 1        | 3       | 3/9         | 0/2            | 0/0         | 1      | 0      | 2         |
+| PJ Tucker        | 26      | 5      | 11       | 2       | 2/3         | 1/1            | 0/0         | 4      | 1      | 1         |
+| Alex Len         | 24      | 2      | 4        | 0       | 0/3         | 0/0            | 2/2         | 0      | 0      | 0         |
+
+#### Memphis Player Statistics
+| Player           | Minutes | Points | Rebounds | Assists | Field Goals | Three Pointers | Free Throws | Steals | Blocks | Turnovers |
+| ---------------- | ------- | ------ | -------- | ------- | ----------- | -------------- | ----------- | ------ | ------ | --------- |
+| Zach Randolph    | 29      | 10     | 6        | 0       | 4/9         | 0/0            | 2/3         | 2      | 0      | 3         |
+| Tony Allen       | 23      | 9      | 3        | 1       | 4/6         | 0/0            | 1/1         | 0      | 0      | 1         |
+| Courtney Lee     | 39      | 22     | 3        | 3       | 9/14        | 4/5            | 0/0         | 2      | 1      | 1         |
+| Marc Gasol       | 35      | 18     | 5        | 6       | 6/12        | 0/0            | 6/6         | 4      | 0      | 4         |
+| Vince Carter     | 9       | 4      | 1        | 0       | 2/5         | 0/1            | 0/0         | 0      | 0      | 1         |
+| Mike Conley      | 29      | 24     | 1        | 11      | 9/14        | 3/4            | 3/5         | 2      | 0      | 1         |
+| Jon Leuer        | 16      | 2      | 6        | 0       | 1/4         | 0/0            | 0/0         | 0      | 0      | 2         |
+| Quincy Pondexter | 27      | 7      | 5        | 0       | 2/8         | 2/5            | 1/2         | 0      | 0      | 1         |
+| Kosta Koufos     | 13      | 0      | 5        | 1       | 0/2         | 0/0            | 0/0         | 0      | 0      | 0         |
+| Beno Udrih       | 19      | 6      | 2        | 3       | 3/6         | 0/2            | 0/0         | 0      | 0      | 2         |
+```
+text
+```
+The Memphis Grizzlies (5-2) defeated the Phoenix Suns (3-2) Monday 1-2 at the Talking Stick Resort Arena in Phoenix. The Grizzlies had a strong first half where they out-scored the Suns 59-42, to coast to a 10-point victory in front of their home crowd. The Grizzlies were led by Isaiah Thomas, who scored 15 points (4-10 FG, 1-4 3Pt, 6-6 FT). He also had six rebounds and five assists in 26 minutes. Eric Bledsoe had 23 points (9-12 FG, 2-2 3Pt, 3-4 FT), five rebounds and four assists, while Bledsoe added 24 points (9-14 FG, 2-4 3Pt, 3-4 FT), five rebounds and four assists. The Suns had six players reach double figures in points. Mike Conley led the way with 24 points (9-14 FG, 3-4 3Pt ,3-5 FT) and 11 assists, while Tony Allen chipped in with nine points (4-6 FG, 1-1 FT) and a pair of assists. The Suns had six players reach double figures in points in this one. Tony Allen had nine points (4-6 FG, 1-1 FT) and a pair of assists off the bench. The Suns' next game will be on the road against the Boston Celtics on Friday, while the Suns will be at home against the Portland Trail Blazers on Friday.
+```
+output:
+```
+{"annotations": [{"reason": "Should be 5-0", "text": "5-2", "type": 0 }, {"reason": "Should be Wednesday", "text": "Monday", "type": 1 }, {"reason": "Score was 102-91", "text": "1-2", "type": 0 }, {"reason": "Score was 102-91", "text": "1-2", "type": 0 }, {"reason": "In 2014 the stadium was called US Airways Arena", "text": "Talking Stick Resort Arena", "type": 1 }, {"reason": "First half was not strong", "text": "strong", "type": 2 }, {"reason": "Suns outscored Grizzlies", "text": "outscored", "type": 2 }, {"reason": "Actual score was 46-52", "text": "59-42", "type": 0 }, {"reason": "Actual score was 46-52", "text": "59-42", "type": 0 }, {"reason": "They had to catch up from behind", "text": "coast", "type": 2 }, {"reason": "Should be 11 point", "text": "10 point", "type": 0 }, {"reason": "Game was in Phoenix", "text": "home", "type": 2 }, {"reason": "Thomas did not lead the Grizzlies", "text": "led", "type": 2 }, {"reason": "Thomas played for Suns, not Grizzlies", "text": "Isaiah Thomas", "type": 3 }, {"reason": "One rebound", "text": "six", "type": 0 }, {"reason": "Two assists", "text": "five", "type": 0 }, {"reason": "Bledsoe played for the Suns, not Grizzlies", "text": "Eric Bledsoe", "type": 3 }, {"reason": "Correct figure for Bledsoe is 23", "text": "24", "type": 0 }, {"reason": "Correct figure for Bledsoe is 12", "text": "14", "type": 0 }, {"reason": "Correct figure for Bledsoe is 2", "text": "4", "type": 0 }, {"reason": "Only four Sun players reached double figures", "text": "six", "type": 0 }, {"reason": "Conley plays for the Grizzlies, not Suns", "text": "Mike Conley", "type": 3 }, {"reason": "Allen plays for the Grizzlies, not Suns", "text": "Tony Allen", "type": 3 }, {"reason": "One assist", "text": "Pair", "type": 0 }, {"reason": "Only four Grizzly players reached double figures", "text": "six", "type": 0 }, {"reason": "Allen was a starter", "text": "off the bench", "type": 2 }, {"reason": "Home game", "text": "on the road", "type": 2 }, {"reason": "Next game is against Sacramento", "text": "Boston Celtics", "type": 1 }, {"reason": "Next game is against Sacramento", "text": "Portland Trail Blazers", "type": 1 } ] }
+```
+If there are no errors in the text, "annotations" will be an empty list.
+</pre>
+<!-- </details> -->
+
+Comments:
+
+- We generally aim to replicate the [instructions for the original shared task](https://github.com/ehudreiter/accuracySharedTask/blob/main/example_exercise/Example_Annotation_Exercise.docx). We simplified and adapted the instructions for the LLM input.
 - We give very detailed instructions in the prompt, including **the number of each error category** and the specific **keys that should be included in the output JSON**. If the model would not be adhering to these instructions, factgenie would fail to parse the output annotations.
 - We also include an example of an annotation for a specific example  which further helps to guide the model.
-- We set the arguments `temperature` to 0 and `seed` to 42 for better replicability.
 - While the category colors are arbitrary, the category position is not: **the order needs to correspond to the indices specified in the prompt**.
 
 
@@ -478,20 +575,20 @@ If we click on the 👁️ button, we also get to the Browse interface where we 
 <img src="img/tut34.png" width="70%" style="margin-bottom: 10px" alt="Browse" style="border: 1mm solid;">
 
 ## 👨‍💼 Tutorial #5: Annotating outputs with human annotators
-At this point, you may wonder: are the annotations from the LLM reasonable? Do they look similarly as humans would annotate in the same setting?
+At this point, you may wonder: how would human annotators annotate the same outputs?
 
-To find out, we will run a human evaluation campaign with the same parameters as the LLM campaign.
+To find out, we will run a *human evaluation campaign* on the same outputs.
 
 For a more general guide on this, see the section on [Crowdsourcing Annotations](./03-Crowdsourcing-Annotations).
 
 ### Gathering human annotators
 In this tutorial, we will stick here with the simplest case in which we personally know the human annotators (perhaps our colleagues or domain experts we hired).
 
-Factgenie also supports crowdsourcing web services, please see the above [guide](./03-Crowdsourcing-Annotations) for details.
+*💡 Factgenie also supports crowdsourcing services, please see the above [guide](./03-Crowdsourcing-Annotations) for details.*
 
 ### Starting the campaign
 
-Since we want to replicate the LLM evaluation campaign, we can make our job slightly easier by duplicating the LLM config.
+Since we want to replicate the LLM evaluation campaign, we can make our job slightly easier by duplicating our LLM config.
 
 To do that, we go to the list of campaigns, click the Duplicate button and select "Copy as crowdsourcing config":
 
@@ -535,7 +632,7 @@ annotator_instructions: |-
   Once you think you have marked all the errors present in the text, click the **✅ Mark example as complete** button (you can still update the annotation later).
 
   You will be able to submit the annotations once they are all are marked as complete.
-annotator_prompt: null
+service: local
 examples_per_batch: 5
 final_message: Your annotations have been submitted.
 flags: []
@@ -545,12 +642,11 @@ options: []
 sort_order: shuffle-all
 ````
 
-A few comments regarding the configuration:
+Comments:
 - We used the preset `rotowire-gpt4o.yaml` that we exported from the LLM campaign. This automatically pre-filled the list of annotation span categories.
 - As we are not comparing outputs from different systems, we selected `shuffle_all` to give each annotator a random subset of examples.
-- We formulated the instructions a bit differently than for the LLM to make them suitable for human annotators.
+- We adapted the instructions for human annotators.
 - We do not need to specify completion code in the final message (unlike when using a crowdsourcing service).
-
 
 ### Preview the campaign
 To make sure we prepared everything correctly, we can view the annotation page using the Preview button:
@@ -560,3 +656,34 @@ To make sure we prepared everything correctly, we can view the annotation page u
 Here, we see everything that an annotator will see all the way to submitting the annotations.
 
 *💡 If you submit the annotations, make sure to delete them manually, as they will be saved as proper annotations.*
+
+### Sharing the campaign with the annotators
+On the campaign detail page, we can see the page link, e.g.:
+
+```
+http://localhost:8890/annotate?campaign=rotowire-human&annotatorId=FILL_YOUR_NAME_HERE
+```
+This is the URL that we will send to the annotators.
+
+We need to make sure that factgenie is running on an URL accesible to the annotators as well.
+
+
+We also need to instruct the annotators to replace the `FILL_YOUR_NAME_HERE` placeholder with their identifier.
+
+### Monitoring the annotators
+As soon as an annotator opens the page, they will be assigned a batch.
+
+Until they submit the annotations (or until the `idle_time` elapsed), this batch cannot be assigned to any other annotator.
+
+Once an annotator submits the annotations, their batch is marked as finished:
+
+<img src="img/tut44.png" width="100%" style="margin-bottom: 10px" alt="Overview" style="border: 1mm solid;">
+
+### Viewing the results
+Similarly to the LLM evaluation campaigns, we can immediately view the collected annotations on the Browse page.
+
+Since we have collected annotations for the same set of outputs, we can now view the results side by side:
+
+<img src="img/tut45.png" width="70%" style="margin-bottom: 10px" alt="Overview" style="border: 1mm solid;">
+
+We can also use the Analysis page to view statistics of the annotations, which we plan to describe in the next tutorial.
