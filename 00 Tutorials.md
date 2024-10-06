@@ -280,8 +280,8 @@ The only thing we now need to implement is the `self.json_to_markdown_tables(dat
 
 To make our life easier, we consulted a proprietary LLM with a data sample in this case. It came up with the following tranformations:
 
-<!-- <details> -->
-<!-- <summary> Transformation methods</summary> -->
+<details>
+<summary> Transformation methods</summary>
 ```python
 import textwrap
 
@@ -348,7 +348,7 @@ def create_player_stats_tables(self, data):
 
     return f"{home_table}\n{away_table}"
 ```
-<!-- </details> -->
+</details>
 
 We can now use these methods for the `json_to_markdown_tables()` method:
 ```python
@@ -469,7 +469,7 @@ annotation_span_categories:
 extra_args: {}
 ````
 
-<!-- <details> -->
+<details>
 <summary><b>Full prompt</b></summary>
 <pre>
 Given the input data about a basketball game:
@@ -552,7 +552,7 @@ output:
 ```
 If there are no errors in the text, "annotations" will be an empty list.
 </pre>
-<!-- </details> -->
+</details>
 
 Comments:
 
