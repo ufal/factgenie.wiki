@@ -2,28 +2,33 @@
 
 # Tutorials
 
-Here we provide practical walkthroughs of using factgenie. For general documentation, please refer to other [guides](./Home) in this wiki.
-
-Our **running example** will be the [the dataset from Shared Task in Evaluating Semantic Accuracy](https://github.com/ehudreiter/accuracySharedTask), which contains statistics from basketball games and model-generated basketball reports.
-
+Here we provide practical walkthroughs for using factgenie on a specific use-case. For general documentation, please refer to other [guides](./Home) in this wiki.
 
 💡 *We assume that you already managed to install and run factgenie. If not, first follow the instructions in [Setup](./02-Data-Management) and return here later.*
 
-**List of tutorials**
+Our **running example** will be the [the dataset from Shared Task in Evaluating Semantic Accuracy](https://github.com/ehudreiter/accuracySharedTask), which contains statistics from basketball games and model-generated basketball reports:
+
+
+<img src="img/tutprev.png" width="100%" style="margin-bottom: 10px" alt="Adding a dataset" style="border: 1mm solid;">
+
+
+
+
+In the tutorials, you will learn the following:
 | Title                                                                                                            | Description                                                                                      |
 | ---------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
 | [🏀 Tutorial #1: Importing a custom dataset](#-tutorial-1-importing-a-custom-dataset)                             | Loading the basketball statistics and model-generated basketball reports into the web interface. |
 | [💬 Tutorial #2: Generating outputs](#-tutorial-2-generating-outputs)                                             | Using Llama 3.1 with Ollama for generating basketball reports.                                   |
-| [📊 Tutorial #3: Customizing data visualization](#-tutorial-3-customizing-data-visualization)                     | Manually creating a custom dataset class for better data visualization.                          |
+| [📊 Tutorial #3: Customizing data visualization](#-tutorial-3-customizing-data-visualization)                     | Creating a custom dataset class for visualizing basketball statistics.                           |
 | [🤖 Tutorial #4: Annotating outputs with an LLM](#-tutorial-4-annotating-outputs-with-an-llm)                     | Using GPT-4o for annotating errors in the basketball reports.                                    |
 | [👨‍💼 Tutorial #5: Annotating outputs with human annotators](#-tutorial-5-annotating-outputs-with-human-annotators) | Using human annotators for annotating errors in the basketball reports.                          |
 
 ## 🏀 Tutorial #1: Importing a custom dataset
-In our case, our data consists of two files:
+The files that we need from the [dataset](https://github.com/ehudreiter/accuracySharedTask) are:
 - `shared_task.jsonl` containing inputs and gold reports,
 - `games.csv` containing model-generated reports.
 
-These files cannot be directly imported into factgenie, but their preprocessing is quite simple.
+These files cannot be yet directly imported into factgenie, but their preprocessing is quite simple.
 
 For starters, we will use one of the pre-defined loaders for importing the dataset.
 
@@ -42,9 +47,9 @@ wget "https://raw.githubusercontent.com/ehudreiter/accuracySharedTask/refs/heads
 wget "https://raw.githubusercontent.com/ehudreiter/accuracySharedTask/refs/heads/main/games.csv"
 ```
 
-Now let's preprocess it. 
+Now let's preprocess it into a format that we can load into factgenie
 
-We can do this with the following code:
+We can do this with the following code extracting the inputs and outputs into separate Python lists:
 
 ```python
 import pandas as pd
@@ -89,7 +94,7 @@ with open('outputs_model.txt', 'w') as f:
         f.write(o + '\n')
 ```
 
-That gives us three files: one with the dataset (`inputs.jsonl`) and two files with model outputs (`outputs_gold.txt` and `outputs_model.txt`).
+That gives us three files: one with the input data (`inputs.jsonl`) and two files with model outputs (`outputs_gold.txt` and `outputs_model.txt`).
 
 We will now upload these files to factgenie through the web interface.
 
@@ -124,12 +129,12 @@ We fill out the form twice, once for every set of outputs (gold and model):
 
 After we upload the corresponding files, we can view them in factgenie alongside the inputs.
 
-Here is the result 🎉
+And that's it! 🎉 Here is our result:
 
 <img src="img/tut03.png" width="100%" style="margin-bottom: 10px" alt="After adding" style="border: 1mm solid;">
 
 
-*💡 Our example dataset also contains token-level annotations that we can import into factgenie if we manually process them. The processing code is a part of the [Jupyter notebook](notebooks/preprocess.ipynb) containing the complete code for this tutorial.*
+*💡 Pro tip: Our dataset also contains token-level annotations that we can import into factgenie with a decent amount of manual processing. The code is a part of the [Jupyter notebook](notebooks/preprocess.ipynb) that contains the complete code for this part of the tutorial.*
 
 
 ## 💬 Tutorial #2: Generating outputs
@@ -143,19 +148,19 @@ For a more general guide on this, see the section on [Generating Outputs](./05-G
 ### Setting up an LLM through Ollama
 First, we need to decide how we will access the LLM generating the outputs. In this case, we decide to run the model **locally**. 
 
-Specifically, we will run a [llama-3.1:70B](https://ollama.com/library/llama3.1:70b) model with 4-bit quantization through [Ollama](https://ollama.com) 🦙
+Specifically, we will run a [llama-3.1:70B](https://ollama.com/library/llama3.1:70b) model with 4-bit quantization through [Ollama](https://ollama.com), an open-source framework for LLM inference.
 
 *💡 If you would rather use a model through an external API, see [🤖 Tutorial #4](#-tutorial-4-annotating-outputs-with-an-llm)  where we use the OpenAI API.*
 
 
-We follow the installation instructions, which you can find [here](https://ollama.com/download/linux). For Linux, it involves either running an installation script, or – if we rather do install packages manually, perhaps because of missing administrator rights – downloading a tarball and unpacking it.
+We follow the installation instructions, which you can find [here](https://ollama.com/download/linux). For Linux, it involves either running an installation script, or – if we rather do install packages manually – downloading a tarball and unpacking it.
 
 Our next steps are:
 - running ollama: `ollama serve`,
 - downloading the model: `ollama pull llama3.1:70b` (you only need to do that once),
 - loading the model: `ollama run llama3.1:70b`.
 
-*💡 Note that the steps may have changed in the meantime: always refer to the up-to-date documentation of the framework.*
+*💡 The steps may have changed in the meantime. Always refer to the up-to-date documentation of the framework.*
 
 From now on, we assume that the model API is accessible at `http://localhost:11434/api/`.
 
@@ -196,8 +201,8 @@ extra_args:
 Comments:
 - Our prompt contains the placeholder `{data}`. Factgenie will replace this placeholder with the input data for each example.
 - We use the parameter `start_with`. It allows us to slip a prefix that the model "started" its answer with. The model should now start generating the report straight away, without any extra comments. It should also denote the end the report with another quote.
-- The `extra_args` field are the arguments that are passed to the model class in factgenie. In this case, we use the fact that our model class can strip away a suffix specified in the `remove_suffix` and let it remove the closing quote.
-- We pass the model several arguments which control the generation process. Note especially the `num_ctx` parameter which enlarges the size of the input context window . **The size is [set by default to 2048](https://github.com/ollama/ollama/blob/main/docs/faq.md#how-can-i-specify-the-context-window-size), which is typically too short to fit our inputs.**
+- The `extra_args` field are the arguments that are passed to the model class in factgenie. In this case, we use the `remove_suffix` argument to remove the closing quote.
+- We pass the model several arguments which control the generation process. Note especially the `num_ctx` parameter which enlarges the size of the input context window . By default, the size is [set to 2048](https://github.com/ollama/ollama/blob/main/docs/faq.md#how-can-i-specify-the-context-window-size), which would be too short to fit our inputs.
 
 ### Running a campaign
 To run the generated campaign, we click on the campaign name:
@@ -212,18 +217,18 @@ As soon as the LLM starts generating outputs, we can see the outputs in the resp
 
 <img src="img/tut13.png" width="100%" style="margin-bottom: 10px" alt="Generated output" style="border: 1mm solid;">
 
-Note that the outputs are **not** yet available on the Browse page. To make them available, we first need use the *Export as model outputs* button on the detail page 👇️
+The outputs are **not** yet available on the Browse page. To make them available, we first need use the *Export as model outputs* button on the detail page 👇️
 
 <img src="img/tut14.png" width="70%" style="margin-bottom: 10px" alt="Export" style="border: 1mm solid;">
 
-Once we do that, we can see our generated outputs alonside each example 🎉
+Once we do that, we can see our generated outputs alonside each example 💪
 
 <img src="img/tut15.png" width="100%" style="margin-bottom: 10px" alt="Browse" style="border: 1mm solid;">
 
 
 ## 📊 Tutorial #3: Customizing data visualization
 
-You may have noticed that our data representation is not great:  our raw data does not fit the model context size and the tables look a bit disordered.
+You may have noticed that our data representation is not great. Our raw data does not fit the model context size and the tables look a bit disordered.
 
 In this part, we will define a custom data loader that will help us solve these issues.
 
@@ -233,7 +238,7 @@ In this part, we will define a custom data loader that will help us solve these 
 ### Creating a custom dataset loader
 
 
-First, we go to `datasets_local.yaml` and change the class name:
+First, we go to `factgenie/config/datasets.yaml` and change the class name:
 
 ```yaml
 rotowire-shared-task:
@@ -245,7 +250,7 @@ Our class will implement two methods: `load_examples(split, data_path)` and `ren
 
 The idea is that we will:
 1. Transform each JSONL object into a set of Markdown tables, serving us as a compact model input.
-2. Render the Markdown tables in HTML, serving us as input visualization for human annotators and in the Browse interface.
+2. Render the Markdown tables in HTML, serving us as input visualization for annotators and app users.
 
 
 ### Representing examples as Markdown tables
@@ -269,14 +274,14 @@ class RotowireSharedTask(Dataset):
 
       return examples
 ```
-Our method iterates over the JSONL file and represents each example as a string. The string contains a set of Markdown tables with the game statistics.
+The method iterates over the JSONL file and represents each example as a string. The string contains a set of Markdown tables with the game statistics.
 
 The only thing we now need to implement is the `self.json_to_markdown_tables(data)` method that creates the table.
 
 To make our life easier, we consulted a proprietary LLM with a data sample in this case. It came up with the following tranformations:
 
 <!-- <details> -->
-<summary> Transformation methods</summary>
+<!-- <summary> Transformation methods</summary> -->
 ```python
 import textwrap
 
@@ -387,7 +392,7 @@ def add_explanations(self, html):
     return html
 ```
 
-Our method `render()` method is otherwise principially very simple, as it just uses the Python [markdown](https://python-markdown.github.io/) package to convert the markdown tables to HTML:
+Our method `render()` method is otherwise very simple. It simply uses the Python [markdown](https://python-markdown.github.io/) package to convert the markdown tables to HTML and adds a few Bootstrap classes:
 
 ```python
 def render(self, example):
@@ -399,11 +404,11 @@ def render(self, example):
 ```
 
 
-And this is our result 🎉 
+And this is our result. Neat, right? 🤩
 
 <img src="img/tut20.png" width="100%" style="margin-bottom: 10px" alt="Result" style="border: 1mm solid;">
 
-*💡 We were able to reduce the number of input tokens approximately 3x. Our table are now also much more descriptive and compact.*
+*💡 As a result, we were able to reduce the number of input tokens approximately 3x. Our tables area now also more descriptive and compact.*
 
 ## 🤖 Tutorial #4: Annotating outputs with an LLM
 
@@ -414,9 +419,9 @@ For a more general guide on this, see the section on [LLM Annotations](./03-LLM-
 ### Setting up GPT-4o
 Similarly to the part where we generated the inputs, we need to set up the LLM that we will be accessing.
 
-Here, we decided to use [GPT-4o](https://openai.com/index/hello-gpt-4o/), one of the recent OpenAI models. 
+Here, we will use [GPT-4o](https://openai.com/index/hello-gpt-4o/), one of the recent OpenAI models. 
 
-The reason is that in the case of structured prediction with detailed instructions, proprietary models turn out to be better than the open-source ones. It also allows us to showcase another approach.
+(The reason is that in the case of structured prediction with detailed instructions, proprietary models turn out to be better than the open-source ones. It also allows us to showcase another approach.)
 
 The steps we need to do are the following:
 -  [create an OpenAI account](platform.openai.com/signup),
@@ -574,15 +579,17 @@ If we click on the 👁️ button, we also get to the Browse interface where we 
 
 <img src="img/tut34.png" width="70%" style="margin-bottom: 10px" alt="Browse" style="border: 1mm solid;">
 
+Can you now see how to fit factgenie to your use-case? 😎
+
 ## 👨‍💼 Tutorial #5: Annotating outputs with human annotators
 At this point, you may wonder: how would human annotators annotate the same outputs?
 
-To find out, we will run a *human evaluation campaign* on the same outputs.
+To find out, we will also run a *human evaluation campaign*, using the same data and similar parameters.
 
 For a more general guide on this, see the section on [Crowdsourcing Annotations](./03-Crowdsourcing-Annotations).
 
 ### Gathering human annotators
-In this tutorial, we will stick here with the simplest case in which we personally know the human annotators (perhaps our colleagues or domain experts we hired).
+In this tutorial, we will stick here with the simplest case in which we personally know the human annotators (perhaps our colleagues or domain experts we hired) and we will share with them the URL of the annotation app manually.
 
 *💡 Factgenie also supports crowdsourcing services, please see the above [guide](./03-Crowdsourcing-Annotations) for details.*
 
@@ -655,7 +662,7 @@ To make sure we prepared everything correctly, we can view the annotation page u
 
 Here, we see everything that an annotator will see all the way to submitting the annotations.
 
-*💡 If you submit the annotations, make sure to delete them manually, as they will be saved as proper annotations.*
+*💡 If you submit the annotations, make sure to delete them manually, as they will be saved as actual annotations (which makes them easier to inspect).*
 
 ### Sharing the campaign with the annotators
 On the campaign detail page, we can see the page link, e.g.:
@@ -667,15 +674,16 @@ This is the URL that we will send to the annotators.
 
 We need to make sure that factgenie is running on an URL accesible to the annotators as well.
 
-
 We also need to instruct the annotators to replace the `FILL_YOUR_NAME_HERE` placeholder with their identifier.
 
 ### Monitoring the annotators
-As soon as an annotator opens the page, they will be assigned a batch.
+Each annotator is assigned a batch of examples.
 
 Until they submit the annotations (or until the `idle_time` elapsed), this batch cannot be assigned to any other annotator.
 
-Once an annotator submits the annotations, their batch is marked as finished:
+Once an annotator submits the annotations, their batch is marked as finished.
+
+We can monitor the status of each batch on the campaign detail page:
 
 <img src="img/tut44.png" width="100%" style="margin-bottom: 10px" alt="Overview" style="border: 1mm solid;">
 
@@ -687,3 +695,5 @@ Since we have collected annotations for the same set of outputs, we can now view
 <img src="img/tut45.png" width="70%" style="margin-bottom: 10px" alt="Overview" style="border: 1mm solid;">
 
 We can also use the Analysis page to view statistics of the annotations, which we plan to describe in the next tutorial.
+
+Now go and start annotating with factgenie yourselves! 🌈
