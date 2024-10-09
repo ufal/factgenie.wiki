@@ -12,6 +12,6 @@ These guides will help you with using factgenie:
 | 👥 [Crowdsourcing Annotations](04-Crowdsourcing-Annotations) | How to annotate outputs using human crowdworkers.           |
 | ✍️ [Generating Outputs](05-Generating-Outputs)               | How to generate outputs using LLMs.                         |
 | 📊 [Analyzing Annotations](06-Analyzing-Annotations)         | How to obtain statistics on collected annotations.          |
-| 🧑‍💻 [Developer Notes](07-Developer-Notes)                     | How to contribute to the framework.                         |
+| 🌱 [Contributing](07-Contributing)                     | How to contribute to the framework.                         |
 
  
