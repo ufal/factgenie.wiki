@@ -5,7 +5,7 @@ These guides will help you with using factgenie:
 
 | Topic                                                       | Description                                                 |
 | ----------------------------------------------------------- | ----------------------------------------------------------- |
-| 👋 [Tutorials](00-Tutorials)                                 | Quickstart: Walthroughs for typical use-cases of factgenie on a specific data. |
+| 👋 [Tutorials](00-Tutorials)                                 | Quickstart: Walthroughs for typical use-cases of factgenie on a specific dataset. |
 | 🔧 [Setup](01-Setup)                                         | How to install factgenie.                                   |
 | 🗂️ [Data Management](02-Data-Management)                     | How to manage datasets and model outputs.                   |
 | 🤖 [LLM Annotations](03-LLM-Annotations)                     | How to annotate outputs using LLMs.                         |
