@@ -3,7 +3,7 @@
 Here, we will add notes that will help you to make meaningful contributions to factgenie.
 
 
-## 👻 As a user
+## 👷 As a user
 
 We hope that you find factgenie useful! With your feedback, we can make it even better.
 

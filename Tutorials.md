@@ -238,7 +238,7 @@ In this part, we will define a custom data loader that will help us solve these 
 ### Creating a custom dataset loader
 
 
-First, we go to `factgenie/config/datasets.yaml` and change the class name:
+First, we go to `factgenie/data/datasets.yaml` and change the class name:
 
 ```yaml
 rotowire-shared-task:
