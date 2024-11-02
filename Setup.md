@@ -97,4 +97,4 @@ If you are using nginx, we recommend you to set `proxy_buffering` to `off` (see 
 
 Make sure you specify a sufficient number of threads (`--threads`) for servicing the web server and running the campaigns.
 
-❗️ **Do not use** multiple Gunicorn workers: doing that may introduce race conditions, which may result in corrupted data.
+❗️ **Do not use multiple Gunicorn workers**: doing that may introduce race conditions and result in corrupted data.

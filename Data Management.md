@@ -1,7 +1,7 @@
 # Data Management
 
 ## 📔 Terminology
-For using factgenie, you need to have a **dataset** you will be working with. You also need to obtain the corresponding **generated outputs**.
+For using factgenie, you need to have a **dataset** you will be working with and obtain the corresponding **generated outputs**.
 
 Let us first dive into these concepts!
 
@@ -42,7 +42,7 @@ For adding a custom data loaders, you will need to write a Python class implemen
 
 ### 🖋️ Basic
 
-For using a pre-defined data loader, navigate to `/datasets` and select **Add dataset**. You can select from the following formats:
+For using a pre-defined data loader, navigate to the page `/datasets` and select **Add dataset**. You can select from the following formats:
 
 | Format | Input                                                                                       | Notes                                                                                                                                                                                                                                                        |
 | ------ | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -58,17 +58,19 @@ You can also write your custom data loader. The advantage of writing a custom da
 
 To write a data loader, you need to:
 
-1. Create a new file `<your-module>.py` in [factgenie/loaders](../blob/main/factgenie/loaders).
-2. Add a class to `<your-module>.py`. The class needs to be a subclass of the `Dataset` class from [factgenie/loaders/dataset.py](../blob/main/factgenie/loaders/dataset.py).
-3. Implement the `load_data()` and `render()` methods:
- - The `load_data()` method receives two arguments: `split: str` and `data_path: str`. 
+1. Create a new file `<your-module>.py` in [factgenie/datasets](../blob/main/factgenie/datasets).
+2. Add a class to `<your-module>.py`. The class needs to be a subclass of the `Dataset` class from [factgenie/datasets/dataset.py](../blob/main/factgenie/datasets/dataset.py).
+3. Implement the `load_examples()` and `render()` methods:
+ - The `load_examples()` method receives two arguments: `split: str` and `data_path: str`. 
    - By default, the `data_path` will be the `factgenie/data/<dataset_id>`. You can ignore this argument if you are loading your dataset e.g. from Huggingface Datasets.
    - The method needs to return a list of examples for the given split.
  - The `render()` method will receive a specific example and needs to return a string containing a HTML representation of the example.
 4. Optionally override other methods of the `Dataset` class.
-5. Add your dataset to `factgenie/config/datasets_local.yml` (see below).
+5. Add your dataset to `factgenie/data/datasets.yml` (see below).
 
-To make your job easier, we provide a set of example data loaders in [factgenie/loaders](../blob/main/factgenie/loaders): see the section [Example Datasets](#-example-datasets) below.
+To make your job easier, we provide a set of example data loaders in [factgenie/datasets](../blob/main/factgenie/datasets): see the section [Example Datasets](#-example-datasets) below.
+
+*💡 Add your custom JS libraries and CSS stylesheets needed for data visualization in `templates/crowdsourcing/custom.html`.*
 
 ## 🗒️ Adding model outputs
 
@@ -97,25 +99,22 @@ In factgenie, navigate to `/model_outputs` and select **Upload outputs**. In the
 Note that the total number of lines need to correspond with the total number of examples in the split.
 
 ### 🧤 Manually
-You can add the model outputs also manually by adding them to the `factgenie/outputs/<dataset_id>/<split>/<setup_id>/` directory. 
+You can add the model outputs also manually by adding them to the `factgenie/data/outputs/`. Typically, the outputs are saved in the subdirectory named by the setup used for generating them.
 
-First, you can include any information about the setup that was used to generate the outputs in the file `metadata.json`:
-```
-{
-    "id": <setup_id>,
-    (... other parameters ...)
-}
-```
-Next, create a subdirectory `/files`. 
-
-In this directory, create one or more JSONL files. Each line of a JSONL file needs to contain an object with the following structure:
+In the selected directory, create one or more JSONL files. Each line of a JSONL file needs to contain an object with the following structure:
 ```json
 {
     "dataset": <dataset_id>, 
     "split": <split>, 
     "setup_id": <setup_id>, 
     "example_idx": <example_idx>, 
-    "out": <model_output>
+    "out": <model_output>,
+    // optional
+    "metadata": {
+      <key1> : <value1>
+      ...
+      <keyN> : <valueN>
+    }
 }
 ```
 where `example_idx` is 0-indexed and links the output to a specific input example.
@@ -130,18 +129,19 @@ For more details, see the guide on [Generating Outputs](./05-Generating-Outputs)
 ## 👨‍🔧 Managing datasets and model outputs
 Factgenie provides a user-friendly web interface for managing both the datasets and model outputs on the `/manage` page.
 
-You can manage here:
-- External resources,
+You can manage here existing:
 - Datasets,
 - Model outputs,
 - Annotations.
 
-### 🎈 External Resources
-On the External Resources tab, you can download  datasets, model outputs, and annotations demonstrating ways how to handle both basic and more advanced kinds of data.
+You can also add new datasets and model outputs in the last tab (Add resources).
+
+### 🎈 Example Datasets
+In the dataset upload dialogue, you can find the example dataset tab.  On the Example Dataset tab, you can download  datasets, model outputs, and annotations demonstrating ways how to handle both basic and more advanced kinds of data.
 
 *💡 You are welcome to add more resources here! Please see the [Contributing](./07-Contributing) guidelines for more details.*
 
-Here is an overview of the resources as of 04/10/2024:
+Here is an overview of the example datasets as of 04/10/2024:
 
 | Dataset                                            | Description                                                                                                                                                                                            | Type           | Outputs | Annotations |
 | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------- | ------- | ----------- |
@@ -151,18 +151,10 @@ Here is an overview of the resources as of 04/10/2024:
 | [easy-vqa](https://github.com/vzhou842/easy-VQA)   | A toy visual question answering dataset (sample of 100 examples) using the HTML loader. The dataset demonstrates how to prepare HTML files for displaying external images.                             | HTML           | ➖       | ➖           |
 
 
-### 📂 Datasets, Model outputs, Annotations
-
-As discussed previously, you can use the web interface for adding new datasets and model outputs in a pre-defined formats. 
-
-- For adding a dataset, go to `/manage#local` and click on "Add dataset".
-- For adding model outputs, go to `/manage#outputs` and click on "Add model outputs".
-
-You can also manage the existing datasets, model outputs, and annotations here.
 
 
 ### 📝 Configuration file
-The information about local datasets is stored in [factgenie/loaders/datasets_local.yml](../blob/main/factgenie/loaders/datasets_local.yml).
+The information about local datasets is stored in [factgenie/datasets/datasets_local.yml](../blob/main/factgenie/datasets/datasets_local.yml).
 
 The file has the following structure:
 ```yaml
