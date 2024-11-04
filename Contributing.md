@@ -84,6 +84,13 @@ Black can be also integrated into your IDE. For example, in VS Code, you can ins
 }
 ```
 
+Note that we are using the line length of 120 characters, as noted in `pyproject.toml`:
+```yaml
+[tool.black]
+line-length = 120
+
+```
+
 ### 📦️ Handling large files
 Please, do not to commit any large files directly in the factgenie repository: use `git lfs` instead.
 

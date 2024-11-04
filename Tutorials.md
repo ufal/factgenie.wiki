@@ -4,7 +4,7 @@
 
 Here we provide practical walkthroughs for using factgenie on a specific use-case. For general documentation, please refer to other [guides](./Home) in this wiki.
 
-💡 *We assume that you already managed to install and run factgenie. If not, first follow the instructions in [Setup](./02-Data-Management) and return here later.*
+💡 *We assume that you already managed to install and run factgenie. If not, first follow the instructions in [Setup](./Data-Management) and return here later.*
 
 Our **running example** will be the [the dataset from Shared Task in Evaluating Semantic Accuracy](https://github.com/ehudreiter/accuracySharedTask), which contains statistics from basketball games and model-generated basketball reports:
 
@@ -143,7 +143,7 @@ In the previous example, we have shown how to import existing model outputs.
 
 Here, we will show how to generate the outputs with our model.
 
-For a more general guide on this, see the section on [Generating Outputs](./05-Generating-Outputs).
+For a more general guide on this, see the section on [Generating Outputs](./Generating-Outputs).
 
 ### Setting up an LLM through Ollama
 First, we need to decide how we will access the LLM generating the outputs. In this case, we decide to run the model **locally**. 
@@ -413,7 +413,7 @@ And this is our result. Neat, right? 🤩
 
 Now we can finally get to the core task of factgenie: annotating errors in the generated outputs!
 
-For a more general guide on this, see the section on [LLM Annotations](./03-LLM-Annotations).
+For a more general guide on this, see the section on [LLM Annotations](./LLM-Annotations).
 
 ### Setting up GPT-4o
 Similarly to the part where we generated the inputs, we need to set up the LLM that we will be accessing.
@@ -502,12 +502,12 @@ At this point, you may wonder: how would human annotators annotate the same outp
 
 To find out, we will also run a *human evaluation campaign*, using the same data and similar parameters.
 
-For a more general guide on this, see the section on [Crowdsourcing Annotations](./03-Crowdsourcing-Annotations).
+For a more general guide on this, see the section on [Crowdsourcing Annotations](./Crowdsourcing-Annotations).
 
 ### Gathering human annotators
 In this tutorial, we will stick here with the simplest case in which we personally know the human annotators (perhaps our colleagues or domain experts we hired) and we will share with them the URL of the annotation app manually.
 
-*💡 Factgenie also supports crowdsourcing services, please see the above [guide](./03-Crowdsourcing-Annotations) for details.*
+*💡 Factgenie also supports crowdsourcing services, please see the above [guide](./Crowdsourcing-Annotations) for details.*
 
 ### Starting the campaign
 
