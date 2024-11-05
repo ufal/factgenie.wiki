@@ -21,7 +21,7 @@ The LLMs need to run externally: factgenie will query them through an API. Curre
 You can easily set up a new LLM eval (i.e., a campaign using LLMs for annotations) through the web interface:
 
 
-1. Go to `/llm_campaign?mode=llm_eval` and click on **New LLM campaign**.
+1. Go to `/llm_eval` and click on **New LLM campaign**.
 2. Insert a unique campaign ID .
 3. Configure the LLM evaluator.
 4. Select the datasets and splits you want to annotate.
@@ -31,6 +31,7 @@ Let us now look into the steps 3 and 4 in more details.
 ### 🛠️ Configuring the LLM evaluator
 
 The fields you need to configure are the following:
+- **Annotation categories**: Names, colors, and descriptions of the categories you want to annotate. You need to specify the details about the categories in the prompt (see below for details). The colors will be later used for the highlights in the web interface.
 - **API**: The model API,
 - **Model**: The identifier of the model you are querying. 
 - **Prompt template**: The prompt for the model. 
@@ -38,7 +39,7 @@ The fields you need to configure are the following:
 - **System message**: For OpenAI API, this will be sent in the `system_message` parameter.
 - **API URL**: For Ollama API, this is the API URL, e.g. `http://my-server.com:11434/api/generate`. The parameter is ignored for OpenAI API.
 - **Model arguments**: Additional arguments for the model API.
-- **Annotation categories**: Names and colors of the categories you want to annotate. You need to specify the details about the categories in the prompt (see below for details). The colors will be later used for the highlights in the web interface.
+
 - **Extra arguments**: Additional arguments for the metric class.
 
 

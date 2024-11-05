@@ -1,7 +1,7 @@
 # Data Management
 
 ## 📔 Terminology
-For using factgenie, you need to have a **dataset** you will be working with and obtain the corresponding **generated outputs**.
+For using factgenie, you need to have two things: a **dataset** you will be working with and the corresponding **generated outputs**.
 
 Let us first dive into these concepts!
 
@@ -54,7 +54,9 @@ For using a pre-defined data loader, navigate to the page `/datasets` and select
 Note that you will need to upload each split in a separate file.
 
 ### 🖌️ Advanced
-You can also write your custom data loader. The advantage of writing a custom data loader is that you can load data in arbitrary formats and customize the data visualization to your need. 
+You can also write your custom data loader. The advantage of writing a custom data loader is that you can load data in arbitrary formats and customize the data visualization to your need.
+
+💡 *Make sure that you can access the factgenie folder, e.g. by installing factgenie as an editable Python package (see [Setup](./Setup)).*
 
 To write a data loader, you need to:
 
@@ -117,7 +119,7 @@ In the selected directory, create one or more JSONL files. Each line of a JSONL 
     }
 }
 ```
-where `example_idx` is 0-indexed and links the output to a specific input example.
+where `example_idx` is 0-indexed and links the output to a specific example in the dataset.
 
 
 ### ✍️ By generating
@@ -137,7 +139,7 @@ You can manage here existing:
 You can also add new datasets and model outputs in the last tab (Add resources).
 
 ### 🎈 Example Datasets
-In the dataset upload dialogue, you can find the example dataset tab.  On the Example Dataset tab, you can download  datasets, model outputs, and annotations demonstrating ways how to handle both basic and more advanced kinds of data.
+On the Example Dataset tab in the *Add dataset* dialogue, you can download pre-selected datasets, model outputs, and annotations demonstrating ways how to handle both basic and more advanced kinds of data.
 
 *💡 You are welcome to add more resources here! Please see the [Contributing](./07-Contributing) guidelines for more details.*
 
@@ -154,18 +156,8 @@ Here is an overview of the example datasets as of 04/10/2024:
 
 
 ### 📝 Configuration file
-The information about local datasets is stored in [factgenie/datasets/datasets_local.yml](../blob/main/factgenie/datasets/datasets_local.yml).
+The information about local datasets is stored in [factgenie/data/datasets.yml](../blob/main/factgenie/data/datasets.yml).
 
-The file has the following structure:
-```yaml
-<dataset_id>:
-  class: <module>.<class> # module is the filename (without .py)
-  description: <dataset_description> # can contain HTML tags
-  enabled: <boolean>
-  splits:
-  - <split1>
-  - ...
-  - <splitN>
-```
 You can also manage the datasets manually by editing this file. Note that you need to restart the factgenie server after the edit.
 
+See [factgenie/data/datasets_TEMPLATE.yml](../blob/main/factgenie/data/datasets_TEMPLATE.yml) for the example structure of this file.
