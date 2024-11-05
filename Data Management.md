@@ -125,7 +125,7 @@ where `example_idx` is 0-indexed and links the output to a specific example in t
 ### ✍️ By generating
 If you do not have model outputs yet, you can also generate them directly in factgenie.
 
-For more details, see the guide on [Generating Outputs](./05-Generating-Outputs).
+For more details, see the guide on [Generating Outputs](./Generating-Outputs).
 
 
 ## 👨‍🔧 Managing datasets and model outputs
@@ -141,7 +141,7 @@ You can also add new datasets and model outputs in the last tab (Add resources).
 ### 🎈 Example Datasets
 On the Example Dataset tab in the *Add dataset* dialogue, you can download pre-selected datasets, model outputs, and annotations demonstrating ways how to handle both basic and more advanced kinds of data.
 
-*💡 You are welcome to add more resources here! Please see the [Contributing](./07-Contributing) guidelines for more details.*
+*💡 You are welcome to add more resources here! Please see the [Contributing](./Contributing) guidelines for more details.*
 
 Here is an overview of the example datasets as of 04/10/2024:
 

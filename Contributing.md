@@ -34,7 +34,7 @@ The simplest way you can help is by adding external resources: datasets, model o
 
 These resources show users what is possible in factgenie and provide a stepping stone for their own projects. In some cases, the users may use your resources for their own experiments directly.
 
-*💡 Please, read the [Data Management](./02-Data-Management) page first to understand the concepts mentioned here.*
+*💡 Please, read the [Data Management](./Data-Management) page first to understand the concepts mentioned here.*
 
 To add a resource, you need to:
 - Write a custom dataset loader.

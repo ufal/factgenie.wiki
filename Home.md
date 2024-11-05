@@ -4,16 +4,16 @@
 
 See the following **wiki pages** that that will guide you through various use-cases of factgenie:
 
-| Topic                                                               | Description                                        |
-| ------------------------------------------------------------------- | -------------------------------------------------- |
-| 🔧 [Setup](../../wiki/Setup)                                         | How to install factgenie.                          |
-| 🗂️ [Data Management](../../wiki/Data-Management)                     | How to manage datasets and model outputs.          |
-| 🤖 [LLM Annotations](../../wiki/LLM-Annotations)                     | How to annotate outputs using LLMs.                |
-| 👥 [Crowdsourcing Annotations](../../wiki/Crowdsourcing-Annotations) | How to annotate outputs using human crowdworkers.  |
-| ✍️  [Generating Outputs](../../wiki/Generating-Outputs)              | How to generate outputs using LLMs.                |
-| 📊 [Analyzing Annotations](../../wiki/Analyzing-Annotations)         | How to obtain statistics on collected annotations. |
-| 💻 [Command Line Interface](../../wiki/CLI)                          | How to use factgenie command line interface.       |
-| 🌱 [Contributing](../../wiki/Contributing)                           | How to contribute to factgenie.                    |
+| Topic                                                      | Description                                        |
+| ---------------------------------------------------------- | -------------------------------------------------- |
+| 🔧 [Setup](./Setup)                                         | How to install factgenie.                          |
+| 🗂️ [Data Management](./Data-Management)                     | How to manage datasets and model outputs.          |
+| 🤖 [LLM Annotations](./LLM-Annotations)                     | How to annotate outputs using LLMs.                |
+| 👥 [Crowdsourcing Annotations](./Crowdsourcing-Annotations) | How to annotate outputs using human crowdworkers.  |
+| ✍️  [Generating Outputs](./Generating-Outputs)              | How to generate outputs using LLMs.                |
+| 📊 [Analyzing Annotations](./Analyzing-Annotations)         | How to obtain statistics on collected annotations. |
+| 💻 [Command Line Interface](./CLI)                          | How to use factgenie command line interface.       |
+| 🌱 [Contributing](./Contributing)                           | How to contribute to factgenie.                    |
 
 ## 🔥 Tutorials
 We also provide step-by-step walkthroughs showing how to employ factgenie on the [the dataset from the Shared Task in Evaluating Semantic Accuracy](https://github.com/ehudreiter/accuracySharedTask):

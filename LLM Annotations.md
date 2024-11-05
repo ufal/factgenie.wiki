@@ -53,11 +53,11 @@ After creating the campaign, all the configuration parameters will be saved in t
 It is important to set up the prompt for the model correctly so that you get accurate results from the LLM evaluator.
 
 To help you with that, you can use the following two buttons:
-- ✨ **Pre-fill prompt template**
+- ✨ *Pre-fill prompt template*
   - This button will insert a basic prompt template with your custom error categories into the prompt template textbox.
   - You can then modify the prompt template in the textbox.
   - You can also modify the basic template itself in `factgenie/config/default_prompts.yml`.
-- 📝 **Add example to template**
+- 📝 *Add example to template*
   - This button will open a wizard for adding an example of error annotation.
   - Follow the instructions in the wizard for adding an example.
   - The example will be appended to the existing prompt template.
@@ -123,7 +123,7 @@ After the LLM evaluation campaign is created, it will appear in the list on the 
 
 <img src="img/llm_eval.png" width="100%" style="margin-bottom: 10px" alt="LLM eval" />
 
-Now you need to go to the campaign details and run the evaluation. The annotated examples will be marked as `finished`:
+Now you need to run the evaluation by clicking the "play" button. The annotated examples will be marked as `finished`:
 
 <img src="img/llm_eval_detail.png" width="70%" style="margin-bottom: 10px" alt="LLM eval detail" />
 
