@@ -31,26 +31,41 @@ Let us now look into the steps 3 and 4 in more details.
 ### 🛠️ Configuring the LLM evaluator
 
 The fields you need to configure are the following:
-- **Annotation categories**: Names, colors, and descriptions of the categories you want to annotate. You need to specify the details about the categories in the prompt (see below for details). The colors will be later used for the highlights in the web interface.
-- **API**: The model API,
-- **Model**: The identifier of the model you are querying. 
+- **Annotation categories**: Names, colors, and descriptions of the categories you want to annotate. 
+  - The colors will be later used for the highlights in the web interface.
+  - You need to specify the details about the categories in the prompt (see below).
 - **Prompt template**: The prompt for the model. 
-  - *❗️See below for the instructions for setting up the prompt.*
-- **System message**: For OpenAI API, this will be sent in the `system_message` parameter.
+  - *❗️See [below](#-configuring-the-prompt) for the instructions for setting up the prompt.*
+- **System message**: The text describing the role of the model.
+- **LLM evaluator**: The LLM evaluator you will be calling through an API,
 - **API URL**: For Ollama API, this is the API URL, e.g. `http://my-server.com:11434/api/generate`. The parameter is ignored for OpenAI API.
-- **Model arguments**: Additional arguments for the model API.
+- **Model**: The identifier of the model you are querying. 
+- **Model arguments**: Additional arguments for the model API, e.g., `temperature`, `top-k`, `seed`, etc.
 
 - **Extra arguments**: Additional arguments for the metric class.
 
 
 The pre-defined YAML configurations for LLM campaigns are stored in [factgenie/config/llm-eval](../blob/main/factgenie/config/llm-eval). If you wish, you can also edit these files manually. You can also save the configuration in a YAML file through the web interface.
 
-After creating the campaign, all the configuration parameters will be saved in the file `factgenie/annotations/<llm-eval-id>/metadata.json`.
+After creating the campaign, all the configuration parameters will be saved in the file `factgenie/campaigns/<llm-eval-id>/metadata.json` (and also alongside each generated example).
 
 #### 💬 Configuring the prompt
 It is important to set up the prompt for the model correctly so that you get accurate results from the LLM evaluator.
 
-If you wish to include the input data and the generated output in the prompt, use the following **placeholders**:
+To help you with that, you can use the following two buttons:
+- ✨ **Pre-fill prompt template**
+  - This button will insert a basic prompt template with your custom error categories into the prompt template textbox.
+  - You can then modify the prompt template in the textbox.
+  - You can also modify the basic template itself in `factgenie/config/default_prompts.yml`.
+- 📝 **Add example to template**
+  - This button will open a wizard for adding an example of error annotation.
+  - Follow the instructions in the wizard for adding an example.
+  - The example will be appended to the existing prompt template.
+  - It is highly recommended to add at least one example to the prompt.
+
+If you decide to write the prompt manually, follow carefully the following instructions.
+
+For including the input data and the generated output in the prompt, use the **placeholders**:
   - `{data}` for inserting the raw representation of the input data,
   - `{text}` for inserting the output text.
   
@@ -92,8 +107,6 @@ Note that we do not ask for indices since the model cannot reliably index the ou
 
 ❗️ You should ask the model to **order the annotations sequentially** for this algorithm to work properly.
 
-*💡 The provided examples should help you with setting up the prompt.*
-
 ### 📚️ Configuring the data
 In the next step, you can select the datasets and splits you want to annotate.
 
@@ -103,7 +116,7 @@ You can then filter the selected combinations in the box below.
 
 <img src="img/data_selection.png" width="60%" style="margin-bottom: 10px" alt="Data selection" />
 
-After the campaign is created, the selected examples will be listed in `factgenie/annotations/<llm-eval-id>/db.csv`. You can edit this file before starting the campaign if you wish to customize the data selection.
+After the campaign is created, the selected examples will be listed in `factgenie/annotations/<llm-eval-id>/db.csv`. You can edit this file before starting the campaign if you wish to customize the data selection, e.g. down to specific examples.
 
 ## 🤖 Running a LLM eval
 After the LLM evaluation campaign is created, it will appear in the list on the `/llm_eval` page:
