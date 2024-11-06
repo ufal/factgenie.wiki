@@ -8,7 +8,8 @@ With factgenie, you can query LLMs to annotate spans in the generated outputs:
 ## ✨ LLM APIs
 The LLMs need to run externally: factgenie will query them through an API. 
 
-❗️ Use only the **most capable models for satisfactory results**. Smaller and less capable models may often fail to generate outputs in a valid format, return empty outputs, invalid annotations etc.
+> [!CAUTION]  
+> Use only the **most capable models for satisfactory results**. Smaller and less capable models may often fail to generate outputs in a valid format, return empty outputs, invalid annotations etc.
 
 Currently, factgenie supports the following APIs:
 - **proprietary**:
@@ -39,7 +40,8 @@ The fields you need to configure are the following:
   - The colors will be later used for the highlights in the web interface.
   - You need to specify the details about the categories in the prompt (see below).
 - **Prompt template**: The prompt for the model. 
-  - *❗️See [below](#-configuring-the-prompt) for the instructions for setting up the prompt.*
+> [!IMPORTANT]  
+See [below](#-configuring-the-prompt) for the instructions for setting up the prompt.
 - **System message**: The text describing the role of the model.
 - **LLM evaluator**: The LLM evaluator you will be calling through an API,
 - **API URL**: For Ollama API, this is the API URL, e.g. `http://my-server.com:11434/api/generate`. The parameter is ignored for OpenAI API.
@@ -109,7 +111,8 @@ Note that we do not ask for indices since the model cannot reliably index the ou
   - If we match the string in the output, we shift the initial position for matching the next string to the next character after the currently matched string.
   - If we do not match the string in the output, we ignore the annotation.
 
-❗️ You should ask the model to **order the annotations sequentially** for this algorithm to work properly.
+> [!CAUTION]  
+> You should ask the model to **order the annotations sequentially** for this algorithm to work properly.
 
 ### 📚️ Configuring the data
 In the next step, you can select the datasets and splits you want to annotate.

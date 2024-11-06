@@ -4,7 +4,8 @@
 
 Here we provide practical walkthroughs for using factgenie on a specific use-case. For general documentation, please refer to other [guides](./Home) in this wiki.
 
-💡 *We assume that you already managed to install and run factgenie. If not, first follow the instructions in [Setup](./Data-Management) and return here later.*
+> [!NOTE]
+> We assume that you already managed to install and run factgenie. If not, first follow the instructions in [Setup](./Data-Management) and return here later.
 
 Our **running example** will be the [the dataset from Shared Task in Evaluating Semantic Accuracy](https://github.com/ehudreiter/accuracySharedTask), which contains statistics from basketball games and model-generated basketball reports:
 
@@ -114,7 +115,8 @@ And click on Upload dataset:
 
 We can now view the inputs in factgenie. 
 
-*💡 You can see that the JSONL objects are rendered using the [json2table](https://pypi.org/project/json2table/) package that does decent job at visualizing the data.*
+> [!NOTE]
+> You can see that the JSONL objects are rendered using the [json2table](https://pypi.org/project/json2table/) package that does decent job at visualizing the data.
 
 We will show how to improve the visualization later in [Tutorial #3](#-tutorial-3-customizing-data-visualization). 
 
@@ -146,7 +148,8 @@ Here is our result:
 <img src="img/tut03.png" width="100%" style="margin-bottom: 10px" alt="After adding" style="border: 1mm solid;">
 
 
-*💡 Pro tip: Our dataset also contains token-level annotations that we can import into factgenie with manual processing. The code is a part of the [Jupyter notebook](files/preprocess.ipynb) that contains the complete code for this part of the tutorial.*
+> [!TIP]
+> Our dataset also contains token-level annotations that we can import into factgenie with manual processing. The code is a part of the [Jupyter notebook](files/preprocess.ipynb) that contains the complete code for this part of the tutorial.
 
 
 ## 💬 Tutorial #2: Generating outputs
@@ -162,7 +165,8 @@ First, we need to decide how we will access the LLM generating the outputs. In t
 
 Specifically, we will run a [llama-3.1:70B](https://ollama.com/library/llama3.1:70b) model with 4-bit quantization through [Ollama](https://ollama.com), an open-source framework for LLM inference.
 
-*💡 If you would rather like to see how to use a model through an external API, see [🤖 Tutorial #4](#-tutorial-4-annotating-outputs-with-an-llm)  where we use the OpenAI API.*
+> [!NOTE]
+> If you would rather like to see how to use a model through an external API, see [🤖 Tutorial #4](#-tutorial-4-annotating-outputs-with-an-llm)  where we use the OpenAI API.
 
 
 We follow the installation instructions, which you can find [here](https://ollama.com/download/linux). For Linux, it involves either running an installation script, or – if we rather do install packages manually – downloading a tarball and unpacking it.
@@ -172,7 +176,8 @@ Our next steps are:
 - downloading the model: `ollama pull llama3.1:70b` (you only need to do that once),
 - loading the model: `ollama run llama3.1:70b`.
 
-*💡 The steps may have changed in the meantime. Always refer to the up-to-date documentation of the framework.*
+> [!TIP]
+> The steps may have changed in the meantime. Always refer to the up-to-date documentation of the framework.
 
 From now on, we assume that the model API is accessible at `http://localhost:11434/api/`.
 
@@ -244,7 +249,8 @@ You may have noticed that our data representation is not great. Our raw data doe
 
 In this part, we will define a custom data loader that will help us solve these issues.
 
-*💡 To follow this part of the tutorial, you need to be able to access the factgenie source files. Make sure that you have installed factgenie as an [editable package](./Setup).*
+> [!IMPORTANT]
+> To follow this part of the tutorial, you need to be able to access the factgenie source files. Make sure that you have installed factgenie as an [editable package](./Setup).
 
 
 ### Creating a custom dataset loader
@@ -419,7 +425,8 @@ And this is our result. Neat, right? 🤩
 
 <img src="img/tut20.png" width="100%" style="margin-bottom: 10px" alt="Result" style="border: 1mm solid;">
 
-*💡 We were able to reduce the number of input tokens approximately 3x. Our tables area now also more descriptive and compact.*
+> [!NOTE]
+> We were able to reduce the number of input tokens approximately 3x. Our tables area now also more descriptive and compact.
 
 ## 🤖 Tutorial #4: Annotating outputs with an LLM
 
@@ -443,7 +450,8 @@ The steps we need to do are the following:
 export OPENAI_API_KEY="<your_key>"
 ```
 
-*💡 If you would rather wish to use a local model running through Ollama, see the tutorial on generating outputs where we use OpenAI API.*
+> [!TIP]
+> If you would rather wish to use a local model running through Ollama, see the tutorial on generating outputs where we use OpenAI API.
 
 ### Starting the campaign
 We will use the page *Annotate with LLMs* and set up a new campaign there.
@@ -521,7 +529,8 @@ For a more general guide on this, see the section on [Crowdsourcing Annotations]
 ### Gathering human annotators
 In this tutorial, we will stick here with the simplest case in which we personally know the human annotators (perhaps our colleagues or domain experts we hired) and we will share with them the URL of the annotation app manually.
 
-*💡 Factgenie also supports crowdsourcing services, please see the above [guide](./Crowdsourcing-Annotations) for details.*
+> [!TIP]
+> Factgenie also supports crowdsourcing services, please see the above [guide](./Crowdsourcing-Annotations) for details.
 
 ### Starting the campaign
 
@@ -597,7 +606,8 @@ To make sure we prepared everything correctly, we can view the annotation page u
 
 Here, we see everything that an annotator will see all the way to submitting the annotations.
 
-*💡 If you submit the annotations in the preview mode, make sure to delete them manually.*
+> [!NOTE]
+> If you submit the annotations in the preview mode, make sure to delete them manually.
 
 ### Sharing the campaign with the annotators
 On the campaign detail page, we can see the page link, e.g.:

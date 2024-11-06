@@ -12,7 +12,8 @@ Factgenie supports both of these!
 Currently, factgenie supports local annotators and [Prolific.com](https://prolific.com). We [plan to support other crowdsourcing services](https://github.com/kasnerz/factgenie/issues/18) in the future.
 
 
-❗️ **You should password-protect the application** when you are running a human evaluation campaign so that annotators cannot access other pages. See the [Setup](../wiki/Setup#-app-configuration) guide for more information.
+> [!CAUTION]  
+> **You should password-protect the application** when you are running a human evaluation campaign so that annotators cannot access other pages. See the [Setup](../wiki/Setup#-app-configuration) guide for more information.
 
 
 

@@ -74,7 +74,8 @@ If you are using nginx, we recommend you to set `proxy_buffering` to `off` (see 
 
 Make sure you specify a sufficient number of threads (`--threads`) for servicing the web server and running the campaigns.
 
-❗️ **Do not use multiple Gunicorn workers**: doing that may introduce race conditions and result in corrupted data.
+> [!CAUTION]  
+> **Do not use multiple Gunicorn workers**: doing that may introduce race conditions and result in corrupted data.
 
 ## ⚙️ App configuration
 
@@ -89,7 +90,8 @@ Default values:
 - username: `admin`
 - password: `factgenie`
   
-❗️ **Make sure to change the default values** before deploying the app.
+> [!IMPORTANT]  
+>**Make sure to change the default values** before deploying the app.
 
 **Deployment**
 
