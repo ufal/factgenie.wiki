@@ -100,7 +100,7 @@ We will now upload these files to factgenie through the web interface.
 
 ### Adding a dataset
 
-To add the dataset into factgenie, we navigate to `/manage#local` and click on the *Add dataset* button.
+To add the dataset into factgenie, we navigate to `/manage#external` and click on the *Add dataset* button.
 
 We fill the upload form on the *Basic loaders* tab and click on Upload dataset:
 

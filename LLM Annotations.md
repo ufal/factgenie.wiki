@@ -6,15 +6,19 @@ With factgenie, you can query LLMs to annotate spans in the generated outputs:
 
 
 ## ✨ LLM APIs
-The LLMs need to run externally: factgenie will query them through an API. Currently, factgenie supports the following APIs:
+The LLMs need to run externally: factgenie will query them through an API. 
+
+❗️ Use only the **most capable models for satisfactory results**. Smaller and less capable models may often fail to generate outputs in a valid format, return empty outputs, invalid annotations etc.
+
+Currently, factgenie supports the following APIs:
 - **proprietary**:
   - [OpenAI API](https://github.com/openai/openai-python)
 - **self-hosted:**  
   - [Ollama API](https://ollama.com/)
   - [Text Generation Web UI API](https://github.com/oobabooga/text-generation-webui/wiki/12-%E2%80%90-OpenAI-API) (beta)
 
-*💡 In principle, factgenie can operate with any API as long as the response is in JSON format: see [factgenie/metrics.py](../blob/main/factgenie/models.py). If you wish to contribute here, please see the [Contributing](./Contributing) guidelines.*
 
+*💡 In principle, factgenie can operate with any API as long as the response is in JSON format: see [factgenie/metrics.py](../blob/main/factgenie/models.py). If you wish to contribute here, please see the [Contributing](./Contributing) guidelines.*
 
 ## 🚦 Setting up an LLM evaluation campaign
 
