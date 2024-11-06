@@ -102,13 +102,19 @@ We will now upload these files to factgenie through the web interface.
 
 To add the dataset into factgenie, we navigate to `/manage#external` and click on the *Add dataset* button.
 
-We fill the upload form on the *Basic loaders* tab and click on Upload dataset:
+We fill the upload form on the *Direct upload* tab:
+- Set the dataset format to `JSONL`,
+- Set the dataset name to `rotowire-shared-task`,
+- Add the dataset description,
+- Add a single split called `test` with our JSONL file.
+
+And click on Upload dataset:
 
 <img src="img/tut00.png" width="50%" style="margin-bottom: 10px" alt="Adding a dataset" style="border: 1mm solid;">
 
 We can now view the inputs in factgenie. 
 
-*💡 The JSONL objects are rendered using the [json2table](https://pypi.org/project/json2table/) package that does decent job at visualizing the data.*
+*💡 You can see that the JSONL objects are rendered using the [json2table](https://pypi.org/project/json2table/) package that does decent job at visualizing the data.*
 
 We will show how to improve the visualization later in [Tutorial #3](#-tutorial-3-customizing-data-visualization). 
 
@@ -120,6 +126,10 @@ To add the model outputs into factgenie, we navigate to `/manage#outputs` and cl
 
 We fill out the form twice, once for every set of outputs (gold and model):
 
+- We select the dataset `rotowire-shared-task` and split `test`.
+- We fill in the setup id.
+- We upload the respective file with the outputs.
+
 <table>
   <tr>
 <img src="img/tut01.png" width="50%" style="margin-bottom: 10px" alt="Adding model outputs" style="border: 1mm solid;">
@@ -129,17 +139,19 @@ We fill out the form twice, once for every set of outputs (gold and model):
 
 After we upload the corresponding files, we can view them in factgenie alongside the inputs.
 
-And that's it! 🎉 Here is our result:
+And that's it! 🎉 
+
+Here is our result:
 
 <img src="img/tut03.png" width="100%" style="margin-bottom: 10px" alt="After adding" style="border: 1mm solid;">
 
 
-*💡 Pro tip: Our dataset also contains token-level annotations that we can import into factgenie with a decent amount of manual processing. The code is a part of the [Jupyter notebook](files/preprocess.ipynb) that contains the complete code for this part of the tutorial.*
+*💡 Pro tip: Our dataset also contains token-level annotations that we can import into factgenie with manual processing. The code is a part of the [Jupyter notebook](files/preprocess.ipynb) that contains the complete code for this part of the tutorial.*
 
 
 ## 💬 Tutorial #2: Generating outputs
 
-In the previous example, we have shown how to import existing model outputs.
+In the previous example, we showed how to import existing model outputs.
 
 Here, we will show how to generate the outputs with our model.
 
@@ -150,7 +162,7 @@ First, we need to decide how we will access the LLM generating the outputs. In t
 
 Specifically, we will run a [llama-3.1:70B](https://ollama.com/library/llama3.1:70b) model with 4-bit quantization through [Ollama](https://ollama.com), an open-source framework for LLM inference.
 
-*💡 If you would rather use a model through an external API, see [🤖 Tutorial #4](#-tutorial-4-annotating-outputs-with-an-llm)  where we use the OpenAI API.*
+*💡 If you would rather like to see how to use a model through an external API, see [🤖 Tutorial #4](#-tutorial-4-annotating-outputs-with-an-llm)  where we use the OpenAI API.*
 
 
 We follow the installation instructions, which you can find [here](https://ollama.com/download/linux). For Linux, it involves either running an installation script, or – if we rather do install packages manually – downloading a tarball and unpacking it.
@@ -201,8 +213,8 @@ extra_args:
 Comments:
 - Our prompt contains the placeholder `{data}`. Factgenie will replace this placeholder with the input data for each example.
 - We use the parameter `start_with`. It allows us to slip a prefix that the model "started" its answer with. The model should now start generating the report straight away, without any extra comments. It should also denote the end the report with another quote.
-- The `extra_args` field are the arguments that are passed to the model class in factgenie. In this case, we use the `remove_suffix` argument to remove the closing quote.
-- We pass the model several arguments which control the generation process. Note especially the `num_ctx` parameter which enlarges the size of the input context window . By default, the size is [set to 2048](https://github.com/ollama/ollama/blob/main/docs/faq.md#how-can-i-specify-the-context-window-size), which would be too short to fit our inputs.
+- The `extra_args` field are the arguments that are passed to the model class in factgenie. In this case, we use the `remove_suffix` argument that the model class recognizes. We use it to remove the closing quote.
+- We pass the model several arguments which control the generation process. Note especially the `num_ctx: 16384` parameter which enlarges the size of the input context window . By default, the size is [set to 2048](https://github.com/ollama/ollama/blob/main/docs/faq.md#how-can-i-specify-the-context-window-size), which would be too short to fit our inputs.
 
 ### Running a campaign
 To run the generated campaign, we click on the campaign name:
@@ -217,11 +229,11 @@ As soon as the LLM starts generating outputs, we can see the outputs in the resp
 
 <img src="img/tut13.png" width="80%" style="margin-bottom: 10px" alt="Generated output" style="border: 1mm solid;">
 
-The outputs are **not** yet available on the Browse page. To make them available, we first need use the *Export as model outputs* button on the detail page 👇️
+The outputs are **not** yet available on the Browse page. To make them available, we first need use the *Save as model outputs* feature on the detail page 👇️
 
 <img src="img/tut14.png" width="70%" style="margin-bottom: 10px" alt="Export" style="border: 1mm solid;">
 
-Once we do that, we can see our generated outputs alonside each example 💪
+Once we do that, we can see our generated outputs alongside each example 💪
 
 <img src="img/tut15.png" width="100%" style="margin-bottom: 10px" alt="Browse" style="border: 1mm solid;">
 
@@ -232,19 +244,19 @@ You may have noticed that our data representation is not great. Our raw data doe
 
 In this part, we will define a custom data loader that will help us solve these issues.
 
-*💡 To follow this part of the tutorial, you need to be able to access the factgenie source files. Make sure that you have installed factgenie as an editable package (`pip install -e .`).*
+*💡 To follow this part of the tutorial, you need to be able to access the factgenie source files. Make sure that you have installed factgenie as an [editable package](./Setup).*
 
 
 ### Creating a custom dataset loader
 
 
-First, we go to `factgenie/data/datasets.yaml` and change the class name:
+First, we go to `factgenie/data/datasets.yml` and change the class name:
 
 ```yaml
 rotowire-shared-task:
   class: rotowire_shared_task.RotowireSharedTask
 ```
-That tells us that our dataset is loaded with a class `RotowireSharedTask` in `loaders/rotowire_shared_task.py`. We will now proceed to implement this class.
+That tells us that our dataset is loaded with a class `RotowireSharedTask` in `factgenie/datasets/rotowire_shared_task.py`. We will now proceed to implement this class.
 
 Our class will implement two methods: `load_examples(split, data_path)` and `render(example)`.
 
@@ -254,11 +266,9 @@ The idea is that we will:
 
 
 ### Representing examples as Markdown tables
-Our `load_examples()` method looks like this:
-
+We create a file `factgenie/datasets/rotowire_shared_task.py` with the following content:
 ```python
-from factgenie.loaders.dataset import Dataset
-import markdown
+from factgenie.datasets.dataset import Dataset
 import json
 
 class RotowireSharedTask(Dataset):
@@ -276,9 +286,9 @@ class RotowireSharedTask(Dataset):
 ```
 The method iterates over the JSONL file and represents each example as a string. The string contains a set of Markdown tables with the game statistics.
 
-The only thing we now need to implement is the `self.json_to_markdown_tables(data)` method that creates the table.
+The only thing we now need to implement is the `self.json_to_markdown_tables(data)` method that creates the Markdown table representation.
 
-To make our life easier, we consulted a proprietary LLM with a data sample in this case. It came up with the following tranformations:
+To make our life easier, we consulted an LLM and it came up with the following tranformations:
 
 ```python
 import textwrap
@@ -394,6 +404,8 @@ def add_explanations(self, html):
 Our method `render()` method is otherwise very simple. It simply uses the Python [markdown](https://python-markdown.github.io/) package to convert the markdown tables to HTML and adds a few Bootstrap classes:
 
 ```python
+import markdown
+
 def render(self, example):
     html = markdown.markdown(example, extensions=["markdown.extensions.tables"])
     html = html.replace("<table>", '<table class="table table-hover table-sm">')
@@ -407,7 +419,7 @@ And this is our result. Neat, right? 🤩
 
 <img src="img/tut20.png" width="100%" style="margin-bottom: 10px" alt="Result" style="border: 1mm solid;">
 
-*💡 As a result, we were able to reduce the number of input tokens approximately 3x. Our tables area now also more descriptive and compact.*
+*💡 We were able to reduce the number of input tokens approximately 3x. Our tables area now also more descriptive and compact.*
 
 ## 🤖 Tutorial #4: Annotating outputs with an LLM
 
@@ -472,11 +484,13 @@ extra_args: {}
 
 Comments:
 
-- We generally aim to replicate the [instructions for the original shared task](https://github.com/ehudreiter/accuracySharedTask/blob/main/example_exercise/Example_Annotation_Exercise.docx). We simplified and adapted the instructions for the LLM input.
+- We replicate the [instructions for the original shared task](https://github.com/ehudreiter/accuracySharedTask/blob/main/example_exercise/Example_Annotation_Exercise.docx) to a degree, but we simplified and adapted the instructions for the LLM input.
 - We give very detailed instructions in the prompt, including **the number of each error category** and the specific **keys that should be included in the output JSON**. If the model would not be adhering to these instructions, factgenie would fail to parse the output annotations.
 - We also include an example of an annotation for a specific example  which further helps to guide the model.
 - While the category colors are arbitrary, the category position is not: **the order needs to correspond to the indices specified in the prompt**.
 
+
+On the Data tab, we select our generated outputs for annotation.
 
 ### Running the campaign
 To run the campaign, we click on the campaign name:
@@ -513,9 +527,13 @@ In this tutorial, we will stick here with the simplest case in which we personal
 
 Since we want to replicate the LLM evaluation campaign, we can make our job slightly easier by duplicating our LLM config.
 
-To do that, we go to the list of campaigns, click the Duplicate button and select "Copy as crowdsourcing config":
+To do that, we:
+-  go to the list of campaigns,
+-  click the menu icon on the row with the campaign,
+-  go to the *Duplicate / export* tab,
+-  select "Save crowdsourcing config".
 
-<img src="img/tut41.png" width="70%" style="margin-bottom: 10px" alt="Duplicate" style="border: 1mm solid;">
+<img src="img/tut41.png" width="50%" style="margin-bottom: 10px" alt="Duplicate" style="border: 1mm solid;">
 
 Now we can use the page *Annotate with human annotators* to set up a new campaign there.
 <img src="img/tut42.png" width="100%" style="margin-bottom: 10px" alt="Annotate with human annotators" style="border: 1mm solid;">
@@ -557,6 +575,7 @@ annotator_instructions: |-
   You will be able to submit the annotations once they are all are marked as complete.
 service: local
 examples_per_batch: 5
+annotators_per_example: 1
 final_message: Your annotations have been submitted.
 flags: []
 has_display_overlay: true
@@ -578,7 +597,7 @@ To make sure we prepared everything correctly, we can view the annotation page u
 
 Here, we see everything that an annotator will see all the way to submitting the annotations.
 
-*💡 If you submit the annotations, make sure to delete them manually, as they will be saved as actual annotations (which makes them easier to inspect).*
+*💡 If you submit the annotations in the preview mode, make sure to delete them manually.*
 
 ### Sharing the campaign with the annotators
 On the campaign detail page, we can see the page link, e.g.:
@@ -601,7 +620,7 @@ Once an annotator submits the annotations, their batch is marked as finished.
 
 We can monitor the status of each batch on the campaign detail page:
 
-<img src="img/tut44.png" width="100%" style="margin-bottom: 10px" alt="Overview" style="border: 1mm solid;">
+<img src="img/tut44.png" width="70%" style="margin-bottom: 10px" alt="Overview" style="border: 1mm solid;">
 
 ### Viewing the results
 Similarly to the LLM evaluation campaigns, we can immediately view the collected annotations on the Browse page.
