@@ -2,6 +2,11 @@
 
 Here, we will add notes that will help you to make meaningful contributions to factgenie.
 
+## 🔊 Join us on Slack
+
+If you want to get a quick feedback or actively participate in development of factgenie, join our public **Slack workspace**:
+
+<img width="150px" alt="Join us on Slack" src="./img/slack.png" href="https://join.slack.com/t/factgenie/shared_invite/zt-2u180yy81-3zCR7mt8EOy55cxA5zhKyQ">
 
 ## 👷 As a user
 

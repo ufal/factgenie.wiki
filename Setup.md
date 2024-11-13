@@ -7,8 +7,9 @@ The recommended approach for installing factgenie is as an editable Python packa
 
 1) Make sure you have Python>=3.9 and pip.
 2) Clone the repository.
-```
+```bash
 git clone https://github.com/ufal/factgenie
+cd factgenie
 ```
 3) Install factgenie as an editable Python package:
 ```bash
