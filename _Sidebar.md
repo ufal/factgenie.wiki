@@ -1,4 +1,4 @@
-## Guides
+### Guides
 
 1. 🔧 [Setup](./Setup)                                         
 1. 🗂️ [Data Management](./Data-Management)                     
@@ -9,7 +9,7 @@
 1. 💻 [Command Line Interface](./CLI)                          
 1. 🌱 [Contributing](./Contributing)                           
 
-## Tutorials
+### Tutorials
 
 1. 🏀 [Importing a custom dataset](./Tutorials#-tutorial-1-importing-a-custom-dataset)                             
 1. 💬 [Generating outputs](./Tutorials#-tutorial-2-generating-outputs)                                             
