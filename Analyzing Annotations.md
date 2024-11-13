@@ -19,7 +19,7 @@ This interface provides statistics about a single annotation  campaign.
 
 In the table, we can find the following columns:
 
-- **Dataset, split, setup**: The source of the corresponding inputs (see [terminology](./02-Data-Management)).
+- **Dataset, split, setup**: The source of the corresponding inputs (see [terminology](./Data-Management)).
 - **Category**: The annotation span category label.
 - **Ex. annotated**: The number of examples annotated within the campaign.
 - **Count**: The total number of label occurences within annotated examples.

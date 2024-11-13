@@ -3,7 +3,7 @@
 Here, we will add notes that will help you to make meaningful contributions to factgenie.
 
 
-## 👻 As a user
+## 👷 As a user
 
 We hope that you find factgenie useful! With your feedback, we can make it even better.
 
@@ -34,7 +34,7 @@ The simplest way you can help is by adding external resources: datasets, model o
 
 These resources show users what is possible in factgenie and provide a stepping stone for their own projects. In some cases, the users may use your resources for their own experiments directly.
 
-*💡 Please, read the [Data Management](./02-Data-Management) page first to understand the concepts mentioned here.*
+*💡 Please, read the [Data Management](./Data-Management) page first to understand the concepts mentioned here.*
 
 To add a resource, you need to:
 - Write a custom dataset loader.
@@ -82,6 +82,13 @@ Black can be also integrated into your IDE. For example, in VS Code, you can ins
     "python.formatting.provider": "black",
     "editor.formatOnSave": true,
 }
+```
+
+Note that we are using the line length of 120 characters, as noted in `pyproject.toml`:
+```yaml
+[tool.black]
+line-length = 120
+
 ```
 
 ### 📦️ Handling large files

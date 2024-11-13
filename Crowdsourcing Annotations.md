@@ -9,24 +9,13 @@ Factgenie supports both of these!
 
 <img src="img/human_eval_scheme.png" width="100%" style="margin-bottom: 10px" alt="Human eval" />
 
+Currently, factgenie supports local annotators and [Prolific.com](https://prolific.com). We [plan to support other crowdsourcing services](https://github.com/kasnerz/factgenie/issues/18) in the future.
 
 
-
-Currently, factgenie supports local annotators and [Prolific.com](https://prolific.com) (with [MTurk](https://www.mturk.com) being work in progress). We [plan to support other crowdsourcing services](https://github.com/kasnerz/factgenie/issues/18) in the future.
-
-
----
-❗️ **Important:** you should password-protect the application when you are running a human evaluation campaign so that annotators cannot access other pages. 
-
-To enable authentication for all the pages except for the annotation page, go to `factgenie/config/config.yml` and set:
- - `login.active: true`
- - `login.username: YOUR_USERNAME`
- - `login.password: YOUR_PASSWORD`
-
-See the section Configuration file on the [Setup page](../wiki/01-Setup) for more information.
+> [!CAUTION]  
+> **You should password-protect the application** when you are running a human evaluation campaign so that annotators cannot access other pages. See the [Setup](../wiki/Setup#-app-configuration) guide for more information.
 
 
----
 
 ## 👨‍💼 Setting up a crowsourcing campaign
 
@@ -43,29 +32,37 @@ Let us now look into the steps 3 and 4 in more details.
 ### 🛠️ Configuring the campaign
 
 The fields you can configure are the following:
+- **Annotation categories**: Names, colors, and descriptions of the categories you want to annotate. 
+  - The colors will be later used for the highlights in the web interface.
 - **Annotator instructions**: The instructions that will be shown to the annotators. You can use Markdown syntax here.
-- **Show overlay**: Whether to show an introductory message with the instructions.
-- **Final message**: The message shown after the annotator has submitted the annotations. You can use Markdown syntax here. You should include the completion code here. [Here](https://researcher-help.prolific.com/hc/en-gb/articles/360009223173-Data-collection#h_01HDJXW21T4R05T9YTD10GKMXY) you can find a detailed guide for Prolific.
-- **Service**: Which crowdsourcing service will be used for the campaign (we also support local annotators).
+  - You can use the ✨ *Pre-fill prompt template* button to insert basic instruction template  with your custom error categories into the textbox.
+  - You can then modify the instructions in the textbox.
+  - You can also modify the template itself in `factgenie/config/default_prompts.yml`.
+- **Final message**: The message shown after the annotator has submitted the annotations. 
+  - If you are using a crowdsourcing plaform, you should include the completion code. [Here](https://researcher-help.prolific.com/hc/en-gb/articles/360009223173-Data-collection#h_01HDJXW21T4R05T9YTD10GKMXY) you can find a detailed guide for Prolific.
+  - You can use Markdown syntax. 
+- **Service**: Which crowdsourcing service will be used for the campaign. You can also select "Local annotators only".
 - **Examples per batch**: The number of examples each annotator will see.
+- **Annotators per example**: Maximum number of annotators that can annotate an example.
+  - Factgenie will always try to collect annotations from at least N annotators for each example before assigning an example to the (N+1)-th annotator.
 - **Annotation granularity**: The smallest unit annotators can annotate (words / characters).
 - **Shuffle  outputs**: How to shuffle outputs before batching:   
   - `Shuffle all`
     - Each annotator will see a random subset of model outputs in the campaign.
   - `Sort by example id, shuffle model outputs`
-    - Outputs for a single example will be grouped together and shuffled.
-    - *💡 If you also set batch size to the number of unique model outputs for each example, each annotator will see a shuffled set of model outputs for a single example.*
+    - Model outputs for a specific example will be grouped together and shuffled.
+    - *💡 If you also set batch size to the number of unique model outputs for each example, each annotator will see an exactly one shuffled set of model outputs for a specific example.*
   - `Sort by example id, keep the order of model outputs`: sort examples by the example index, keep the order of model outputs.
-    -  Outputs for a single example will be grouped together (no shuffling).
+    -  Model outputs for a specific example will be grouped together (no shuffling).
     - Similar to the previous option, only the model outputs will not be shuffled. This is not recommended for blind system ranking, as the annotators will be able to distinguish the model by their order.
   - `Keep the default order`: Keep all examples and setups in the default order.
     - Each annotator will see (a subset of) the outputs of a single model in the increasing number of example index.
 - **Idle time (minutes)**: The time after which an unfinished example can be re-assigned to a new annotator.
-- **Annotation categories**: The categories you want the annotators to annotate along with the corresponding colors.
-- **Advanced**
+- **Example-level inputs**
   - Additional information that you can collect from the annotators for each example. 
-  - **Flags**: True / false statements. Each flag will be displayed as a checkbox.
-  - **List of options**: Lists of comma-delimited options. Each list will be displayed as a slider or a select box.
+  - **Flags**: True / false statements. Each statement will be displayed alongside a checkbox.
+  - **List of options**: A list of comma-delimited options. Each list will be displayed as a slider or a select box.
+  - **Text fields**: Free-form text inputs. The label will be displayed above the textbox.
 
 ### 📚️ Configuring the data
 In the next step, you can select the datasets and splits you want to annotate.
@@ -76,7 +73,7 @@ You can check the selected combinations in the box below.
 
 <img src="img/data_selection.png" width="60%" style="margin-bottom: 10px" alt="Data selection" />
 
-After the campaign is created, the selected examples will be listed in `factgenie/annotations/<campaign-id>/db.csv`. You can edit this file before starting the campaign if you wish to customize the data selection further.
+After the campaign is created, the selected examples will be listed in `factgenie/campaigns/<campaign-id>/db.csv`. You can edit this file before starting the campaign if you wish to customize the data selection further.
 
 
 ### 👁️‍🗨️ Preview the page
@@ -88,18 +85,18 @@ You can now preview the annotation page by clicking on the 👁️‍🗨️ ico
 
 Submit the annotations from the Preview page (and delete the resulting files) to ensure that everything works from your point of view.
 
-*💡 The Preview page does not mark the previewed batch as `assigned`, allowing you to view the page freely. However, it marks the batch as `finished` if you submit the annotations.*
+*💡 The Preview page does not mark the previewed batch as `assigned`, allowing you to preview the annotator page freely. However, it marks the batch as `finished` if you submit the annotations.*
 
 ### 📜 Customizing the annotation page
 
-To customize the annotation page, go to `factgenie/templates/campaigns/<your_campaign_id>` and modify the `annotate.html` file.
+To customize the annotation page, go to `factgenie/campaigns/<your_campaign_id>/pages` and modify the `annotate.html` file.
 
-Make sure that everything works as intended using Preview.
+Make sure that everything works as intended using the Preview feature.
 
 ## 👥 Running the crowdsourcing campaign
 For running the campaign, you need to run the **server with a public URL** so that it is accessible to the crowdworkers.
 
-You may need to set the `host_prefix` to make factgenie work behind a reverse proxy. See the section Configuration file on the [Setup page](../wiki/01-Setup) for more information.
+You may need to set the `host_prefix` to make factgenie work behind a reverse proxy. See the section Configuration file on the [Setup page](../wiki/Setup) for more information.
 
 Once factgenie is running, you can get the link for the crowdsourcing page in the campaign detail page:
 
