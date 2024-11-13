@@ -1,5 +1,4 @@
 
-
 # Tutorials
 
 Here we provide practical walkthroughs for using factgenie on a specific use-case. For general documentation, please refer to other [guides](./Home) in this wiki.
@@ -167,6 +166,12 @@ Specifically, we will run a [llama-3.1:70B](https://ollama.com/library/llama3.1:
 
 > [!NOTE]
 > If you would rather like to see how to use a model through an external API, see [🤖 Tutorial #4](#-tutorial-4-annotating-outputs-with-an-llm)  where we use the OpenAI API.
+
+> [!TIP]
+> We also support [vLLM](https://github.com/vllm-project/vllm?tab=readme-ov-file#getting-started) vLLM serving instead of ollama. 
+> The vLLM may be harder to setup and requires a GPU.
+> However, vLLM supports [structured generation](https://dottxt-ai.github.io/outlines/latest/reference/generation/structured_generation_explanation/) via the [`--guided_json` schema specification.](https://docs.vllm.ai/en/latest/serving/openai_compatible_server.html#extra-parameters).
+> Structured decoding means no parsing errors even for weaker models 🎉.
 
 
 We follow the installation instructions, which you can find [here](https://ollama.com/download/linux). For Linux, it involves either running an installation script, or – if we rather do install packages manually – downloading a tarball and unpacking it.

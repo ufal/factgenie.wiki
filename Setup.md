@@ -50,18 +50,17 @@ docker build --tag 'factgenie' .
 # Run the image in detached mode with in-container port 80 exposed as localhost:8890
 docker run -p 8890:80 --detach 'factgenie'
 ```
-
 You can then access the server by navigating to `localhost:8890` in your browser.
 
-The included `docker-compose.yml` file can be used to launch the server using `docker compose up` if you so desire. Simply drop `docker-compose.yml` one directory up from the root directory for the repository, navigate to that directory, and run the command. For example, if you haven't moved the file yet and you're in the root of the repo, you can run:
+The included `docker-compose.yml` file can be used to launch the factgenie server together with the **[ollama](https://ollama.com)** LLM inference service.
+
+You can start the services using `docker compose up` from the git repo root directory.
 
 ```bash
-# Copy the folder one level up
-cp docker-compose.yml ../.
-# Navigate one level up
-cd ..
 # Run docker compose in detached mode
 docker compose up -d
+# Use 'docker ps' OR 'docker logs factgenie' OR 'docker logs ollama' 
+# to monitor the running containers
 ```
 
 ## ⚡️ Deployment
