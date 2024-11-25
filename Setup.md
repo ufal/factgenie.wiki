@@ -81,6 +81,9 @@ Make sure you specify a sufficient number of threads (`--threads`) for servicing
 
 The configuration of factgenie is stored in `factgenie/config/config.yml`. You can also access these settings from the web interface by clicking on the gear icon in the navigation panel.
 
+> [!TIP]  
+> You can also set / override some of the values with [environmental variables](https://github.com/ufal/factgenie/blob/2315e97d31b4793b5f75412706bd6f16cabc0ff5/factgenie/bin/run.py#L316).
+
 
 **Password protection**
 
@@ -106,4 +109,5 @@ However, if your app is deployed behind a reverse proxy, you may need to manuall
 **Logging**
 
 You can set the level of logging detail here.
+
 
