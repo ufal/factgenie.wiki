@@ -66,7 +66,7 @@ To write a data loader, you need to:
  - The `load_examples()` method receives two arguments: `split: str` and `data_path: str`. 
    - By default, the `data_path` will be the `factgenie/data/<dataset_id>`. You can ignore this argument if you are loading your dataset e.g. from Huggingface Datasets.
    - The method needs to return a list of examples for the given split.
- - The `render()` method will receive a specific example and needs to return a string containing a HTML representation of the example.
+ - The `render()` method will receive a specific example and needs to return a string containing a HTML representation of the example (in case source should not be displayed, it should return `None`).
 4. Optionally override other methods of the `Dataset` class.
 5. Add your dataset to `factgenie/data/datasets.yml` (see below).
 
