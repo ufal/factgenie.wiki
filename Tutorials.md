@@ -148,7 +148,7 @@ Here is our result:
 
 
 > [!TIP]
-> Our dataset also contains token-level annotations that we can import into factgenie with manual processing. The code is a part of the [Jupyter notebook](files/preprocess.ipynb) that contains the complete code for this part of the tutorial.
+> Our dataset also contains token-level annotations that we can import into factgenie with manual processing. The code is a part of the [Jupyter notebook](https://github.com/ufal/factgenie/tree/main/factgenie/notebooks/preprocess.ipynb) that contains the complete code for this part of the tutorial.
 
 
 ## 💬 Tutorial #2: Generating outputs
