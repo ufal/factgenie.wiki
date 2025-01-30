@@ -38,13 +38,12 @@ This interface provides a way to compute inter-annotator agreement among span la
 
 <img src="img/analysis_inter.png" width="100%" style="margin-bottom: 20px" alt="Analysis inter-annotator agreement" />
 
-The agreement is computed only for annotated examples and compatible labels.
+To provide you better control over the results, we do not compute the inter-annotator agreement (IAA) directly in factgenie.
 
-The following coefficients are computed:
+Instead, the process is the following:
 
-- **Pearson r (micro)** - A Pearson *r* coefficient computed over concatenated results from all the categories.
-- **Pearson r (macro)** - An average of Pearson *r* coefficients computed separately for each category.
+1. **Select here the campaign(s)** you want to compute IAA for.
+2. **Download the files with pre-computed data** for the selected campaigns.
+3. Use a tool of your choice to **compute the IAA yourself**.
 
-The coefficients are computed on the following levels:
-- **Dataset-level** -  Computed over a list of average error counts, one number for each (dataset, split, setup_id) combination.
-- **Example-level** - Computed over a list of error counts, one number for each example.
+For your convenience, we provide a 👉️ **[Jupyter notebook](https://github.com/ufal/factgenie/tree/main/factgenie/notebooks/inter_annotator_agreement.ipynb)** 👈️ showing how you can compute the **[Pearson r coefficient](https://en.wikipedia.org/wiki/Pearson_correlation_coefficient)** (dataset-level and example-level error count correlations) along with the **[γ (Gamma) score](https://pygamma-agreement.readthedocs.io/en/latest/index.html)** (fine-grained score based on span alignment) using the files exported from factgenie.

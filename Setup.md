@@ -108,6 +108,4 @@ However, if your app is deployed behind a reverse proxy, you may need to manuall
 
 **Logging**
 
-You can set the level of logging detail here.
-
-
+You can set the [level of logging detail](https://docs.python.org/3/library/logging.html#logging-levels) here.

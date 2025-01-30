@@ -466,7 +466,7 @@ After we choose the campaign id and click Next, we get to the main configuration
 
 Here are the options we configured in the web interface:
 ````yaml
-type: openai_metric
+type: openai
 system_msg: You are an expert error annotation system. You undestand structured data
   and you can correcly operate with units and numerical values. You are designed to
   output token-level annotations in JSON.

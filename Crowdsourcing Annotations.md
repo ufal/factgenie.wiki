@@ -9,7 +9,7 @@ Factgenie supports both of these!
 
 <img src="img/human_eval_scheme.png" width="100%" style="margin-bottom: 10px" alt="Human eval" />
 
-Currently, factgenie supports local annotators and [Prolific.com](https://prolific.com). We [plan to support other crowdsourcing services](https://github.com/kasnerz/factgenie/issues/18) in the future.
+Currently, factgenie supports **local annotators** (instructed to visit a self-hosted URL) and [Prolific.com](https://prolific.com). We [plan to support other crowdsourcing services](https://github.com/kasnerz/factgenie/issues/18) in the future.
 
 
 > [!CAUTION]  
@@ -46,6 +46,7 @@ The fields you can configure are the following:
 - **Annotators per example**: Maximum number of annotators that can annotate an example.
   - Factgenie will always try to collect annotations from at least N annotators for each example before assigning an example to the (N+1)-th annotator.
 - **Annotation granularity**: The smallest unit annotators can annotate (words / characters).
+- **Allow overlapping annotations**: Whether annotators can annotate the same part of the text multiple times.
 - **Shuffle  outputs**: How to shuffle outputs before batching:   
   - `Shuffle all`
     - Each annotator will see a random subset of model outputs in the campaign.
@@ -85,7 +86,8 @@ You can now preview the annotation page by clicking on the 👁️‍🗨️ ico
 
 Submit the annotations from the Preview page (and delete the resulting files) to ensure that everything works from your point of view.
 
-*💡 The Preview page does not mark the previewed batch as `assigned`, allowing you to preview the annotator page freely. However, it marks the batch as `finished` if you submit the annotations.*
+> [!NOTE]
+> The Preview page does not mark the previewed batch as `assigned`, allowing you to preview the annotator page freely. However, it marks the batch as `finished` if you submit the annotations.
 
 ### 📜 Customizing the annotation page
 

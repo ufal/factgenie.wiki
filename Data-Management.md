@@ -56,7 +56,8 @@ Note that you will need to upload each split in a separate file.
 ### 🖌️ Advanced
 You can also write your custom data loader. The advantage of writing a custom data loader is that you can load data in arbitrary formats and customize the data visualization to your need.
 
-💡 *Make sure that you can access the factgenie folder, e.g. by installing factgenie as an editable Python package (see [Setup](./Setup)).*
+> [!WARNING]
+> Make sure that you can access the factgenie folder, e.g. by installing factgenie as an editable Python package (see [Setup](./Setup)).
 
 To write a data loader, you need to:
 
@@ -72,7 +73,8 @@ To write a data loader, you need to:
 
 To make your job easier, we provide a set of example data loaders in [factgenie/datasets](../blob/main/factgenie/datasets): see the section [Example Datasets](#-example-datasets) below.
 
-*💡 Add your custom JS libraries and CSS stylesheets needed for data visualization in `templates/crowdsourcing/custom.html`.*
+> [!TIP]
+> Add your custom JS libraries and CSS stylesheets needed for data visualization in `templates/crowdsourcing/custom.html`.*
 
 ## 🗒️ Adding model outputs
 
@@ -155,7 +157,7 @@ Here is an overview of the example datasets as of 04/10/2024:
 
 
 
-### 📝 Configuration file
+### 📝 Data configuration file
 The information about local datasets is stored in [factgenie/data/datasets.yml](../blob/main/factgenie/data/datasets.yml).
 
 You can also manage the datasets manually by editing this file. Note that you need to restart the factgenie server after the edit.

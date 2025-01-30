@@ -8,18 +8,27 @@ With factgenie, you can query LLMs to annotate spans in the generated outputs:
 ## ✨ LLM APIs
 The LLMs need to run externally: factgenie will query them through an API. 
 
+
+We are using the [LiteLLM library](https://github.com/BerriAI/litellm) for unified access to mutliple providers.
+
+Currently, factgenie supports the following APIs:
+
+
+| Provider                                                         | Type     | Variables / parameters required                                             |
+| ---------------------------------------------------------------- | ----------- | ------------------------------------------------------------- |
+| [OpenAI](https://docs.litellm.ai/docs/providers/openai)          | Proprietary | `OPENAI_API_KEY`                                              |
+| [Anthropic](https://docs.litellm.ai/docs/providers/anthropic)    | Proprietary | `ANTHROPIC_API_KEY`                                           |
+| [Gemini](https://docs.litellm.ai/docs/providers/gemini)          | Proprietary | `GEMINI_API_KEY`                                              |
+| [Google VertexAI](https://docs.litellm.ai/docs/providers/vertex) | Proprietary | `VERTEXAI_LOCATION`, `VERTEXAI_PROJECT`, `VERTEXAI_JSON_FULL_PATH` |
+| [Ollama](https://docs.litellm.ai/docs/providers/ollama)          | Local       | `api_url` parameter                                                |
+| [VLLM](https://docs.litellm.ai/docs/providers/vllm)              | Local       | `api_url` parameter                                           |
+
 > [!CAUTION]  
 > Use only the **most capable models for satisfactory results**. Smaller and less capable models may often fail to generate outputs in a valid format, return empty outputs, invalid annotations etc.
 
-Currently, factgenie supports the following APIs:
-- **proprietary**:
-  - [OpenAI API](https://github.com/openai/openai-python)
-- **self-hosted:**  
-  - [Ollama API](https://ollama.com/)
-  - [Text Generation Web UI API](https://github.com/oobabooga/text-generation-webui/wiki/12-%E2%80%90-OpenAI-API) (beta)
 
-
-*💡 In principle, factgenie can operate with any API as long as the response is in JSON format: see [factgenie/metrics.py](../blob/main/factgenie/models.py). If you wish to contribute here, please see the [Contributing](./Contributing) guidelines.*
+> [!TIP]
+> In principle, factgenie can operate with any API as long as the response is in JSON format: see [factgenie/metrics.py](../blob/main/factgenie/models.py). If you wish to contribute here, please see the [Contributing](./Contributing) guidelines.
 
 ## 🚦 Setting up an LLM evaluation campaign
 
@@ -36,20 +45,21 @@ Let us now look into the steps 3 and 4 in more details.
 ### 🛠️ Configuring the LLM evaluator
 
 The fields you need to configure are the following:
-- **Annotation categories**: Names, colors, and descriptions of the categories you want to annotate. 
+- **Annotation span categories**: Names, colors, and descriptions of the categories you want to annotate. 
   - The colors will be later used for the highlights in the web interface.
   - You need to specify the details about the categories in the prompt (see below).
 - **Prompt template**: The prompt for the model. 
 > [!IMPORTANT]  
 See [below](#-configuring-the-prompt) for the instructions for setting up the prompt.
 - **System message**: The text describing the role of the model.
-- **LLM evaluator**: The LLM evaluator you will be calling through an API,
-- **API URL**: For Ollama API, this is the API URL, e.g. `http://my-server.com:11434/api/generate`. The parameter is ignored for OpenAI API.
+- **API provider**: The LLM evaluator you will be calling through an API,
+- **API URL**: For local providers, this is the API URL, e.g. `http://my-server.com:11434/api/generate`. The parameter is ignored for proprietary APIs.
 - **Model**: The identifier of the model you are querying. 
-- **Model arguments**: Additional arguments for the model API, e.g., `temperature`, `top-k`, `seed`, etc.
-
-- **Extra arguments**: Additional arguments for the metric class.
-
+- **Model arguments**: Arguments for the model API, e.g., `temperature`, `top-k`, `seed`, etc.
+- **Extra arguments**: Custom arguments for the metric class. We currently support:
+  - `stopping_sequence` (`str`): The model output will be finished once this sequence is encountered.
+  - `remove_suffix` (`str`): This suffix will be stripped from the model output.
+- **Allow overlapping annotations**: Whether the model should be allowed to produce overlapping annotations.
 
 The pre-defined YAML configurations for LLM campaigns are stored in [factgenie/config/llm-eval](../blob/main/factgenie/config/llm-eval). If you wish, you can also edit these files manually. You can also save the configuration in a YAML file through the web interface.
 
@@ -75,13 +85,29 @@ For including the input data and the generated output in the prompt, use the **p
   - `{data}` for inserting the raw representation of the input data,
   - `{text}` for inserting the output text.
   
-The placeholders will be replaced with the actual values for each example. 
+The placeholders will be replaced with the actual values for each example.
 
-Factgenie also needs to parse the model response. Even though our example API calls should return a valid JSON, you still need to **prompt the model to produce JSON outputs in a specific format**:
+We are using [Pydantic](https://docs.pydantic.dev/latest/) to receive structured output from the model in the predefined format:
+
+```python
+class SpanAnnotation(BaseModel):
+    reason: str = Field(description="The reason for the annotation.")
+    text: str = Field(description="The text which is annotated.")
+    # Do not name it type since it is a reserved keyword in JSON schema
+    annotation_type: int = Field(
+        description="Index to the list of span annotation types defined for the annotation campaign."
+    )
+
+class OutputAnnotations(BaseModel):
+    annotations: list[SpanAnnotation] = Field(description="The list of annotations.")
+```
+
+which translates to the following JSON structure:
   ```
   {
     "annotations": [
       { 
+        "reason": [REASON]
         "text": [TEXT_SPAN],
         "type": [ANNOTATION_SPAN_CATEGORY]
       },
@@ -91,11 +117,12 @@ Factgenie also needs to parse the model response. Even though our example API ca
   ```
 
   where:
+  - `REASON` is a reasoning trace about the annotation (the reason will be visible on hover in the web interface).
   -  `TEXT_SPAN` is the actual text snippet from the output.
   -  `ANNOTATION_SPAN_CATEGORY` is a number from the list of annotation categories.
 
-*💡 Optionally, you can also ask the model for the field `reason` (or `note`, which is equivalent), which is a string containing a reasoning trace about the annotation. The content of this field will be visible on hover in the web interface.*
-
+> [!IMPORTANT]
+> Even though Pydantic ensures that the response will be in this specific format, you still need to **prompt the model to produce JSON outputs in this format** (otherwise factgenie may fail to parse model responses).
 
 For instructing the model about the **annotation categories**, you can include a variant of the following snippet in the prompt (customized to your needs):
 
@@ -108,7 +135,9 @@ The value of "type" is one of {0, 1, 2, 3} based on the following list:
 ```
 
 Note that we do not ask for indices since the model cannot reliably index the output text. Instead, we perform forward string matching:
-  - If we match the string in the output, we shift the initial position for matching the next string to the next character after the currently matched string.
+  - If we match the string in the output, we shift the initial position:
+    - to the first character of the currently matched string (if overlap is **allowed**)
+    - to the next character after the currently matched string (if overlap is **not allowed**)
   - If we do not match the string in the output, we ignore the annotation.
 
 > [!CAUTION]  
