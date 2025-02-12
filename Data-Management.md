@@ -112,7 +112,7 @@ In the selected directory, create one or more JSONL files. Each line of a JSONL 
     "split": <split>, 
     "setup_id": <setup_id>, 
     "example_idx": <example_idx>, 
-    "out": <model_output>,
+    "output": <model_output>,
     // optional
     "metadata": {
       <key1> : <value1>
