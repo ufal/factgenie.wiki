@@ -23,6 +23,7 @@ Compared to the evaluation campaign, there is only the following extra field in 
 
 On the contrary, you will not find here the *Annotation categories* as they are not needed for generation.
 
+The default *Prompting strategy* uses unstructured outputs.
 
 #### 💬 Configuring the prompt
 For including the raw input data in the prompt, use the `{data}` placeholder.

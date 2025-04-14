@@ -46,6 +46,9 @@ The fields you need to configure are the following:
 - **Annotation span categories**: Names, colors, and descriptions of the categories you want to annotate. 
   - The colors will be later used for the highlights in the web interface.
   - You need to specify the details about the categories in the prompt (see below).
+- **Prompting strategy**: How to prompt the model and parse the output.
+    - By default, we use structured output with fixed JSON scheme to get annotations (see below).
+    - Use `parse_raw` for models that do not support structured output or if you need to preserve the model's reasoning trace.
 - **Prompt template**: The prompt for the model. 
 > [!IMPORTANT]  
 See [below](#-configuring-the-prompt) for the instructions for setting up the prompt.
