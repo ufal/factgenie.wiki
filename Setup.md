@@ -63,7 +63,7 @@ docker compose up -d
 ## ⚡️ Deployment
 For deploying factgenie, you can use [gunicorn](https://flask.palletsprojects.com/en/3.0.x/deploying/gunicorn/):
 ```
-gunicorn -b :8890 -w 1 --threads 8 factgenie.cli:create_app
+gunicorn -b :8890 -w 1 --threads 8 "factgenie.bin.run:create_app()"
 ```
 
 If you are using nginx, we recommend you to set `proxy_buffering` to `off` (see this [discussion](https://stackoverflow.com/questions/33965337/streaming-server-issue-with-gunicorn-and-flask-and-nginx)) for the live updates to work.
