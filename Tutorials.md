@@ -1,6 +1,3 @@
-
-# Tutorials
-
 Here we provide practical walkthroughs for using factgenie on a specific use-case. For general documentation, please refer to other [guides](./Home) in this wiki.
 
 > [!NOTE]

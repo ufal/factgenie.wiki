@@ -1,4 +1,3 @@
-# Generating outputs
 As described on the [Data Management](./Data-Management) page, we generally assume that you have externally generated model outputs.
 
 However, factgenie also enables you to **generate the outputs** for your datasets without leaving the web interface!

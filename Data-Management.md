@@ -1,5 +1,3 @@
-# Data Management
-
 ## 📔 Terminology
 For using factgenie, you need to have two things: a **dataset** you will be working with and the corresponding **generated outputs**.
 

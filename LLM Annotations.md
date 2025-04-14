@@ -1,5 +1,3 @@
-
-# LLM Annotations
 With factgenie, you can query LLMs to annotate spans in the generated outputs:
 
 <img src="img/llm_eval_scheme.png" width="100%" style="margin-bottom: 10px" alt="LLM eval scheme" />

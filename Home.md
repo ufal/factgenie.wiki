@@ -1,4 +1,3 @@
-# Guides and Documentation
 ## 💡 Usage guide
 
 

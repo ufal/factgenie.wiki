@@ -1,5 +1,3 @@
-# Analyzing Annotations
-
 Once you collect the annotations, factgenie can help you with computing basic statistics over the annotation labels:
 
 <img src="img/analysis_scheme.png" width="70%" style="margin-bottom: 20px" alt="Analysis scheme" />

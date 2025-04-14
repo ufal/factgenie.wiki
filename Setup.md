@@ -1,7 +1,3 @@
-
-
-# Setup
-
 ## 👩‍🔧 Installation
 The recommended approach for installing factgenie is as an editable Python package:
 

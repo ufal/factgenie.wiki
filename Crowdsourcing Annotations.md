@@ -1,6 +1,3 @@
-
-# Crowdsourcing Annotations
-
 For collecting the annotations from human crowd workers, you typically need to:
 - prepare **user-friendly web interface** for collecting the annotations,
 - **monitor the progress** of the crowdworkers.
