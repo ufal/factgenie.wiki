@@ -6,15 +6,8 @@ Factgenie offers two approaches to analyze your annotations:
 1. **Web interface** - Provides basic statistics for individual campaigns
 2. **Command-line interface** - Offers advanced inter-annotator agreement metrics
 
+## 📈 Statistics: Web interface
 You can find the basic statistics tools in the web interface at `/analyze`:
-<img src="img/analysis_page.png" width="100%" style="margin-bottom: 10px" alt="Analysis page" />
-
-
-On the Analysis page, there are two main interfaces:
-- Individual statistics,
-- Campaign comparison.
-
-## 📈 Individual statistics
 This interface provides statistics about a single annotation campaign.
 
 <img src="img/analysis_table.png" width="100%" style="margin-bottom: 20px" alt="Analysis table" />
@@ -36,7 +29,7 @@ Note that the page with individual statistics for each campaign can be also open
 
 ## ⚖️ Inter-annotator agreement
 
-For in-depth analysis of inter-annotator agreement (IAA), factgenie provides a set of command-line tools that can measure agreement between different campaigns or annotator groups. These metrics help assess the reliability and consistency of annotations.
+For analysis of inter-annotator agreement (IAA), factgenie provides a set of command-line tools that can measure agreement between different campaigns or annotator groups. These metrics help assess the reliability and consistency of annotations.
 
 Factgenie implements three different agreement metrics, each suitable for different scenarios:
 
