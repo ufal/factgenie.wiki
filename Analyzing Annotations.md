@@ -1,12 +1,11 @@
-Once you collect the annotations, factgenie can help you with computing basic statistics over the annotation labels:
+Once you collect the annotations, factgenie can help you with computing statistics over the annotation labels:
 
 <img src="img/analysis_scheme.png" width="70%" style="margin-bottom: 20px" alt="Analysis scheme" />
 
-Factgenie offers two approaches to analyze your annotations:
-1. **Web interface** - Provides basic statistics for individual campaigns
-2. **Command-line interface** - Offers advanced inter-annotator agreement metrics
+Factgenie provides basic statistics directly within the [web interface](#📊-web-interface).
+However, main functionality is now available through the [command line interface](#🖥️-command-line-interface).
 
-## 📈 Statistics: Web interface
+## 📊 Web interface
 You can find the basic statistics tools in the web interface at `/analyze`:
 This interface provides statistics about a single annotation campaign.
 
@@ -27,7 +26,83 @@ Note that the page with individual statistics for each campaign can be also open
 
 <img src="img/analysis_view.png" width="50%" style="margin-bottom: 10px" alt="Analysis view" />
 
-## ⚖️ Inter-annotator agreement
+## 🖥️ Command line interface
+For detailed statistical analysis of annotation campaigns, factgenie provides two commands: `factgenie stats` and `factgenie iaa`.
+
+### 🧮 Statistics
+Basic statistical analysis tools are accessible through the `factgenie stats` command group:
+
+```bash
+factgenie stats [command] [options]
+```
+
+### Annotation Counts
+The counts command provides basic statistics such as annotations per example or and average span length.
+
+Usage
+```bash
+factgenie stats counts --campaign [ID] [options]
+```
+
+Key parameters:
+- `--campaign`: Campaign ID (required)
+- `--annotator-group`: Specific annotator group ID (optional, all groups used if omitted)
+- `--include-dataset`: Only include specified datasets (can be specified multiple times)
+- `--include-split`: Only include specified splits (can be specified multiple times)
+- `--output`: Output file to save results (JSON format)
+
+The command reports:
+- Total examples considered and annotated
+- Examples with/without annotations
+- Percentage of empty examples
+- Total annotation count
+- Average annotations per example
+- Average annotation length in characters
+
+Example:
+```bash
+factgenie stats counts --campaign human-eval --annotator-group 1
+```
+
+### Confusion Matrix
+
+The confusion matrix command compares annotations between two campaigns or annotator groups, showing how categories assigned by one group match those assigned by another.
+
+```bash
+factgenie stats confusion --ref-campaign [ID] --hyp-campaign [ID] [options]
+```
+
+Key parameters:
+- `--ref-campaign`: Reference campaign ID (required)
+- `--ref-group`: Reference annotator group (optional, all groups used if omitted)
+- `--hyp-campaign`: Hypothesis campaign ID (required)
+- `--hyp-group`: Hypothesis annotator group (optional, all groups used if omitted)
+- `--normalize`: Flag to normalize matrix by row (reference annotations)
+- `--include-dataset`, `--include-split`, `--include-example-id`: Filter options
+- `--output`: Output CSV file for the confusion matrix
+- `--output-plot`: Output file for confusion matrix visualization
+
+The confusion matrix shows:
+- Cross-tabulation of annotation categories between two groups
+- Reference counts (row sums) and hypothesis counts (column sums)
+- Optional normalization for percentage-based comparison
+
+Example:
+```bash
+factgenie stats confusion --ref-campaign human-annot --hyp-campaign llm-eval --normalize --output-plot confusion.png
+```
+
+#### Additional Filtering Options
+
+All statistics commands support filtering to compute metrics on specific subsets of your data:
+
+- `--include-dataset`: Only include specified datasets (can be specified multiple times)
+- `--include-split`: Only include specified splits (can be specified multiple times)  
+- `--include-example-id`: Only include specified example IDs (can be specified multiple times)
+
+This enables targeted analysis of specific portions of your annotation campaign.
+
+### ⚖️ Inter-annotator agreement
 
 For analysis of inter-annotator agreement (IAA), factgenie provides a set of command-line tools that can measure agreement between different campaigns or annotator groups. These metrics help assess the reliability and consistency of annotations.
 
@@ -39,7 +114,7 @@ Factgenie implements three different agreement metrics, each suitable for differ
 
 3. **Gamma Agreement** - A comprehensive span-level agreement measure that considers both the position and categories of annotations. Particularly suitable for measuring agreement between multiple annotator groups simultaneously.
 
-### Using the IAA Command Line Interface
+#### Using the IAA Command Line Interface
 
 All IAA metrics are accessible through the `factgenie iaa` command group:
 
@@ -49,7 +124,7 @@ factgenie iaa [metric] [options]
 
 Where `[metric]` is one of: `f1`, `pearson`, or `gamma`.
 
-### F1 Score
+#### F1 Score
 
 The F1 score measures token-level precision, recall, and F1 between reference and hypothesis annotator groups. It's useful for assessing exact annotation overlap.
 
@@ -72,7 +147,7 @@ Example:
 factgenie iaa f1 --ref-campaign human-annot --hyp-campaign llm-eval --match-mode hard --category-breakdown
 ```
 
-### Pearson Correlation
+#### Pearson Correlation
 
 The Pearson correlation measures the linear correlation between annotation counts from two annotator groups. This helps assess whether annotators identify similar numbers of errors, even if not at the same positions.
 
@@ -93,7 +168,7 @@ Example:
 factgenie iaa pearson --campaign1 human-annot --campaign2 llm-eval
 ```
 
-### Gamma Agreement
+#### Gamma Agreement
 
 Gamma agreement is a specialized metric for measuring agreement on segment annotations, see [Mathet et al. (2015)](https://doi.org/10.1162/COLI_a_00227). In factgenie, we use the Python implementation from the [pygamma-agreement](https://pygamma-agreement.readthedocs.io/en/latest/) package.
 
@@ -117,13 +192,13 @@ Example:
 factgenie iaa gamma --campaign human-annot --campaign llm-eval --alpha 0.5 --beta 1.5 --save-plots ./plots
 ```
 
-### Interpreting Agreement Scores
+#### Interpreting Agreement Scores
 
 - **F1 Score**: Ranges from 0 to 1. Higher is better. Values above 0.7 typically indicate good agreement.
 - **Pearson Correlation**: Ranges from -1 to 1. Values close to 1 indicate strong positive correlation, values close to 0 indicate no correlation.
 - **Gamma Score**: Ranges from -inf to 1. Higher values indicate better agreement, with 1 representing perfect agreement.
 
-### Additional Filtering Options
+#### Additional Filtering Options
 
 All IAA commands support filtering to compute agreement on specific subsets of your data:
 

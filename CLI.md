@@ -83,5 +83,7 @@ factgenie run_llm_campaign <campaign_id>
   - `factgenie/config/llm-gen/` for generation campaigns
 
 
-## ⚖️ Inter-annotator agreement
-For computing and analyzing inter-annotator agreement between campaigns, see the [Inter-annotator agreement](./Analyzing-Annotations#-inter-annotator-agreement) section in the Analyzing Annotations guide. This includes commands for computing F1 scores, Pearson correlation, and Gamma agreement between annotation sets.
+## 🧮 Computing statistics
+Factgenie also provides a set of CLI commands for computing statics and inter-annotator agreement on collected annotations.
+
+See the page [Analyzing Annotations](./Analyzing-Annotations) for more details.
