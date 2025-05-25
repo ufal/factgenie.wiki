@@ -2,9 +2,6 @@ Once you collect the annotations, factgenie can help you with computing statisti
 
 <img src="img/analysis_scheme.png" width="70%" style="margin-bottom: 20px" alt="Analysis scheme" />
 
-Factgenie provides basic statistics directly within the [web interface](#📊-web-interface).
-However, main functionality is now available through the [command line interface](#🖥️-command-line-interface).
-
 ## 📊 Web interface
 You can find the basic statistics tools in the web interface at `/analyze`:
 This interface provides statistics about a single annotation campaign.
