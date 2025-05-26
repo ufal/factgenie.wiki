@@ -36,7 +36,7 @@ factgenie stats [command] [options]
 ### Annotation Counts
 The counts command provides basic statistics such as annotations per example or and average span length.
 
-Usage
+**Usage:**
 ```bash
 factgenie stats counts --campaign [ID] [options]
 ```
@@ -65,6 +65,7 @@ factgenie stats counts --campaign human-eval --annotator-group 1
 
 The confusion matrix command compares annotations between two campaigns or annotator groups, showing how categories assigned by one group match those assigned by another.
 
+**Usage:**
 ```bash
 factgenie stats confusion --ref-campaign [ID] --hyp-campaign [ID] [options]
 ```
@@ -89,15 +90,6 @@ Example:
 factgenie stats confusion --ref-campaign human-annot --hyp-campaign llm-eval --normalize --output-plot confusion.png
 ```
 
-#### Additional Filtering Options
-
-All statistics commands support filtering to compute metrics on specific subsets of your data:
-
-- `--include-dataset`: Only include specified datasets (can be specified multiple times)
-- `--include-split`: Only include specified splits (can be specified multiple times)  
-- `--include-example-id`: Only include specified example IDs (can be specified multiple times)
-
-This enables targeted analysis of specific portions of your annotation campaign.
 
 ### ⚖️ Inter-annotator agreement
 
@@ -105,7 +97,7 @@ For analysis of inter-annotator agreement (IAA), factgenie provides a set of com
 
 Factgenie implements three different agreement metrics, each suitable for different scenarios:
 
-1. **F1 Score** - A token-level agreement measure that computes precision, recall, and F1 by treating one annotation set as the reference and another as the hypothesis. Useful for comparing annotation quality against a gold standard.
+1. **F1 Score** - A character-level agreement measure that computes precision, recall, and F1 by treating one annotation set as the reference and another as the hypothesis. Useful for comparing annotation quality against a gold standard.
 
 2. **Pearson Correlation** - Measures how annotation counts correlate between two groups. Useful for measuring if two annotation groups identify similar numbers of errors, even if not exactly the same spans.
 
@@ -123,7 +115,18 @@ Where `[metric]` is one of: `f1`, `pearson`, or `gamma`.
 
 #### F1 Score
 
-The F1 score measures token-level precision, recall, and F1 between reference and hypothesis annotator groups. It's useful for assessing exact annotation overlap.
+The F1 score measures character-level precision, recall, and F1 between reference and hypothesis annotator groups. It's useful for assessing exact annotation overlap.
+
+
+> [!NOTE] How we compute F1 score?
+> 
+> For each character position in the hypothesis spans, the algorithm attempts to find a matching character position in the reference spans. Each character position can only be matched once per reference span. In effect, overlapping spans contribute proportionally to the overall scores:
+>
+> - **Precision** = overlap_count / total_hypothesis_characters
+> - **Recall** = overlap_count / total_reference_characters  
+> - **F1** = 2 * Precision * Recall / (Precision + Recall)
+
+**Usage:**
 
 ```bash
 factgenie iaa f1 --ref-campaign [ID] --hyp-campaign [ID] [options]
@@ -144,9 +147,12 @@ Example:
 factgenie iaa f1 --ref-campaign human-annot --hyp-campaign llm-eval --match-mode hard --category-breakdown
 ```
 
+
 #### Pearson Correlation
 
-The Pearson correlation measures the linear correlation between annotation counts from two annotator groups. This helps assess whether annotators identify similar numbers of errors, even if not at the same positions.
+The Pearson correlation measures the linear correlation between annotation counts per example from two annotator groups. This helps assess whether annotators identify similar numbers of errors, even if not at the same positions.
+
+**Usage:**
 
 ```bash
 factgenie iaa pearson --campaign1 [ID] --campaign2 [ID] [options]
@@ -169,6 +175,7 @@ factgenie iaa pearson --campaign1 human-annot --campaign2 llm-eval
 
 Gamma agreement is a specialized metric for measuring agreement on segment annotations, see [Mathet et al. (2015)](https://doi.org/10.1162/COLI_a_00227). In factgenie, we use the Python implementation from the [pygamma-agreement](https://pygamma-agreement.readthedocs.io/en/latest/) package.
 
+**Usage:**
 ```bash
 factgenie iaa gamma --campaign [ID1] --campaign [ID2] [options]
 ```
@@ -195,9 +202,13 @@ factgenie iaa gamma --campaign human-annot --campaign llm-eval --alpha 0.5 --bet
 - **Pearson Correlation**: Ranges from -1 to 1. Values close to 1 indicate strong positive correlation, values close to 0 indicate no correlation.
 - **Gamma Score**: Ranges from -inf to 1. Higher values indicate better agreement, with 1 representing perfect agreement.
 
-#### Additional Filtering Options
+> [!NOTE]  
+> Factgenie fixes the `numpy` random seed before gamma computation to ensure that the scores are reproducible.
 
-All IAA commands support filtering to compute agreement on specific subsets of your data:
+
+### Additional Filtering Options
+
+All stats commands support filtering to compute agreement on specific subsets of your data:
 
 - `--include-dataset`: Only include specified datasets (can be specified multiple times)
 - `--include-split`: Only include specified splits (can be specified multiple times)
