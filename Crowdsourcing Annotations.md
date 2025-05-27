@@ -109,3 +109,19 @@ You can immediately view the collected annotations on the `/browse` page. The an
 
 <img src="img/annot.png" width="60%" style="display: flex; margin: auto;" alt="Annotations" />
 
+
+## ♻️ Recovering from submission errors
+
+If there is miscommunication between the annotator and the server during submission, the annotator will see the following page:
+
+<img src="img/ann_failure.png" width="80%" style="display: flex; margin: auto;" alt="Annotations failure" />
+
+The annotator has the following options:
+
+- They can repeatedly retry submitting until the server becomes available again.
+- They can download a JSON file with their annotations to be imported manually (see below).
+- The can go back to the annotation page, keep on updating their annotations  and try submitting later.
+
+You can manually import the backup JSON file with annotations on the campaign detail page:
+
+<img src="img/import_ann.png" width="80%" style="display: flex; margin: auto; margin-bottom: 20px;" alt="Annotations failure" />
