@@ -77,11 +77,8 @@ Make sure you specify a sufficient number of threads (`--threads`) for servicing
 
 The configuration of factgenie is stored in `factgenie/config/config.yml`. You can also access these settings from the web interface by clicking on the gear icon in the navigation panel.
 
-> [!TIP]  
-> You can also set / override some of the values with [environmental variables](https://github.com/ufal/factgenie/blob/2315e97d31b4793b5f75412706bd6f16cabc0ff5/factgenie/bin/run.py#L316).
 
-
-**Password protection**
+### Password protection
 
 Having a password-protected app is necessary when running a human campaign, so that the annotators cannot access other parts of the application.
 
@@ -92,7 +89,7 @@ Default values:
 > [!IMPORTANT]  
 >**Make sure to change the default values** before deploying the app.
 
-**Deployment**
+### Deployment
 
 `host_prefix` contains a URL prefix that will be used by the frontend. 
 
@@ -102,6 +99,12 @@ However, if your app is deployed behind a reverse proxy, you may need to manuall
 
 **Example**: factgenie is deployed at `https://public-server.com/demos/factgenie`. In that case, you need to set the `host_prefix` to `/demos/factgenie`.
 
-**Logging**
+### Logging
 
 You can set the [level of logging detail](https://docs.python.org/3/library/logging.html#logging-levels) here.
+
+
+> [!TIP]  
+> You can set / override some of the values with [environmental variables](https://github.com/ufal/factgenie/blob/2315e97d31b4793b5f75412706bd6f16cabc0ff5/factgenie/bin/run.py#L316).
+>
+> You can now also specify `--host-prefix` as a command-line argument: `factgenie run --host-prefix /demos/factgenie`
