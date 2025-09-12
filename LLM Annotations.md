@@ -46,9 +46,16 @@ The fields you need to configure are the following:
 - **Annotation span categories**: Names, colors, and descriptions of the categories you want to annotate. 
   - The colors will be later used for the highlights in the web interface.
   - You need to specify the details about the categories in the prompt (see below).
+  
 - **Prompting strategy**: How to prompt the model and parse the output.
     - By default, we use structured output with fixed JSON scheme to get annotations (see below).
     - Use `parse_raw` for models that do not support structured output or if you need to preserve the model's reasoning trace.
+- **Annotation JSON**: Configure which fields should be included in the JSON schema for annotations.
+    - **text**: The actual text span to be annotated (mandatory, always enabled).
+    - **annotation_type**: Index to the annotation category (mandatory, always enabled).
+    - **reason**: Include explanation of why this text should be annotated (enabled by default).
+    - **occurence_index**: Include 0-based index to disambiguate between multiple occurrences of the same text (disabled by default).
+    - **Important**: Your prompt template must clearly describe the purpose and format of each enabled field.
 - **Prompt template**: The prompt for the model. 
 > [!IMPORTANT]  
 See [below](#-configuring-the-prompt) for the instructions for setting up the prompt.
@@ -60,6 +67,8 @@ See [below](#-configuring-the-prompt) for the instructions for setting up the pr
 - **Extra arguments**: Custom arguments for the metric class. We currently support:
   - `stopping_sequence` (`str`): The model output will be finished once this sequence is encountered.
   - `remove_suffix` (`str`): This suffix will be stripped from the model output.
+  - `with_reason` (`bool`): Include reason field in annotations (default: `true`). Can also be set via Annotation JSON checkboxes.
+  - `with_occurence_index` (`bool`): Include occurrence index field in annotations (default: `false`). Can also be set via Annotation JSON checkboxes.
 - **Allow overlapping annotations**: Whether the model should be allowed to produce overlapping annotations.
 
 The pre-defined YAML configurations for LLM campaigns are stored in [factgenie/config/llm-eval](../blob/main/factgenie/config/llm-eval). If you wish, you can also edit these files manually. You can also save the configuration in a YAML file through the web interface.
@@ -88,29 +97,36 @@ For including the input data and the generated output in the prompt, use the **p
   
 The placeholders will be replaced with the actual values for each example.
 
-We are using [Pydantic](https://docs.pydantic.dev/latest/) to receive structured output from the model in the predefined format:
+We are using [Pydantic](https://docs.pydantic.dev/latest/) to receive structured output from the model. The exact format depends on your Annotation JSON configuration:
 
+**Full annotation model** (with reason and occurrence index):
+```python
+class SpanAnnotationOccurenceIndex(BaseModel):
+    reason: str = Field(description="The reason for the annotation.")
+    text: str = Field(description="The text which is annotated.")
+    annotation_type: int = Field(description="Index to the list of span annotation types.")
+    occurence_index: int = Field(description="0-based index for multiple occurrences of the same text.")
+```
+
+**Standard annotation model** (with reason only, default):
 ```python
 class SpanAnnotation(BaseModel):
     reason: str = Field(description="The reason for the annotation.")
     text: str = Field(description="The text which is annotated.")
-    # Do not name it type since it is a reserved keyword in JSON schema
-    annotation_type: int = Field(
-        description="Index to the list of span annotation types defined for the annotation campaign."
-    )
-
-class OutputAnnotations(BaseModel):
-    annotations: list[SpanAnnotation] = Field(description="The list of annotations.")
+    annotation_type: int = Field(description="Index to the list of span annotation types.")
 ```
 
-which translates to the following JSON structure:
-  ```
+**Minimal annotation models** are also available without reason field or with occurrence index only.
+
+This translates to the following JSON structure (example with all fields enabled):
+  ```json
   {
     "annotations": [
       { 
-        "reason": [REASON]
-        "text": [TEXT_SPAN],
-        "type": [ANNOTATION_SPAN_CATEGORY]
+        "reason": "[REASON]",
+        "text": "[TEXT_SPAN]",
+        "annotation_type": [CATEGORY_INDEX],
+        "occurence_index": [OCCURRENCE_INDEX]
       },
       ...
     ]
@@ -118,9 +134,12 @@ which translates to the following JSON structure:
   ```
 
   where:
-  - `REASON` is a reasoning trace about the annotation (the reason will be visible on hover in the web interface).
-  -  `TEXT_SPAN` is the actual text snippet from the output.
-  -  `ANNOTATION_SPAN_CATEGORY` is a number from the list of annotation categories.
+  - `REASON` is a reasoning trace about the annotation (visible on hover in the web interface, optional).
+  - `TEXT_SPAN` is the actual text snippet from the output (mandatory).
+  - `CATEGORY_INDEX` is a number from the list of annotation categories (mandatory).
+  - `OCCURRENCE_INDEX` is a 0-based index for disambiguating multiple occurrences of the same text (optional).
+
+  **Note**: Only the fields you enable in "Annotation JSON" will be included in the actual schema.
 
 > [!IMPORTANT]
 > Even though Pydantic ensures that the response will be in this specific format, you still need to **prompt the model to produce JSON outputs in this format** (otherwise factgenie may fail to parse model responses).
@@ -128,18 +147,37 @@ which translates to the following JSON structure:
 For instructing the model about the **annotation categories**, you can include a variant of the following snippet in the prompt (customized to your needs):
 
 ```
-The value of "type" is one of {0, 1, 2, 3} based on the following list:
+The value of "annotation_type" is one of {0, 1, 2, 3} based on the following list:
 - 0: Incorrect fact: The fact in the text contradicts the data.
 - 1: Not checkable: The fact in the text cannot be checked in the data.
 - 2: Misleading: The fact in the text is misleading in the given context.
 - 3: Other: The text is problematic for another reason, e.g. grammatically or stylistically incorrect, irrelevant, or repetitive.
 ```
 
-Note that we do not ask for indices since the model cannot reliably index the output text. Instead, we perform forward string matching:
+**If using occurrence index**, also include instructions like:
+```
+If the same text appears multiple times and you need to annotate a specific occurrence, use "occurence_index" (0-based):
+- For the first occurrence: "occurence_index": 0
+- For the second occurrence: "occurence_index": 1
+- And so on...
+
+Example: If "Paris" appears twice in the text and the second occurrence is incorrect:
+{"text": "Paris", "annotation_type": 0, "reason": "Wrong context", "occurence_index": 1}
+```
+
+We perform forward string matching to locate the annotated spans in the text:
+
+**Basic matching** (when `occurence_index` is not provided):
   - If we match the string in the output, we shift the initial position:
     - to the first character of the currently matched string (if overlap is **allowed**)
     - to the next character after the currently matched string (if overlap is **not allowed**)
   - If we do not match the string in the output, we ignore the annotation.
+
+**Occurrence-aware matching** (when `occurence_index` is provided):
+  - We find all occurrences of the text span in the output.
+  - We select the occurrence at the specified 0-based index (e.g., `"occurence_index": 1` selects the second occurrence).
+  - If the index is invalid (e.g., asking for the 3rd occurrence when only 2 exist), we fall back to the first occurrence.
+  - This is particularly useful when the same text appears multiple times and you need to annotate a specific occurrence.
 
 > [!CAUTION]  
 > You should ask the model to **order the annotations sequentially** for this algorithm to work properly.
