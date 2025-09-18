@@ -93,6 +93,8 @@ If you decide to write the prompt manually, follow carefully the following instr
 
 For including the input data and the generated output in the prompt, use the **placeholders**:
   - `{data}` for inserting the raw representation of the input data,
+  - `{data[key]}` for accessing specific keys in the data dictionary,
+  - `{data[key][subkey]}` for accessing nested dictionary values (any depth is supported),
   - `{text}` for inserting the output text.
   
 The placeholders will be replaced with the actual values for each example.
